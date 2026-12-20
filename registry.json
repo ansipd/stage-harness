@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "threeVersion": "0.185.1",
+  "contractVersion": 1,
+  "adapters": {
+    "terrain": {
+      "module": "/adapters/terrain.mjs",
+      "license": "MIT",
+      "source": "Original procedural implementation in this project.",
+      "tags": ["ground", "procedural", "heightfield", "wet"],
+      "vramCostMiB": 12,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "widthMeters": {"type":"number","default":84,"minimum":2,"maximum":400},
+          "depthMeters": {"type":"number","default":76,"minimum":2,"maximum":400},
+          "resolution": {"type":"integer","default":72,"minimum":8,"maximum":160},
+          "seed": {"type":"integer","default":575,"minimum":0}
+        }
+      }
+    },
+    "weather": {
+      "module": "/adapters/weather.mjs",
+      "license": "MIT",
+      "source": "Original instanced rain, procedural mist and lightning.",
+      "tags": ["rain", "storm", "mist", "lightning", "instanced", "vfx"],
+      "vramCostMiB": 5,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "count": {"type":"integer","default":3500,"minimum":1,"maximum":12000},
+          "areaMeters": {"type":"number","default":46,"minimum":4,"maximum":200},
+          "heightMeters": {"type":"number","default":18,"minimum":2,"maximum":150},
+          "fallSpeed": {"type":"number","default":12.5,"minimum":0.2,"maximum":40},
+          "wind": {"type":"number","default":1.2,"minimum":0,"maximum":12},
+          "mistCount": {"type":"integer","default":22,"minimum":0,"maximum":80},
+          "seed": {"type":"integer","default":921},
+          "lightning": {"type":"boolean","default":true}
+        }
+      }
+    },
+    "glb-actor": {
+      "module": "/adapters/glb-actor.mjs",
+      "license": "MIT",
+      "source": "Original adapter; asset and asset license are supplied by params.url.",
+      "tags": ["glb", "gltf", "rigged", "actor", "wildlife", "humans", "props", "waypoints"],
+      "vramCostMiB": 28,
+      "paramsSchema": {
+        "type":"object",
+        "properties": {
+          "url": {"type":"string"},
+          "clipName": {"type":"string"},
+          "targetHeightMeters": {"type":"number","default":1.8,"minimum":0.001,"maximum":100},
+          "speedMetersPerSec": {"type":"number","default":0.65,"minimum":0,"maximum":100},
+          "waypoints": {"type":"array"},
+          "loop": {"type":"boolean","default":true},
+          "yawOffset": {"type":"number","default":0,"minimum":-7,"maximum":7}
+        },
+        "required":["url"]
+      }
+    }
+  }
+}

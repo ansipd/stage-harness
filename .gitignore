@@ -1,0 +1,16 @@
+node_modules/
+# Only local/transient artifacts; keep validated videos and reports for review.
+artifacts/cache/
+artifacts/tmp/
+.next/
+logs/
+*.log
+playwright-report/
+test-results/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json

@@ -1,0 +1,197 @@
+{
+  "machine": {
+    "capturedAt": "2026-12-19T17:23:17.965Z",
+    "os": "Windows_NT 10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "logicalCores": 16,
+    "totalRamBytes": 16505749504,
+    "availableRamBytes": 3315941376,
+    "node": "v25.2.1",
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "qualityProfiles": {
+      "cpu_safe": {
+        "id": "cpu_safe",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 512,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": false,
+        "ramBudgetBytes": 2147483648
+      },
+      "low": {
+        "id": "low",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 1024,
+        "pixelRatio": 1,
+        "particles": 1400,
+        "post": "off",
+        "maxTextures": 6,
+        "simplifiedShaders": true,
+        "preferSoftware": false
+      },
+      "balanced": {
+        "id": "balanced",
+        "width": 1080,
+        "height": 1920,
+        "shadowMap": 2048,
+        "pixelRatio": 1,
+        "particles": 4500,
+        "post": "bloom",
+        "maxTextures": 12,
+        "simplifiedShaders": false,
+        "preferSoftware": false
+      },
+      "balanced_fast": {
+        "id": "balanced_fast",
+        "width": 1080,
+        "height": 1920,
+        "shadowMap": 1024,
+        "pixelRatio": 0.6666666666666666,
+        "particles": 1800,
+        "post": "light",
+        "maxTextures": 8,
+        "simplifiedShaders": true,
+        "preferSoftware": false
+      }
+    },
+    "backends": [
+      {
+        "requested": "hardware",
+        "launchMs": 2125.9258,
+        "webgl": {
+          "vendor": "WebKit",
+          "renderer": "WebKit WebGL",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "unmaskedVendor": "Google Inc. (Intel)",
+          "unmaskedRenderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "maxTextureSize": 16384
+        },
+        "webgpu": {
+          "available": true,
+          "isFallback": false,
+          "info": {
+            "vendor": "intel",
+            "architecture": "xe-lpg",
+            "device": "",
+            "description": ""
+          }
+        },
+        "memory": {
+          "geometries": 0,
+          "textures": 0
+        },
+        "step": {
+          "elapsed": 0.041666666666666664,
+          "drawCalls": 3,
+          "triangles": 5762
+        },
+        "blockedRafCalls": 0,
+        "softwareActual": false,
+        "consoleErrors": []
+      },
+      {
+        "requested": "software",
+        "launchMs": 2868.9492,
+        "webgl": {
+          "vendor": "WebKit",
+          "renderer": "WebKit WebGL",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "unmaskedVendor": "Google Inc. (Google)",
+          "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "maxTextureSize": 8192
+        },
+        "webgpu": {
+          "available": true,
+          "isFallback": false,
+          "info": {
+            "vendor": "google",
+            "architecture": "swiftshader",
+            "device": "",
+            "description": ""
+          }
+        },
+        "memory": {
+          "geometries": 0,
+          "textures": 0
+        },
+        "step": {
+          "elapsed": 0.041666666666666664,
+          "drawCalls": 3,
+          "triangles": 5762
+        },
+        "blockedRafCalls": 0,
+        "softwareActual": true,
+        "consoleErrors": []
+      }
+    ]
+  },
+  "requestedSoftware": false,
+  "results": [
+    {
+      "method": "cdp-png",
+      "frames": 48,
+      "durationMs": 7460.87,
+      "fps": 6.43,
+      "meanMs": 152.33,
+      "p95Ms": 242.01,
+      "estimatedPeakHarnessRssBytes": 994975744,
+      "peakHarnessMiB": 948.88,
+      "memorySamples": 3,
+      "video": "D:\\Three Js\\stage-harness\\artifacts\\phase0\\cdp-png.mp4",
+      "bytes": 1880302
+    },
+    {
+      "method": "cdp-jpeg",
+      "frames": 48,
+      "durationMs": 5739.77,
+      "fps": 8.36,
+      "meanMs": 77.1,
+      "p95Ms": 99.21,
+      "estimatedPeakHarnessRssBytes": 1018032128,
+      "peakHarnessMiB": 970.87,
+      "memorySamples": 3,
+      "video": "D:\\Three Js\\stage-harness\\artifacts\\phase0\\cdp-jpeg.mp4",
+      "bytes": 2393623
+    },
+    {
+      "method": "raw-png",
+      "frames": 48,
+      "durationMs": 3827.64,
+      "fps": 12.54,
+      "meanMs": 77.6,
+      "p95Ms": 110.61,
+      "estimatedPeakHarnessRssBytes": 1040429056,
+      "peakHarnessMiB": 992.23,
+      "memorySamples": 1,
+      "video": "D:\\Three Js\\stage-harness\\artifacts\\phase0\\raw-png.mp4",
+      "bytes": 1880302
+    },
+    {
+      "method": "raw-jpeg",
+      "frames": 48,
+      "durationMs": 2809.59,
+      "fps": 17.08,
+      "meanMs": 50.96,
+      "p95Ms": 79.97,
+      "estimatedPeakHarnessRssBytes": 1043226624,
+      "peakHarnessMiB": 994.9,
+      "memorySamples": 1,
+      "video": "D:\\Three Js\\stage-harness\\artifacts\\phase0\\raw-jpeg.mp4",
+      "bytes": 2393623
+    }
+  ],
+  "selection": {
+    "runtime": "Node.js native ES modules; JavaScript, no application bundler or transpilation",
+    "browser": "Playwright Core driving installed Chrome/Chromium; ANGLE selects D3D11 or SwiftShader",
+    "chosenBackend": "ANGLE D3D11 (hardware WebGL2)",
+    "fastestCapture": "raw-jpeg",
+    "captureReason": "Lowest measured total time for 48 deterministic native 720x1280 frames",
+    "renderer": "Three WebGLRenderer (WebGL2), shared ACES Filmic pipeline; WebGPU probed but not forced for library compatibility",
+    "imageBackpressure": "FFmpeg libx264/yuv420p via stdin; PNG for preview masters, selected capture format for production"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "name": "core-smoke",
+  "seed": 543294176,
+  "fps": 24,
+  "durationSec": 3,
+  "aspect": "9:16",
+  "quality": "cpu_safe",
+  "look": "realistic_day",
+  "modules": [
+    {"id":"terrain","adapter":"terrain","params":{"widthMeters":36,"depthMeters":32,"resolution":36,"seed":22}},
+    {"id":"test-actor","adapter":"glb-actor","params":{"url":"assets/fixtures/rigged-cube.glb","targetHeightMeters":1.4,"speedMetersPerSec":0.7,"waypoints":[[0,0],[0.8,0.4],[1.0,-0.6]],"loop":true}},
+    {"id":"weather","adapter":"weather","params":{"count":420,"areaMeters":24,"heightMeters":11,"mistCount":6,"seed":51,"wind":1.5}}
+  ],
+  "shots": [
+    {"id":"establish","fromSec":0,"toSec":3,"from":{"position":[4.5,2.8,6.0],"target":[0,0.8,0],"fov":41},"to":{"position":[3.4,2.5,6.6],"target":[0,0.8,0],"fov":43},"followId":"test-actor","followOffset":[3.8,2.1,6.0],"easing":"smoothstep","handheld":{"amplitude":0.012,"frequency":0.6,"seed":3}}
+  ],
+  "audio": [{"path":"assets/fixtures/test-tone.wav","volume":0.6}]
+}

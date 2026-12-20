@@ -1,0 +1,48 @@
+{
+  "scene": "demo-storm.json",
+  "backend": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "software": false,
+    "mode": "hardware_webgl2"
+  },
+  "frames": [
+    {
+      "seconds": 0.5,
+      "path": "D:\\Three Js\\stage-harness\\artifacts\\previews\\demo-storm\\t0.500.png",
+      "bytes": 678881
+    },
+    {
+      "seconds": 2,
+      "path": "D:\\Three Js\\stage-harness\\artifacts\\previews\\demo-storm\\t2.000.png",
+      "bytes": 939357
+    },
+    {
+      "seconds": 4,
+      "path": "D:\\Three Js\\stage-harness\\artifacts\\previews\\demo-storm\\t4.000.png",
+      "bytes": 705853
+    }
+  ],
+  "quality": {
+    "id": "cpu_safe",
+    "width": 720,
+    "height": 1280,
+    "shadowMap": 512,
+    "pixelRatio": 1,
+    "particles": 900,
+    "post": "off",
+    "maxTextures": 4,
+    "simplifiedShaders": true,
+    "preferSoftware": false,
+    "ramBudgetBytes": 2147483648
+  },
+  "gpuMemory": {
+    "geometries": 9,
+    "textures": 4,
+    "objects": 6,
+    "frame": 96,
+    "elapsed": 3.9999999999999942
+  },
+  "errors": []
+}

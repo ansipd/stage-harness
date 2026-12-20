@@ -1,0 +1,131 @@
+{
+  "capturedAt": "2026-12-19T17:23:17.965Z",
+  "os": "Windows_NT 10.0.26300",
+  "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+  "logicalCores": 16,
+  "totalRamBytes": 16505749504,
+  "availableRamBytes": 3315941376,
+  "node": "v25.2.1",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "qualityProfiles": {
+    "cpu_safe": {
+      "id": "cpu_safe",
+      "width": 720,
+      "height": 1280,
+      "shadowMap": 512,
+      "pixelRatio": 1,
+      "particles": 900,
+      "post": "off",
+      "maxTextures": 4,
+      "simplifiedShaders": true,
+      "preferSoftware": false,
+      "ramBudgetBytes": 2147483648
+    },
+    "low": {
+      "id": "low",
+      "width": 720,
+      "height": 1280,
+      "shadowMap": 1024,
+      "pixelRatio": 1,
+      "particles": 1400,
+      "post": "off",
+      "maxTextures": 6,
+      "simplifiedShaders": true,
+      "preferSoftware": false
+    },
+    "balanced": {
+      "id": "balanced",
+      "width": 1080,
+      "height": 1920,
+      "shadowMap": 2048,
+      "pixelRatio": 1,
+      "particles": 4500,
+      "post": "bloom",
+      "maxTextures": 12,
+      "simplifiedShaders": false,
+      "preferSoftware": false
+    },
+    "balanced_fast": {
+      "id": "balanced_fast",
+      "width": 1080,
+      "height": 1920,
+      "shadowMap": 1024,
+      "pixelRatio": 0.6666666666666666,
+      "particles": 1800,
+      "post": "light",
+      "maxTextures": 8,
+      "simplifiedShaders": true,
+      "preferSoftware": false
+    }
+  },
+  "backends": [
+    {
+      "requested": "hardware",
+      "launchMs": 2125.9258,
+      "webgl": {
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "unmaskedVendor": "Google Inc. (Intel)",
+        "unmaskedRenderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "maxTextureSize": 16384
+      },
+      "webgpu": {
+        "available": true,
+        "isFallback": false,
+        "info": {
+          "vendor": "intel",
+          "architecture": "xe-lpg",
+          "device": "",
+          "description": ""
+        }
+      },
+      "memory": {
+        "geometries": 0,
+        "textures": 0
+      },
+      "step": {
+        "elapsed": 0.041666666666666664,
+        "drawCalls": 3,
+        "triangles": 5762
+      },
+      "blockedRafCalls": 0,
+      "softwareActual": false,
+      "consoleErrors": []
+    },
+    {
+      "requested": "software",
+      "launchMs": 2868.9492,
+      "webgl": {
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "unmaskedVendor": "Google Inc. (Google)",
+        "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "maxTextureSize": 8192
+      },
+      "webgpu": {
+        "available": true,
+        "isFallback": false,
+        "info": {
+          "vendor": "google",
+          "architecture": "swiftshader",
+          "device": "",
+          "description": ""
+        }
+      },
+      "memory": {
+        "geometries": 0,
+        "textures": 0
+      },
+      "step": {
+        "elapsed": 0.041666666666666664,
+        "drawCalls": 3,
+        "triangles": 5762
+      },
+      "blockedRafCalls": 0,
+      "softwareActual": true,
+      "consoleErrors": []
+    }
+  ]
+}

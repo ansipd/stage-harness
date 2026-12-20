@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Stage harness • device probe</title>
+<style>html,body{margin:0;background:#080e19;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas=document.createElement('canvas');
+document.body.appendChild(canvas);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);
+renderer.setSize(window.innerWidth,window.innerHeight,false);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const gl=renderer.getContext();
+const ext=gl.getExtension('WEBGL_debug_renderer_info');
+const glInfo={
+  vendor:gl.getParameter(gl.VENDOR),renderer:gl.getParameter(gl.RENDERER),version:gl.getParameter(gl.VERSION),
+  unmaskedVendor:ext?gl.getParameter(ext.UNMASKED_VENDOR_WEBGL):'unavailable',
+  unmaskedRenderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unavailable',
+  maxTextureSize:gl.getParameter(gl.MAX_TEXTURE_SIZE),
+};
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x23304d);scene.fog=new THREE.Fog(0x23304d,9,26);
+const camera=new THREE.PerspectiveCamera(55,window.innerWidth/window.innerHeight,.05,100);
+camera.position.set(3.8,3.1,5.6);camera.lookAt(0,1,0);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x26322f,roughness:.85}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const box=new THREE.BoxGeometry(.22,.8,.22);
+const blocks=new THREE.InstancedMesh(box,new THREE.MeshStandardMaterial({roughness:.55,metalness:.08}),240);
+blocks.castShadow=true;blocks.receiveShadow=true;scene.add(blocks);
+const transform=new THREE.Object3D();
+for(let i=0;i<240;i++){
+  const angle=i*.381,radius=.55+(i%35)*.15;
+  transform.position.set(Math.cos(angle)*radius,.4,Math.sin(angle)*radius);
+  transform.rotation.set(0,angle,0);transform.updateMatrix();blocks.setMatrixAt(i,transform.matrix);
+  blocks.setColorAt(i,new THREE.Color().setHSL(.45+(i%20)/60,.5,.35));
+}
+scene.add(new THREE.HemisphereLight(0xc2dfff,0x35413d,2.1));
+const sun=new THREE.DirectionalLight(0xffe5b5,3);sun.position.set(4,7,3);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-8;sun.shadow.camera.right=8;sun.shadow.camera.top=10;sun.shadow.camera.bottom=-8;
+scene.add(sun);
+const lamp=new THREE.PointLight(0x99ccff,8,12,2);lamp.position.set(-2,2,3);scene.add(lamp);
+let elapsed=0;
+window.bench={
+  canvas,renderer,scene,camera,glInfo,
+  async gpuInfo(){
+    if(!navigator.gpu)return {available:false};
+    try{
+      const adapter=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});
+      return {available:!!adapter,isFallback:adapter?.isFallbackAdapter||false,info:adapter?.info?{vendor:adapter.info.vendor,architecture:adapter.info.architecture,device:adapter.info.device,description:adapter.info.description}:null};
+    }catch(error){return {available:false,error:String(error)};}
+  },
+  step(dt=1/24){
+    elapsed+=dt;
+    for(let i=0;i<240;i++){
+      const angle=i*.381+elapsed*.18,radius=.55+(i%35)*.15;
+      transform.position.set(Math.cos(angle)*radius,.4+.07*Math.sin(elapsed*2+i*.16),Math.sin(angle)*radius);
+      transform.rotation.set(.04*Math.sin(elapsed),angle,0);transform.updateMatrix();blocks.setMatrixAt(i,transform.matrix);
+    }
+    blocks.instanceMatrix.needsUpdate=true;
+    renderer.render(scene,camera);
+    return {elapsed,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles};
+  },
+  async read(type='png',quality=.92){
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/'+type,quality));
+    const bytes=new Uint8Array(await blob.arrayBuffer());
+    let binary='';
+    for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+    return btoa(binary);
+  },
+  memory(){return {geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures};},
+  dispose(){renderer.dispose();canvas.remove();},
+};
+window.benchReady=window.bench.gpuInfo();
+</script>

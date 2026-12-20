@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "name": "demo-storm",
+  "seed": 1824118987,
+  "fps": 24,
+  "durationSec": 5,
+  "aspect": "9:16",
+  "quality": "low",
+  "look": "realistic_storm",
+  "modules": [
+    {
+      "id": "terrain", "adapter": "terrain",
+      "params": {"widthMeters":84,"depthMeters":76,"resolution":72,"seed":215}
+    },
+    {
+      "id": "weather", "adapter": "weather",
+      "params": {"count":11000,"areaMeters":46,"heightMeters":18,"fallSpeed":13.2,"wind":2.1,"mistCount":22,"seed":98,"lightning":true}
+    }
+  ],
+  "shots": [
+    {
+      "id": "approach-the-rain", "fromSec": 0, "toSec": 2.125,
+      "from": {"position":[17,7.3,19],"target":[-5,0.65,0],"fov":39},
+      "to": {"position":[9,4.2,12],"target":[-5,0.5,-2],"fov":43},
+      "easing": "easeInOut", "handheld": {"amplitude":0.014,"frequency":0.65,"seed":14}
+    },
+    {
+      "id": "storm-opens", "fromSec": 2.1666666666666665, "toSec": 5,
+      "from": {"position":[-14,5.0,14],"target":[-5,0.65,-3],"fov":40},
+      "to": {"position":[-15.8,4.8,14.5],"target":[-5,0.8,-3],"fov":37},
+      "easing": "smoothstep", "handheld": {"amplitude":0.012,"frequency":0.8,"seed":31}
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "output": {
+    "path": "D:\\Three Js\\stage-harness\\artifacts\\core-smoke.mp4",
+    "bytes": 828499,
+    "frames": 72,
+    "ffmpegDiagnostics": "[aist#1:0/pcm_s16le @ 000001df02952ac0] Guessed Channel Layout: stereo\r\n[swscaler @ 000001df05157880] deprecated pixel format used, make sure you did set range correctly"
+  },
+  "video": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "declaredDurationSec": 3,
+    "encodedDurationSec": 3,
+    "codec": "h264",
+    "pixelFormat": "yuv420p"
+  },
+  "backend": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "software": false,
+    "mode": "hardware_webgl2"
+  },
+  "quality": {
+    "id": "cpu_safe",
+    "width": 720,
+    "height": 1280,
+    "shadowMap": 512,
+    "pixelRatio": 1,
+    "particles": 900,
+    "post": "off",
+    "maxTextures": 4,
+    "simplifiedShaders": true,
+    "preferSoftware": false,
+    "ramBudgetBytes": 2147483648
+  },
+  "performance": {
+    "wallSeconds": 4.0552,
+    "meanFrameMs": 31.2834,
+    "p95FrameMs": 42.8148,
+    "exportFps": 17.7542
+  },
+  "memory": {
+    "maxSampledRssBytes": 1121259520,
+    "maxSampledRssMiB": 1069.31640625,
+    "samples": 3,
+    "errors": [],
+    "note": "Maximum sampled working-set RSS for the harness Node process, FFmpeg and browser workers reported by CDP."
+  },
+  "audioTracks": 1,
+  "browserErrors": [],
+  "inheritedBackendFailure": null
+}

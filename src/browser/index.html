@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Stage Harness — deterministic renderer</title>
+  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111820}canvas{display:block;width:100vw;height:100vh}</style>
+  <script type="importmap">
+    {"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}
+  </script>
+</head>
+<body>
+<script type="module">
+import { StageRunner } from './stage-runner.mjs';
+
+window.__stageRafCalls = 0;
+window.requestAnimationFrame = () => { window.__stageRafCalls++; return 0; };
+window.cancelAnimationFrame = () => {};
+window.__stageReady = false;
+window.stage = null;
+
+window.startStage = async (spec, options = {}) => {
+  window.__stageReady = false;
+  try {
+    const runner = new StageRunner({ forceSoftware: !!options.software });
+    await runner.init(spec, options);
+    runner.renderFrame();
+    const captureContext = () => ({
+      geometries: runner.renderer.info.memory.geometries,
+      textures: runner.renderer.info.memory.textures,
+      calls: runner.renderer.info.render.calls,
+      triangles: runner.renderer.info.render.triangles,
+    });
+    window.stage = {
+      runner, spec,
+      device: runner.device,
+      quality: runner.quality,
+      rafCalls: () => window.__stageRafCalls,
+      seek: async seconds => {
+        await runner.seek(seconds);
+        runner.renderFrame();
+        return { frames: runner.frame, seconds: runner.elapsed };
+      },
+      step: () => {
+        runner.step(1 / runner.fps);
+        runner.renderFrame();
+        return { frames: runner.frame, seconds: runner.elapsed, gpu: captureContext() };
+      },
+      frame: () => runner.renderFrame(),
+      capture: (type = 'png', quality = .92) => runner.capture(type, quality),
+      digest: () => runner.pixelDigest(),
+      memory: () => runner.memory(),
+      bounds: () => [...runner.objects].map(([id, data]) => {
+        const bounds = data.root.userData.stageBounds;
+        return { id, min: bounds.min.toArray(), max: bounds.max.toArray(), size: data.root.userData.stageSize, normalized: !!data.root.userData.normalized };
+      }),
+      disposeModules: async () => {
+        await runner.disposeModules();
+        runner.renderFrame();
+        return runner.memory();
+      },
+      dispose: async () => { await runner.dispose(); return runner.memory(); },
+    };
+    window.__stageReady = true;
+    return { device: runner.device, quality: runner.quality };
+  } catch (error) {
+    console.error('STAGE_INITIALIZATION_FAILED', error.stack || error);
+    window.stageError = String(error.stack || error);
+    throw error;
+  }
+};
+</script>
+</body>
+</html>

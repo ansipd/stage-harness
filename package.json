@@ -1,0 +1,26 @@
+{
+  "name": "stage-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic Three.js cinematic video harness",
+  "engines": { "node": ">=22.0.0" },
+  "dependencies": {
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1"
+  },
+  "overrides": {
+    "three": "0.185.1"
+  },
+  "scripts": {
+    "probe": "node tools/phase0-probe.mjs",
+    "benchmark": "node tools/benchmark.mjs",
+    "preview": "node src/cli/preview.mjs",
+    "render": "node src/cli/render.mjs",
+    "verify": "node src/cli/verify.mjs",
+    "test": "node --test test/*.test.mjs && node tools/server-smoke.mjs",
+    "fixtures": "node tools/generate-fixtures.mjs"
+  }
+}
