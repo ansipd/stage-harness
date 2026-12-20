@@ -4,8 +4,11 @@
   "private": true,
   "type": "module",
   "description": "Deterministic Three.js cinematic video harness",
-  "engines": { "node": ">=22.0.0" },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
+    "@andresaya/edge-tts": "^1.9.2",
     "three": "0.185.1"
   },
   "devDependencies": {
@@ -15,9 +18,18 @@
     "three": "0.185.1"
   },
   "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node --check src/core/server.mjs && node --check src/core/scene-schema.mjs && node --check src/core/materials.mjs && node --check src/core/qa-metrics.mjs && node --check src/core/tts-timeline.mjs && node --check src/core/ecosystem.mjs && node --check src/node/tts.mjs && node --check src/node/sfx.mjs && node --check src/node/music.mjs && node --check src/cli/tts.mjs && node --check src/cli/sfx.mjs && node --check src/cli/qa.mjs && node --check src/cli/plan.mjs && node --check src/cli/movie.mjs && node --check src/cli/discover.mjs && node --check src/node/ffmpeg-frame-pipe.mjs && node --check src/cli/render.mjs && node --check src/browser/camera-director.mjs && node --check src/browser/look-pipeline.mjs && node --check src/browser/stage-runner.mjs && node --check src/adapters/glb-actor.mjs && node --check src/adapters/forest-oak.mjs && node --check src/adapters/vfx-pack.mjs && node --check src/adapters/heart-attack.mjs",
     "probe": "node tools/phase0-probe.mjs",
     "benchmark": "node tools/benchmark.mjs",
+    "plan": "node src/cli/plan.mjs",
+    "discover": "node src/cli/discover.mjs",
     "preview": "node src/cli/preview.mjs",
+    "qa": "node src/cli/qa.mjs",
+    "tts": "node src/cli/tts.mjs",
+    "sfx": "node src/cli/sfx.mjs",
+    "movie": "node src/cli/movie.mjs",
     "render": "node src/cli/render.mjs",
     "verify": "node src/cli/verify.mjs",
     "test": "node --test test/*.test.mjs && node tools/server-smoke.mjs",

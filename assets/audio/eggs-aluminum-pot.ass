@@ -1,0 +1,28 @@
+[Script Info]
+Title: Why does a pot turn black when boiling eggs?
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,DejaVu Sans,34,&H00FFFFFF,&H00FFFFFF,&H000B1117,&H90000000,-1,0,0,0,100,100,0.5,0,1,3,2,8,48,48,74,1
+Style: Caption,DejaVu Sans,38,&H00FFFFFF,&H00FFE066,&H000C1219,&HB0000000,-1,0,0,0,100,100,0.2,0,1,3.5,2,2,54,54,116,1
+Style: Tag,DejaVu Sans,24,&H009CD4FF,&H00FFFFFF,&H000B1117,&H80000000,-1,0,0,0,100,100,1.6,0,1,2.5,1,8,48,48,38,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:05.80,Tag,,0,0,0,,KITCHEN CHEMISTRY
+Dialogue: 0,0:00:00.20,0:00:05.80,Title,,0,0,0,,Why do pots turn black\Nwhen boiling eggs?
+Dialogue: 0,0:00:00.30,0:00:03.20,Caption,,0,0,0,,Ever boil eggs in an\N{\c&H00D4E4FF&}aluminum pot{\c&H00FFFFFF&}...
+Dialogue: 0,0:00:03.20,0:00:05.90,Caption,,0,0,0,,and watch the shiny metal\Nturn {\c&H008095FF&}dark black{\c&H00FFFFFF&}?
+Dialogue: 0,0:00:06.10,0:00:13.80,Tag,,0,0,0,,3D CROSS-SECTION
+Dialogue: 0,0:00:06.20,0:00:09.60,Caption,,0,0,0,,It's not dirt — {\c&H0066E0FF&}it's chemistry.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:09.60,0:00:13.90,Caption,,0,0,0,,Heat releases tiny {\c&H004CE4FF&}sulfur particles{\c&H00FFFFFF&}\Ninto alkaline boiling water.
+Dialogue: 0,0:00:14.10,0:00:21.80,Tag,,0,0,0,,MACRO REACTION
+Dialogue: 0,0:00:14.20,0:00:17.80,Caption,,0,0,0,,{\c&H004CE4FF&}Hydrogen sulfide{\c&H00FFFFFF&} reacts with\Nthe hot aluminum wall...
+Dialogue: 0,0:00:17.80,0:00:21.90,Caption,,0,0,0,,forming a harmless dark\N{\c&H00C8CED6&}oxide / sulfide layer.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:22.10,0:00:29.80,Tag,,0,0,0,,THE INSTANT FIX
+Dialogue: 0,0:00:22.20,0:00:25.60,Caption,,0,0,0,,Just add a splash of\N{\c&H003CE2FF&}lemon juice or vinegar{\c&H00FFFFFF&}!
+Dialogue: 0,0:00:25.60,0:00:29.80,Caption,,0,0,0,,The acid dissolves the layer —\Nback to {\c&H00FFE8C8&}gleaming silver.{\c&H00FFFFFF&}

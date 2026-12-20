@@ -1,0 +1,62 @@
+{
+  "id": "shot2-reaction-b",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "e4ebc049236ac86e",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 2004580,
+      "text": "Heat"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 2622500,
+      "duration": 4009580,
+      "text": "releases"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 6750000,
+      "duration": 3655830,
+      "text": "tiny"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 10523750,
+      "duration": 3891660,
+      "text": "sulfur"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 14532910,
+      "duration": 5070830,
+      "text": "particles"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 19721660,
+      "duration": 2004580,
+      "text": "into"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 21844160,
+      "duration": 5542500,
+      "text": "alkaline"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 27504580,
+      "duration": 3537910,
+      "text": "boiling"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 31160410,
+      "duration": 3537910,
+      "text": "water"
+    }
+  ]
+}

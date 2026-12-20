@@ -1,0 +1,31 @@
+1
+00:00:00,250 --> 00:00:01,835
+Ever boil eggs in an aluminum pot,
+
+2
+00:00:03,100 --> 00:00:04,929
+and watch the shiny metal turn dark black?
+
+3
+00:00:06,180 --> 00:00:07,895
+It's not dirt. It's chemistry!
+
+4
+00:00:09,350 --> 00:00:12,625
+Heat releases tiny sulfur particles into alkaline boiling water.
+
+5
+00:00:14,180 --> 00:00:16,630
+Hydrogen sulfide reacts with the hot aluminum wall,
+
+6
+00:00:17,850 --> 00:00:20,217
+forming a harmless dark oxide sulfide layer.
+
+7
+00:00:22,150 --> 00:00:24,095
+Just add a splash of lemon juice or vinegar!
+
+8
+00:00:25,550 --> 00:00:28,264
+The acid dissolves the layer, back to gleaming silver.

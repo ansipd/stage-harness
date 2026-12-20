@@ -1,0 +1,62 @@
+{
+  "id": "shot4-fix-a",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "7ebbdbabf46dab23",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 2476250,
+      "text": "Just"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 3094160,
+      "duration": 825410,
+      "text": "add"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 4037910,
+      "duration": 471659,
+      "text": "a"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 4627500,
+      "duration": 3891660,
+      "text": "splash"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 8636660,
+      "duration": 1061250,
+      "text": "of"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 9815830,
+      "duration": 2594160,
+      "text": "lemon"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 12528330,
+      "duration": 3184160,
+      "text": "juice"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 15830000,
+      "duration": 1179160,
+      "text": "or"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 17127500,
+      "duration": 4009580,
+      "text": "vinegar"
+    }
+  ]
+}

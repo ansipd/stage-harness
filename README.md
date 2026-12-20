@@ -178,12 +178,6 @@ Failed loads identify browser console errors, module URL failures and shader err
 
 Memory reports use maximum **sampled working-set RSS** for harness Node, FFmpeg and CDP-reported browser workers, not whole-system usage. CPU-safe/low runs fail if that value reaches 2 GiB. GPU info-memory is separately evaluated by the adapter verification gate.
 
-## Explanatory kitchen demo
-
-The included **"Why does a pot bottom turn black while boiling eggs?"** scene uses the same fixed clock, renderer, lighting and meter-based normalization. It combines a procedural brushed-metal pot, boiling eggs, animated gas flames, visible soot deposition, camera shots, readable captions and locally synthesized narration with original boiling ambience.
-
-See [the kitchen demo brief](docs/kitchen-soot-demo.md) for the explanation, cleaning/safety caveats and reproduction commands. Edit `tools/generate-soot-narration.ps1` to change the script or timing, then use `npm run render -- scenes/why-pot-bottom-black.json --out artifacts/why-pot-bottom-black.mp4` for a native portrait MP4.
-
 ## License
 
 Harness code is MIT. Three.js is MIT; Playwright is Apache-2.0; FFmpeg is provided by its own distribution. See `LICENSE` and preserve the notices for dependencies and assets when redistributing them. The original test fixture is explicitly CC0-1.0; it is not a substitute for a supplied actor model.

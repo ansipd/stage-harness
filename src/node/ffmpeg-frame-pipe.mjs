@@ -3,9 +3,11 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { findFfmpeg } from '../core/platform.mjs';
 
+import { buildDuckVolumeExpr } from '../core/tts-timeline.mjs';
+
 /** Raw canvas JPEG -> libx264/yuv420p, with actual stdin backpressure. */
 export class FfmpegFramePipe {
-  constructor({ output, width, height, frameCount, fps = 24, audio = [], budgetQuality = false }) {
+  constructor({ output, width, height, frameCount, fps = 24, audio = [], voiceover = null, budgetQuality = false }) {
     this.output = path.resolve(output);
     this.temporary = path.join(path.dirname(this.output), path.basename(this.output, '.mp4') + '.part.mp4');
     this.width = width; this.height = height; this.frameCount = frameCount;
@@ -13,14 +15,35 @@ export class FfmpegFramePipe {
     const duration = frameCount / fps;
     const args = ['-hide_banner', '-loglevel', 'warning', '-y',
       '-f', 'image2pipe', '-vcodec', 'mjpeg', '-framerate', String(fps), '-i', 'pipe:0'];
+    const hasVoice = Boolean(voiceover?.voiceMasterPath);
+    if (hasVoice) args.push('-i', voiceover.voiceMasterPath);
     for (const item of audio) {
       if (item.loop) args.push('-stream_loop', '-1');
       args.push('-i', item.path);
     }
     args.push('-map', '0:v:0');
-    if (audio.length) {
-      const mixer = audio.map((item, i) => `[${i + 1}:a]adelay=${Math.round((item.startSec || 0) * 1000)}:all=1,volume=${item.volume ?? 1}[a${i}]`);
-      mixer.push(`${audio.map((_, i) => `[a${i}]`).join('')}amix=inputs=${audio.length}:duration=longest:normalize=0,alimiter=limit=.94,aresample=48000[aout]`);
+    if (hasVoice || audio.length) {
+      const mixer = [];
+      const mixLabels = [];
+      if (hasVoice) {
+        mixer.push('[1:a]volume=1.08[voice]');
+        mixLabels.push('[voice]');
+      }
+      const sfxInputOffset = hasVoice ? 2 : 1;
+      for (let i = 0; i < audio.length; i++) {
+        const item = audio[i];
+        const delayMs = Math.round((item.startSec || 0) * 1000);
+        const baseVol = item.volume ?? 1;
+        const volExpr = hasVoice && voiceover.duckSfx
+          ? `volume='${buildDuckVolumeExpr(voiceover.duckSpans, { baseVolume: baseVol, duckLevel: voiceover.duckLevel })}':eval=frame`
+          : `volume=${baseVol}`;
+        mixer.push(`[${i + sfxInputOffset}:a]adelay=${delayMs}:all=1,${volExpr}[a${i}]`);
+        mixLabels.push(`[a${i}]`);
+      }
+      const post = hasVoice
+        ? `loudnorm=I=${voiceover.targetLufs ?? -14}:TP=-1.0:LRA=9,aresample=48000`
+        : 'alimiter=limit=.94,aresample=48000';
+      mixer.push(`${mixLabels.join('')}amix=inputs=${mixLabels.length}:duration=longest:normalize=0,${post}[aout]`);
       args.push('-filter_complex', mixer.join(';'), '-map', '[aout]', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000');
     } else args.push('-an');
     args.push('-c:v', 'libx264', '-preset', budgetQuality ? 'veryfast' : 'slow',

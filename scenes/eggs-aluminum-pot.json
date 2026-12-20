@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "name": "eggs-aluminum-pot",
+  "seed": 420819,
+  "fps": 24,
+  "durationSec": 30,
+  "aspect": "9:16",
+  "quality": "low",
+  "look": "realistic_kitchen",
+  "modules": [
+    {
+      "id": "pot-stage",
+      "adapter": "boiling-pot",
+      "params": {
+        "seed": 1042,
+        "bubbleCount": 220,
+        "sulfurCount": 140,
+        "mineralCount": 90,
+        "steamCount": 16
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "hook-close-up",
+      "fromSec": 0,
+      "toSec": 5.958333333333333,
+      "from": { "position": [0.96, 1.38, 2.08], "target": [0, 0.36, 0], "fov": 45 },
+      "to": { "position": [0.46, 1.30, 1.56], "target": [0, 0.40, -0.02], "fov": 43 },
+      "easing": "easeInOut",
+      "handheld": { "amplitude": 0.008, "frequency": 0.55, "seed": 11 }
+    },
+    {
+      "id": "hidden-reaction-cutaway",
+      "fromSec": 6,
+      "toSec": 13.958333333333334,
+      "from": { "position": [0.18, 0.70, 2.18], "target": [0, 0.36, 0.02], "fov": 43 },
+      "to": { "position": [-0.08, 0.58, 1.84], "target": [0, 0.36, 0.02], "fov": 40 },
+      "easing": "smoothstep",
+      "handheld": { "amplitude": 0.005, "frequency": 0.48, "seed": 22 }
+    },
+    {
+      "id": "macro-oxidation",
+      "fromSec": 14,
+      "toSec": 21.958333333333332,
+      "from": { "position": [-0.26, 0.72, 0.32], "target": [0.14, 0.39, -0.44], "fov": 46 },
+      "to": { "position": [-0.14, 0.65, 0.22], "target": [0.16, 0.38, -0.44], "fov": 42 },
+      "easing": "easeInOut",
+      "handheld": { "amplitude": 0.004, "frequency": 0.65, "seed": 33 }
+    },
+    {
+      "id": "lemon-fix-payoff",
+      "fromSec": 22,
+      "toSec": 30,
+      "from": { "position": [0.64, 1.56, 1.88], "target": [0, 0.40, 0], "fov": 45 },
+      "to": { "position": [-0.48, 1.38, 1.62], "target": [0, 0.38, 0], "fov": 42 },
+      "easing": "smoothstep",
+      "handheld": { "amplitude": 0.007, "frequency": 0.5, "seed": 44 }
+    }
+  ],
+  "audio": [
+    { "path": "assets/audio/boiling-eggs-sfx.wav", "volume": 0.9, "startSec": 0, "loop": false }
+  ],
+  "voiceover": {
+    "provider": "edge",
+    "voice": "en-US-AndrewNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "duckSfx": true,
+    "duckLevel": 0.34,
+    "targetLufs": -14,
+    "autoFit": true,
+    "maxTempo": 1.18,
+    "segments": [
+      {
+        "id": "shot1-hook-a",
+        "startSec": 0.25,
+        "maxDurationSec": 2.75,
+        "text": "Ever boil eggs in an aluminum pot,",
+        "caption": "Ever boil eggs in an\\N{\\c&H00D4E4FF&}aluminum pot{\\c&H00FFFFFF&}..."
+      },
+      {
+        "id": "shot1-hook-b",
+        "startSec": 3.10,
+        "maxDurationSec": 2.70,
+        "text": "and watch the shiny metal turn dark black?",
+        "caption": "and watch the shiny metal\\Nturn {\\c&H008095FF&}dark black{\\c&H00FFFFFF&}?"
+      },
+      {
+        "id": "shot2-reaction-a",
+        "startSec": 6.18,
+        "maxDurationSec": 2.85,
+        "text": "It's not dirt. It's chemistry!",
+        "caption": "It's not dirt — {\\c&H0066E0FF&}it's chemistry.{\\c&H00FFFFFF&}"
+      },
+      {
+        "id": "shot2-reaction-b",
+        "startSec": 9.35,
+        "maxDurationSec": 4.35,
+        "text": "Heat releases tiny sulfur particles into alkaline boiling water.",
+        "caption": "Heat releases tiny {\\c&H004CE4FF&}sulfur particles{\\c&H00FFFFFF&}\\Ninto alkaline boiling water."
+      },
+      {
+        "id": "shot3-oxidation-a",
+        "startSec": 14.18,
+        "maxDurationSec": 3.40,
+        "text": "Hydrogen sulfide reacts with the hot aluminum wall,",
+        "caption": "{\\c&H004CE4FF&}Hydrogen sulfide{\\c&H00FFFFFF&} reacts with\\Nthe hot aluminum wall..."
+      },
+      {
+        "id": "shot3-oxidation-b",
+        "startSec": 17.85,
+        "maxDurationSec": 3.85,
+        "text": "forming a harmless dark oxide sulfide layer.",
+        "caption": "forming a harmless dark\\N{\\c&H00C8CED6&}oxide / sulfide layer.{\\c&H00FFFFFF&}"
+      },
+      {
+        "id": "shot4-fix-a",
+        "startSec": 22.15,
+        "maxDurationSec": 3.20,
+        "text": "Just add a splash of lemon juice or vinegar!",
+        "caption": "Just add a splash of\\N{\\c&H003CE2FF&}lemon juice or vinegar{\\c&H00FFFFFF&}!"
+      },
+      {
+        "id": "shot4-fix-b",
+        "startSec": 25.55,
+        "maxDurationSec": 4.00,
+        "text": "The acid dissolves the layer, back to gleaming silver.",
+        "caption": "The acid dissolves the layer —\\Nback to {\\c&H00FFE8C8&}gleaming silver.{\\c&H00FFFFFF&}"
+      }
+    ]
+  },
+  "captions": {
+    "title": "Why does a pot turn black when boiling eggs?",
+    "titleBanner": {
+      "startSec": 0.2,
+      "endSec": 5.8,
+      "text": "Why do pots turn black\\Nwhen boiling eggs?"
+    },
+    "tags": [
+      { "startSec": 0.2, "endSec": 5.8, "text": "KITCHEN CHEMISTRY" },
+      { "startSec": 6.1, "endSec": 13.8, "text": "3D CROSS-SECTION" },
+      { "startSec": 14.1, "endSec": 21.8, "text": "MACRO REACTION" },
+      { "startSec": 22.1, "endSec": 29.8, "text": "THE INSTANT FIX" }
+    ]
+  }
+}

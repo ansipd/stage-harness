@@ -1,0 +1,520 @@
+{
+  "scene": "eggs-aluminum-pot",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "durationSec": 30,
+  "sampleRate": 48000,
+  "duckSfx": true,
+  "duckLevel": 0.34,
+  "targetLufs": -14,
+  "voiceMasterPath": "/app/applet/assets/audio/generated/eggs-aluminum-pot/voiceover.wav",
+  "relativeVoiceMasterPath": "assets/audio/generated/eggs-aluminum-pot/voiceover.wav",
+  "srtPath": "/app/applet/assets/audio/generated/eggs-aluminum-pot/eggs-aluminum-pot.srt",
+  "assPath": "/app/applet/assets/audio/generated/eggs-aluminum-pot/eggs-aluminum-pot.ass",
+  "duckSpans": [
+    {
+      "startSec": 0.17,
+      "endSec": 1.995
+    },
+    {
+      "startSec": 3.02,
+      "endSec": 5.089
+    },
+    {
+      "startSec": 6.1,
+      "endSec": 8.055
+    },
+    {
+      "startSec": 9.27,
+      "endSec": 12.785
+    },
+    {
+      "startSec": 14.1,
+      "endSec": 16.79
+    },
+    {
+      "startSec": 17.77,
+      "endSec": 20.377
+    },
+    {
+      "startSec": 22.07,
+      "endSec": 24.255
+    },
+    {
+      "startSec": 25.47,
+      "endSec": 28.424
+    }
+  ],
+  "segments": [
+    {
+      "id": "shot1-hook-a",
+      "text": "Ever boil eggs in an aluminum pot,",
+      "caption": "Ever boil eggs in an\\N{\\c&H00D4E4FF&}aluminum pot{\\c&H00FFFFFF&}...",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot1-hook-a.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot1-hook-a.wav",
+      "startSec": 0.25,
+      "endSec": 1.8346,
+      "durationSec": 1.5846,
+      "rawDurationSec": 2.496,
+      "maxDurationSec": 2.75,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "Ever",
+          "startSec": 0.25,
+          "endSec": 0.5212
+        },
+        {
+          "text": "boil",
+          "startSec": 0.25,
+          "endSec": 0.533
+        },
+        {
+          "text": "eggs",
+          "startSec": 0.4677,
+          "endSec": 0.6917
+        },
+        {
+          "text": "in",
+          "startSec": 0.7035,
+          "endSec": 0.7861
+        },
+        {
+          "text": "an",
+          "startSec": 0.7979,
+          "endSec": 0.8686
+        },
+        {
+          "text": "aluminum",
+          "startSec": 0.8804,
+          "endSec": 1.2814
+        },
+        {
+          "text": "pot",
+          "startSec": 1.2932,
+          "endSec": 1.5762
+        }
+      ]
+    },
+    {
+      "id": "shot1-hook-b",
+      "text": "and watch the shiny metal turn dark black?",
+      "caption": "and watch the shiny metal\\Nturn {\\c&H008095FF&}dark black{\\c&H00FFFFFF&}?",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot1-hook-b.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot1-hook-b.wav",
+      "startSec": 3.1,
+      "endSec": 4.9288,
+      "durationSec": 1.8288,
+      "rawDurationSec": 2.448,
+      "maxDurationSec": 2.7,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "and",
+          "startSec": 3.1,
+          "endSec": 3.3005
+        },
+        {
+          "text": "watch",
+          "startSec": 3.1,
+          "endSec": 3.2769
+        },
+        {
+          "text": "the",
+          "startSec": 3.2723,
+          "endSec": 3.3431
+        },
+        {
+          "text": "shiny",
+          "startSec": 3.3549,
+          "endSec": 3.7204
+        },
+        {
+          "text": "metal",
+          "startSec": 3.7322,
+          "endSec": 3.9916
+        },
+        {
+          "text": "turn",
+          "startSec": 4.0034,
+          "endSec": 4.2629
+        },
+        {
+          "text": "dark",
+          "startSec": 4.2982,
+          "endSec": 4.5459
+        },
+        {
+          "text": "black",
+          "startSec": 4.5577,
+          "endSec": 4.9115
+        }
+      ]
+    },
+    {
+      "id": "shot2-reaction-a",
+      "text": "It's not dirt. It's chemistry!",
+      "caption": "It's not dirt — {\\c&H0066E0FF&}it's chemistry.{\\c&H00FFFFFF&}",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot2-reaction-a.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot2-reaction-a.wav",
+      "startSec": 6.18,
+      "endSec": 7.8952,
+      "durationSec": 1.7152,
+      "rawDurationSec": 2.208,
+      "maxDurationSec": 2.85,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "It's",
+          "startSec": 6.18,
+          "endSec": 6.404
+        },
+        {
+          "text": "not",
+          "startSec": 6.2441,
+          "endSec": 6.421
+        },
+        {
+          "text": "dirt",
+          "startSec": 6.4328,
+          "endSec": 6.7158
+        },
+        {
+          "text": "It's",
+          "startSec": 7.0578,
+          "endSec": 7.2582
+        },
+        {
+          "text": "chemistry",
+          "startSec": 7.27,
+          "endSec": 7.8243
+        }
+      ]
+    },
+    {
+      "id": "shot2-reaction-b",
+      "text": "Heat releases tiny sulfur particles into alkaline boiling water.",
+      "caption": "Heat releases tiny {\\c&H004CE4FF&}sulfur particles{\\c&H00FFFFFF&}\\Ninto alkaline boiling water.",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot2-reaction-b.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot2-reaction-b.wav",
+      "startSec": 9.35,
+      "endSec": 12.6253,
+      "durationSec": 3.2753,
+      "rawDurationSec": 3.816,
+      "maxDurationSec": 4.35,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "Heat",
+          "startSec": 9.35,
+          "endSec": 9.5505
+        },
+        {
+          "text": "releases",
+          "startSec": 9.3689,
+          "endSec": 9.7699
+        },
+        {
+          "text": "tiny",
+          "startSec": 9.7817,
+          "endSec": 10.1473
+        },
+        {
+          "text": "sulfur",
+          "startSec": 10.1591,
+          "endSec": 10.5482
+        },
+        {
+          "text": "particles",
+          "startSec": 10.56,
+          "endSec": 11.0671
+        },
+        {
+          "text": "into",
+          "startSec": 11.0789,
+          "endSec": 11.2793
+        },
+        {
+          "text": "alkaline",
+          "startSec": 11.2911,
+          "endSec": 11.8454
+        },
+        {
+          "text": "boiling",
+          "startSec": 11.8572,
+          "endSec": 12.2109
+        },
+        {
+          "text": "water",
+          "startSec": 12.2227,
+          "endSec": 12.5765
+        }
+      ]
+    },
+    {
+      "id": "shot3-oxidation-a",
+      "text": "Hydrogen sulfide reacts with the hot aluminum wall,",
+      "caption": "{\\c&H004CE4FF&}Hydrogen sulfide{\\c&H00FFFFFF&} reacts with\\Nthe hot aluminum wall...",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot3-oxidation-a.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot3-oxidation-a.wav",
+      "startSec": 14.18,
+      "endSec": 16.6303,
+      "durationSec": 2.4503,
+      "rawDurationSec": 3.264,
+      "maxDurationSec": 3.4,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "Hydrogen",
+          "startSec": 14.18,
+          "endSec": 14.6635
+        },
+        {
+          "text": "sulfide",
+          "startSec": 14.3591,
+          "endSec": 14.8898
+        },
+        {
+          "text": "reacts",
+          "startSec": 14.9016,
+          "endSec": 15.2908
+        },
+        {
+          "text": "with",
+          "startSec": 15.3025,
+          "endSec": 15.4204
+        },
+        {
+          "text": "the",
+          "startSec": 15.4323,
+          "endSec": 15.4912
+        },
+        {
+          "text": "hot",
+          "startSec": 15.503,
+          "endSec": 15.7742
+        },
+        {
+          "text": "aluminum",
+          "startSec": 15.786,
+          "endSec": 16.1634
+        },
+        {
+          "text": "wall",
+          "startSec": 16.1752,
+          "endSec": 16.4228
+        }
+      ]
+    },
+    {
+      "id": "shot3-oxidation-b",
+      "text": "forming a harmless dark oxide sulfide layer.",
+      "caption": "forming a harmless dark\\N{\\c&H00C8CED6&}oxide / sulfide layer.{\\c&H00FFFFFF&}",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot3-oxidation-b.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot3-oxidation-b.wav",
+      "startSec": 17.85,
+      "endSec": 20.2166,
+      "durationSec": 2.3666,
+      "rawDurationSec": 2.928,
+      "maxDurationSec": 3.85,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "forming",
+          "startSec": 17.85,
+          "endSec": 18.2156
+        },
+        {
+          "text": "a",
+          "startSec": 18.0248,
+          "endSec": 18.0483
+        },
+        {
+          "text": "harmless",
+          "startSec": 18.0601,
+          "endSec": 18.5436
+        },
+        {
+          "text": "dark",
+          "startSec": 18.5554,
+          "endSec": 18.8266
+        },
+        {
+          "text": "oxide",
+          "startSec": 18.8738,
+          "endSec": 19.3455
+        },
+        {
+          "text": "sulfide",
+          "startSec": 19.3573,
+          "endSec": 19.8408
+        },
+        {
+          "text": "layer",
+          "startSec": 19.8526,
+          "endSec": 20.171
+        }
+      ]
+    },
+    {
+      "id": "shot4-fix-a",
+      "text": "Just add a splash of lemon juice or vinegar!",
+      "caption": "Just add a splash of\\N{\\c&H003CE2FF&}lemon juice or vinegar{\\c&H00FFFFFF&}!",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot4-fix-a.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot4-fix-a.wav",
+      "startSec": 22.15,
+      "endSec": 24.0947,
+      "durationSec": 1.9447,
+      "rawDurationSec": 2.472,
+      "maxDurationSec": 3.2,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "Just",
+          "startSec": 22.15,
+          "endSec": 22.3976
+        },
+        {
+          "text": "add",
+          "startSec": 22.2222,
+          "endSec": 22.3047
+        },
+        {
+          "text": "a",
+          "startSec": 22.3165,
+          "endSec": 22.3637
+        },
+        {
+          "text": "splash",
+          "startSec": 22.3755,
+          "endSec": 22.7647
+        },
+        {
+          "text": "of",
+          "startSec": 22.7764,
+          "endSec": 22.8825
+        },
+        {
+          "text": "lemon",
+          "startSec": 22.8943,
+          "endSec": 23.1537
+        },
+        {
+          "text": "juice",
+          "startSec": 23.1656,
+          "endSec": 23.484
+        },
+        {
+          "text": "or",
+          "startSec": 23.4957,
+          "endSec": 23.6137
+        },
+        {
+          "text": "vinegar",
+          "startSec": 23.6255,
+          "endSec": 24.0264
+        }
+      ]
+    },
+    {
+      "id": "shot4-fix-b",
+      "text": "The acid dissolves the layer, back to gleaming silver.",
+      "caption": "The acid dissolves the layer —\\Nback to {\\c&H00FFE8C8&}gleaming silver.{\\c&H00FFFFFF&}",
+      "provider": "edge",
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "cacheHit": true,
+      "path": "/app/applet/assets/audio/generated/eggs-aluminum-pot/shot4-fix-b.wav",
+      "relativePath": "assets/audio/generated/eggs-aluminum-pot/shot4-fix-b.wav",
+      "startSec": 25.55,
+      "endSec": 28.2643,
+      "durationSec": 2.7142,
+      "rawDurationSec": 3.24,
+      "maxDurationSec": 4,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": [
+        {
+          "text": "The",
+          "startSec": 25.55,
+          "endSec": 25.7387
+        },
+        {
+          "text": "acid",
+          "startSec": 25.5639,
+          "endSec": 25.9177
+        },
+        {
+          "text": "dissolves",
+          "startSec": 25.9295,
+          "endSec": 26.2715
+        },
+        {
+          "text": "the",
+          "startSec": 26.2832,
+          "endSec": 26.3775
+        },
+        {
+          "text": "layer",
+          "startSec": 26.3894,
+          "endSec": 26.7196
+        },
+        {
+          "text": "back",
+          "startSec": 27.0026,
+          "endSec": 27.2148
+        },
+        {
+          "text": "to",
+          "startSec": 27.2266,
+          "endSec": 27.2974
+        },
+        {
+          "text": "gleaming",
+          "startSec": 27.3092,
+          "endSec": 27.7219
+        },
+        {
+          "text": "silver",
+          "startSec": 27.7337,
+          "endSec": 28.1936
+        }
+      ]
+    }
+  ]
+}

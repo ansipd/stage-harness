@@ -39,55 +39,102 @@
         }
       }
     },
-    "kitchen-soot": {
-      "module": "/adapters/kitchen-soot.mjs",
-      "license": "MIT",
-      "source": "Original procedural kitchen, cookware, water, flame and soot implementation.",
-      "tags": ["kitchen", "cooking", "flame", "gas", "soot", "boiling", "eggs", "educational"],
-      "vramCostMiB": 18,
-      "paramsSchema": {
-        "type": "object",
-        "properties": {
-          "seed": {"type":"integer","default":317},
-          "poorEndSec": {"type":"number","default":11,"minimum":0,"maximum":120},
-          "goodStartSec": {"type":"number","default":22,"minimum":0,"maximum":120},
-          "cleanStartSec": {"type":"number","default":31,"minimum":0,"maximum":180}
-        }
-      }
-    },
-    "story-captions": {
-      "module": "/adapters/story-captions.mjs",
-      "license": "MIT",
-      "source": "Original camera-attached CanvasTexture captions, synchronized with scene duration.",
-      "tags": ["education", "captions", "labels", "hud", "narrative"],
-      "vramCostMiB": 2,
-      "paramsSchema": {
-        "type": "object",
-        "properties": {
-          "segments": {"type":"array"},
-          "footer": {"type":"string","default":"Illustrated combustion • soot particles exaggerated"}
-        },
-        "required": ["segments"]
-      }
-    },
     "glb-actor": {
       "module": "/adapters/glb-actor.mjs",
       "license": "MIT",
-      "source": "Original adapter; asset and asset license are supplied by params.url.",
-      "tags": ["glb", "gltf", "rigged", "actor", "wildlife", "humans", "props", "waypoints"],
+      "source": "Original adapter with clipSchedule crossfading, morph-target lip-sync, expressions, blinking, and breathing; asset license supplied by params.url.",
+      "tags": ["glb", "gltf", "rigged", "actor", "wildlife", "humans", "lipsync", "props", "waypoints"],
       "vramCostMiB": 28,
       "paramsSchema": {
-        "type":"object",
+        "type": "object",
         "properties": {
           "url": {"type":"string"},
           "clipName": {"type":"string"},
+          "clipSchedule": {"type":"array"},
           "targetHeightMeters": {"type":"number","default":1.8,"minimum":0.001,"maximum":100},
           "speedMetersPerSec": {"type":"number","default":0.65,"minimum":0,"maximum":100},
           "waypoints": {"type":"array"},
           "loop": {"type":"boolean","default":true},
-          "yawOffset": {"type":"number","default":0,"minimum":-7,"maximum":7}
+          "yawOffset": {"type":"number","default":0,"minimum":-7,"maximum":7},
+          "breathing": {"type":"boolean","default":true},
+          "lipSyncWords": {"type":"array"},
+          "expressions": {"type":"object"}
         },
         "required":["url"]
+      }
+    },
+    "boiling-pot": {
+      "module": "/adapters/boiling-pot.mjs",
+      "license": "MIT",
+      "source": "Original procedural aluminum pot, gas stove, eggs cutaway, PBR oxidation shader, bubbles, sulfur particles, steam, and lemon slice.",
+      "tags": ["kitchen", "science", "cutaway", "shader", "oxidation", "water", "particles"],
+      "vramCostMiB": 18,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "seed": {"type":"integer","default":1042,"minimum":0,"maximum":100000},
+          "bubbleCount": {"type":"integer","default":220,"minimum":40,"maximum":400},
+          "sulfurCount": {"type":"integer","default":140,"minimum":20,"maximum":300},
+          "mineralCount": {"type":"integer","default":90,"minimum":10,"maximum":200},
+          "steamCount": {"type":"integer","default":16,"minimum":0,"maximum":30}
+        }
+      }
+    },
+    "forest-oak": {
+      "module": "/adapters/forest-oak.mjs",
+      "license": "MIT",
+      "source": "Original procedural English Oak, recursive tapered branching, lobed alpha-tested leaf clusters, forest grove, grass, wildflowers, and deterministic wind sway.",
+      "tags": ["tree", "oak", "forest", "garden", "nature", "foliage", "procedural", "wind"],
+      "vramCostMiB": 22,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "seed": {"type":"integer","default":5221,"minimum":0,"maximum":100000},
+          "heightMeters": {"type":"number","default":8.5,"minimum":2.0,"maximum":24.0},
+          "branchDepth": {"type":"integer","default":4,"minimum":2,"maximum":5},
+          "leafClusters": {"type":"integer","default":360,"minimum":60,"maximum":900},
+          "groveCount": {"type":"integer","default":0,"minimum":0,"maximum":8},
+          "gardenGrass": {"type":"integer","default":280,"minimum":0,"maximum":1200},
+          "wildflowers": {"type":"integer","default":36,"minimum":0,"maximum":180},
+          "windStrength": {"type":"number","default":1.0,"minimum":0,"maximum":3.0},
+          "showGround": {"type":"boolean","default":true}
+        }
+      }
+    },
+    "vfx-pack": {
+      "module": "/adapters/vfx-pack.mjs",
+      "license": "MIT",
+      "source": "Original reusable cinematic atmosphere and VFX kit (sun god-rays, dust motes, fireflies, embers, smoke plume, medical pulse shockwave).",
+      "tags": ["vfx", "god-rays", "dust", "fireflies", "embers", "smoke", "atmosphere", "pulse"],
+      "vramCostMiB": 6,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {"type":"string","default":"sunbeams_dust","enum":["sunbeams_dust","fireflies","embers","smoke_plume","medical_pulse"]},
+          "seed": {"type":"integer","default":3031,"minimum":0,"maximum":100000},
+          "areaMeters": {"type":"number","default":10,"minimum":1,"maximum":60},
+          "heightMeters": {"type":"number","default":6,"minimum":1,"maximum":30},
+          "particleCount": {"type":"integer","default":140,"minimum":12,"maximum":600},
+          "shaftCount": {"type":"integer","default":4,"minimum":0,"maximum":10},
+          "intensity": {"type":"number","default":1.0,"minimum":0.1,"maximum":3.0}
+        }
+      }
+    },
+    "heart-attack": {
+      "module": "/adapters/heart-attack.mjs",
+      "license": "MIT",
+      "source": "Original procedural anatomical beating human heart, coronary artery plaque/clot occlusion, flowing red blood cells, ischemic myocardium shift, and ribcage silhouette.",
+      "tags": ["medical", "anatomy", "human", "heart", "cutaway", "blood", "science", "explainer"],
+      "vramCostMiB": 16,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "seed": {"type":"integer","default":9012,"minimum":0,"maximum":100000},
+          "blockageStartSec": {"type":"number","default":3.0,"minimum":0,"maximum":60},
+          "fullClotSec": {"type":"number","default":9.0,"minimum":0.5,"maximum":120},
+          "rbcCount": {"type":"integer","default":96,"minimum":20,"maximum":240},
+          "showRibcage": {"type":"boolean","default":true}
+        }
       }
     }
   }

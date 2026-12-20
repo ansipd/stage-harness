@@ -1,0 +1,62 @@
+{
+  "id": "shot4-fix-b",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "c56836ee6d7c9929",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 1886660,
+      "text": "The"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 2504580,
+      "duration": 3537910,
+      "text": "acid"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 6160410,
+      "duration": 3420000,
+      "text": "dissolves"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 9697910,
+      "duration": 943330,
+      "text": "the"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 10759580,
+      "duration": 3302080,
+      "text": "layer"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 16891660,
+      "duration": 2122500,
+      "text": "back"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 19132080,
+      "duration": 707500,
+      "text": "to"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 19957500,
+      "duration": 4127500,
+      "text": "gleaming"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 24202910,
+      "duration": 4599160,
+      "text": "silver"
+    }
+  ]
+}

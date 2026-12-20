@@ -1,0 +1,56 @@
+{
+  "id": "shot1-hook-b",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "65c56c159b9bbcb6",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 2004580,
+      "text": "and"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 2622500,
+      "duration": 1768750,
+      "text": "watch"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 4509580,
+      "duration": 707500,
+      "text": "the"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 5335000,
+      "duration": 3655830,
+      "text": "shiny"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 9108330,
+      "duration": 2594160,
+      "text": "metal"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 11820830,
+      "duration": 2594160,
+      "text": "turn"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 14768750,
+      "duration": 2476250,
+      "text": "dark"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 17363330,
+      "duration": 3537910,
+      "text": "black"
+    }
+  ]
+}

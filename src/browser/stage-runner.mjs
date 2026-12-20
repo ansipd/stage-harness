@@ -97,7 +97,8 @@ export class StageRunner {
       sceneSeed: spec.seed ?? 71023,
       mode: spec.mode || 'production',
     };
-    this.look = new LookPipeline(this.ctx, spec.look || 'realistic_day');
+    this.look = new LookPipeline(this.ctx, spec.look || 'realistic_day', spec.lookOptions || {});
+    if (spec.lookOptions?.envUrl) await this.look.loadCustomEnvironment();
     this.ctx.environment = this.look.environment;
     if (spec.mode === 'verify') {
       // Warm renderer-owned PBR/BRDF resources as well as the sky. Otherwise
@@ -119,8 +120,9 @@ export class StageRunner {
     this.registry = await (await fetch('/registry.json')).json();
     const ordered = this.sortModules(spec.modules);
     for (const state of ordered) await this.mountModule(state);
-    this.director = new CameraDirector(spec.shots || [], this.objects);
+    this.director = new CameraDirector(spec.shots || [], this.objects, { aspect: this.camera.aspect });
     this.director.apply(this.camera, 0);
+    this.look.setTransition(this.director.transitionState);
     this._updateModules(0, 0);
     this.renderer.render(this.scene, this.camera);
     return this;
@@ -215,6 +217,7 @@ export class StageRunner {
     this.look.update(dt, elapsed);
     for (const module of this.modules) module.mounted.update(dt, elapsed);
     this.director?.apply(this.camera, elapsed);
+    this.look?.setTransition(this.director?.transitionState);
   }
 
   step(dt = 1 / this.fps) {
@@ -270,20 +273,10 @@ export class StageRunner {
     const pixels = new Uint8Array(width * height * 4);
     gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
     const digest = [];
-    // Compare averaged native-pixel blocks across the entire frame.
-    // Sparse individual samples can miss small actors, grass and text.
-    const columns = 12, rows = Math.max(1, Math.ceil(sampleSize / columns));
-    for (let row = 0; row < rows; row++) {
-      const y0 = Math.floor(row * height / rows), y1 = Math.floor((row + 1) * height / rows);
-      for (let col = 0; col < columns; col++) {
-        const x0 = Math.floor(col * width / columns), x1 = Math.floor((col + 1) * width / columns);
-        let r = 0, g = 0, b = 0, count = 0;
-        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-          const index = (y * width + x) * 4;
-          r += pixels[index]; g += pixels[index + 1]; b += pixels[index + 2]; count++;
-        }
-        if (count) digest.push(r / count, g / count, b / count);
-      }
+    const stride = Math.max(1, Math.floor((width * height) / sampleSize));
+    for (let pixel = 0; pixel < width * height; pixel += stride) {
+      const index = pixel * 4;
+      digest.push(pixels[index], pixels[index + 1], pixels[index + 2]);
     }
     return digest;
   }

@@ -1,0 +1,50 @@
+{
+  "id": "shot3-oxidation-b",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "d7baa1772fa305ec",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 3655830,
+      "text": "forming"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 4273750,
+      "duration": 235829,
+      "text": "a"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 4627500,
+      "duration": 4835000,
+      "text": "harmless"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 9580000,
+      "duration": 2712080,
+      "text": "dark"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 12764160,
+      "duration": 4717080,
+      "text": "oxide"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 17599160,
+      "duration": 4835000,
+      "text": "sulfide"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 22552080,
+      "duration": 3184160,
+      "text": "layer"
+    }
+  ]
+}

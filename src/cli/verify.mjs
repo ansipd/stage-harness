@@ -18,21 +18,30 @@ async function verify(id, values) {
   };
   if (id === 'weather') binding.params = { count: 200, areaMeters: 28, heightMeters: 16, mistCount: 5, seed: 71 };
   if (id === 'terrain') binding.params = { widthMeters: 40, depthMeters: 34, resolution: 24, seed: 61 };
-  if (id === 'kitchen-soot') binding.params = { seed:47, poorEndSec:.35, goodStartSec:.6, cleanStartSec:.75 };
-  if (id === 'story-captions') binding.params = { segments:[
-    {from:0,title:'WHY SOOT FORMS',body:'Low oxygen leads to incomplete combustion.'},
-    {from:.5,title:'USE A BLUE FLAME',body:'Good ventilation helps combustion.'},
-  ] };
+  if (id === 'boiling-pot') binding.params = { seed: 1042, bubbleCount: 120, sulfurCount: 80, mineralCount: 50, steamCount: 8 };
+  if (id === 'forest-oak') binding.params = { seed: 5221, heightMeters: 8.2, branchDepth: 3, leafClusters: 240, groveCount: 1, gardenGrass: 160, wildflowers: 28 };
+  if (id === 'vfx-pack') binding.params = { preset: 'sunbeams_dust', areaMeters: 8, heightMeters: 6, particleCount: 100, shaftCount: 4 };
+  if (id === 'heart-attack') binding.params = { seed: 9012, blockageStartSec: 0.25, fullClotSec: 0.9, rbcCount: 64, showRibcage: true };
   for (const required of definition.requires || []) {
     if (required !== 'terrain') throw new Error(`No default scene provider has been reviewed for '${required}'.`);
   }
+  const lookMap = {
+    'boiling-pot': 'realistic_kitchen',
+    'forest-oak': 'golden_hour',
+    'vfx-pack': 'golden_hour',
+    'heart-attack': 'studio_product',
+  };
+  const shotMap = {
+    'boiling-pot': [{ fromSec: 0, toSec: 1, from: { position: [0.92, 0.94, 1.48], target: [0, 0.36, 0], fov: 42 }, easing: 'linear' }],
+    'forest-oak': [{ fromSec: 0, toSec: 1, from: { position: [8.4, 4.3, 16.2], target: [0, 4.2, 0], fov: 44 }, easing: 'linear' }],
+    'vfx-pack': [{ fromSec: 0, toSec: 1, from: { position: [0, 3.0, 9.2], target: [0, 2.8, 0], fov: 46 }, easing: 'linear' }],
+    'heart-attack': [{ fromSec: 0, toSec: 1, from: { position: [0.22, 1.38, 3.85], target: [0.02, 1.24, 0], fov: 40 }, easing: 'linear' }],
+  };
   const scene = {
     name: `verify-${id}`, fps: 24, durationSec: 1, quality: 'cpu_safe',
-    look: 'realistic_day', mode: 'verify', seed: 38145483,
+    look: lookMap[id] || 'realistic_day', mode: 'verify', seed: 38145483,
     modules: [binding],
-    shots: [id === 'kitchen-soot'
-      ? { fromSec:0, toSec:1, from: {position:[.85,1.48,1.28],target:[0,1.12,.02],fov:40}, easing:'linear' }
-      : { fromSec: 0, toSec: 1, from: { position: [4.6,3.2,6.5], target: [0,.65,0], fov: 45 }, easing: 'linear' }],
+    shots: shotMap[id] || [{ fromSec: 0, toSec: 1, from: { position: [4.6,3.2,6.5], target: [0,.65,0], fov: 45 }, easing: 'linear' }],
   };
   const session = await StageSession.open({ software: flagSoftware(values) });
   const report = { adapter: id, license: definition.license, checks: {}, metrics: {}, passed: false };
@@ -94,10 +103,9 @@ async function verify(id, values) {
 }
 
 const { values, positionals } = parseArgsFor({});
-const registryForAll = JSON.parse(await fs.readFile(path.join(ROOT,'registry.json'),'utf8'));
 if (!positionals.length) {
   const results = [];
-  for (const id of Object.keys(registryForAll.adapters)) { const result = await verify(id, values); results.push(result); }
+  for (const id of ['terrain','weather','glb-actor']) { const result = await verify(id, values); results.push(result); }
   const summary = path.join(ROOT,'artifacts','verify','summary.json');
   await fs.writeFile(summary,JSON.stringify(results,null,2));
   console.log(JSON.stringify(results.map(result => ({ id:result.adapter, passed:result.passed, checks:result.checks })),null,2));

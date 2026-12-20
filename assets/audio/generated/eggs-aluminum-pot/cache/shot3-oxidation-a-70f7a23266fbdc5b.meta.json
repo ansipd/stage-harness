@@ -1,0 +1,56 @@
+{
+  "id": "shot3-oxidation-a",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "70f7a23266fbdc5b",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 4835000,
+      "text": "Hydrogen"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 5452910,
+      "duration": 5306660,
+      "text": "sulfide"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 10877500,
+      "duration": 3891660,
+      "text": "reacts"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 14886660,
+      "duration": 1179160,
+      "text": "with"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 16184160,
+      "duration": 589580,
+      "text": "the"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 16891660,
+      "duration": 2712080,
+      "text": "hot"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 19721660,
+      "duration": 3773750,
+      "text": "aluminum"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 23613330,
+      "duration": 2476250,
+      "text": "wall"
+    }
+  ]
+}

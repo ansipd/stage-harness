@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "description": "Curated X/Twitter visual & technical references for stage-harness AI video direction.",
+  "references": [
+    {
+      "id": "sunset-evm-3dgs-fog",
+      "author": "@sunset_evm",
+      "url": "https://x.com/sunset_evm/status/2134200976764715426",
+      "category": "atmosphere-vfx",
+      "tags": ["3dgs", "gaussian-splatting", "fog", "atmosphere", "threejs", "vfx"],
+      "summary": "Real-time 3DGS drifting fog in Three.js — reference for layered volumetric-feel atmosphere and drifting haze.",
+      "harnessFit": "medium",
+      "mappedTo": ["vfx-pack", "weather"]
+    },
+    {
+      "id": "sunset-evm-3dgs-river",
+      "author": "@sunset_evm",
+      "url": "https://x.com/sunset_evm/status/2134045921650397626",
+      "category": "nature-water",
+      "tags": ["3dgs", "jungle", "river", "water", "forest", "nature", "threejs"],
+      "summary": "Real-time 3DGS jungle river in Three.js — benchmark for lush riverbank foliage + moving water mood.",
+      "harnessFit": "medium",
+      "mappedTo": ["forest-oak", "wateryjs", "three-addons-water-sky"]
+    },
+    {
+      "id": "beyondtheboxcn-mote-planet",
+      "author": "@BeyondTheBoxCN",
+      "url": "https://x.com/BeyondTheBoxCN/status/2134348941407727794",
+      "category": "space-planetary",
+      "tags": ["planet", "space", "mote", "atmosphere", "shader", "cinematic"],
+      "summary": "47s planetary renderer (mote by @3merillon / Cyril Monkewitz) — benchmark for planetary shaders, orbital scale, and atmospheric scattering.",
+      "harnessFit": "high",
+      "mappedTo": ["silverscreen", "three-addons-water-sky"]
+    },
+    {
+      "id": "rainandust-humanoit-image-to-3d",
+      "author": "@Rainandust",
+      "url": "https://x.com/Rainandust/status/2134217468495458376",
+      "category": "human-character",
+      "tags": ["human", "character", "humanoit", "image-to-3d", "glb", "rigged"],
+      "summary": "Single-image-driven realistic human character generated with open-source azakhary/humanoit.",
+      "repoUrl": "https://github.com/azakhary/humanoit",
+      "harnessFit": "high",
+      "mappedTo": ["humanoit", "glb-actor"]
+    },
+    {
+      "id": "samgcoder-showcase-2",
+      "author": "@SamGCoder",
+      "url": "https://x.com/SamGCoder/status/2134470833980780931",
+      "category": "procedural-realism",
+      "tags": ["procedural", "realism", "nature", "threejs", "showcase"],
+      "summary": "Procedural 3D visual showcase by SamG (TreeGen Native author) — media-only post kept as visual quality benchmark.",
+      "harnessFit": "high",
+      "mappedTo": ["forest-oak", "ez-tree"]
+    },
+    {
+      "id": "samgcoder-english-oak",
+      "author": "@SamGCoder",
+      "url": "https://x.com/SamGCoder/status/2134426466884723180",
+      "category": "trees-nature",
+      "tags": ["tree", "oak", "seed-5221", "treegen", "procedural", "forest", "nature"],
+      "summary": "Procedural English Oak (seed 5221) approaching real 3D scan fidelity — direct inspiration for forest-oak adapter.",
+      "harnessFit": "high",
+      "mappedTo": ["forest-oak", "ez-tree"]
+    },
+    {
+      "id": "buildwithsid-realityjs",
+      "author": "@buildwithsid",
+      "url": "https://x.com/buildwithsid/status/2134287637678797101",
+      "category": "open-world-lighting",
+      "tags": ["open-world", "lighting", "atmosphere", "graphics", "benchmark"],
+      "summary": "Reality.js high-graphics open-world benchmark — reference for scale, lighting contrast, and world richness (non-Three.js).",
+      "harnessFit": "reference-only",
+      "mappedTo": ["terrain", "forest-oak", "polyhaven"]
+    },
+    {
+      "id": "zicoreneo-swash-beach",
+      "author": "@ZicoreNeo",
+      "url": "https://x.com/ZicoreNeo/status/2133893869582352856",
+      "category": "water-physics",
+      "tags": ["beach", "waves", "surf", "water", "sand", "physics", "webgpu", "swash"],
+      "summary": "Swash (MIT) — interactive beach with shallow-water physics, breaking surf, and diggable sand (Three.js + WebGPU).",
+      "demoUrl": "https://zicore.github.io/swash/",
+      "harnessFit": "webgpu-caution",
+      "mappedTo": ["swash-beach", "wateryjs", "three-addons-water-sky"]
+    },
+    {
+      "id": "maxliebscher-wateryjs",
+      "author": "@maxliebscher",
+      "url": "https://x.com/maxliebscher/status/2134047844617138404",
+      "category": "water-nature",
+      "tags": ["water", "wateryjs", "river", "lake", "waves", "ice", "threejs", "mit"],
+      "summary": "WateryJS v0.7.0 (MIT) — rivers, lakes, breaking waves, and ice for Three.js.",
+      "repoUrl": "https://github.com/maxliebscher/WateryJS",
+      "demoUrl": "https://maxliebscher.github.io/WateryJS/",
+      "harnessFit": "high",
+      "mappedTo": ["wateryjs", "three-addons-water-sky"]
+    },
+    {
+      "id": "norio-procedural-scene",
+      "author": "@norio",
+      "url": "https://x.com/norio/status/2132064425373016086",
+      "category": "cinematic-short",
+      "tags": ["threejs", "procedural", "scene", "airplane", "birds", "crows", "wildlife", "short"],
+      "summary": "Fast procedural Three.js short combining environment geometry with animated airplane and flying crows.",
+      "harnessFit": "high",
+      "mappedTo": ["terrain", "forest-oak", "glb-actor", "vfx-pack"]
+    },
+    {
+      "id": "gokayfem-silverscreen-50envs",
+      "author": "@gokayfem",
+      "url": "https://x.com/gokayfem/status/2134031333336703357",
+      "category": "procedural-environments",
+      "tags": ["environments", "shaders", "silverscreen", "threejs", "procedural", "cinematic", "open-source"],
+      "summary": "SilverScreen — 50 open-source cinematic procedural environments generated in pure Three.js shaders with zero imported 3D models.",
+      "demoUrl": "https://gokayfem.github.io/silverscreen/",
+      "harnessFit": "high",
+      "mappedTo": ["silverscreen", "vfx-pack"]
+    },
+    {
+      "id": "muralistrnow-music-story",
+      "author": "@MuralistRNow",
+      "url": "https://x.com/MuralistRNow/status/2134238562568544685",
+      "category": "audio-direction",
+      "tags": ["music", "score", "emotion", "story", "pacing", "movie"],
+      "summary": "Demonstrates how music transforms procedural 3D scenes ('The music gives life to the video') — inspiration for src/node/music.mjs and movie.mjs.",
+      "harnessFit": "high",
+      "mappedTo": ["music-score", "movie-assembler"]
+    },
+    {
+      "id": "tivollem-viral-shorts",
+      "author": "@tivollem",
+      "url": "https://x.com/tivollem/status/2134329160667382021",
+      "category": "shorts-format",
+      "tags": ["shorts", "viral", "hook", "explainer", "faceless", "vertical", "9x16"],
+      "summary": "High-retention faceless short-form format with instant hook and crisp pacing — ideal fit for stage-harness 9:16 pipeline.",
+      "harnessFit": "high",
+      "mappedTo": ["plan", "tts", "captions-word-highlight"]
+    },
+    {
+      "id": "tpepost-voxel-destruction",
+      "author": "@tpepost",
+      "url": "https://x.com/tpepost/status/2134244042997145736",
+      "category": "voxel-simulation",
+      "tags": ["voxel", "destruction", "fluid", "liquid", "large-world", "benchmark"],
+      "summary": "2x2x2 km 16cm destructible voxel & liquid simulation — noted as out-of-scope for lightweight CPU Three.js.",
+      "harnessFit": "out-of-scope",
+      "mappedTo": ["rapier3d-compat"]
+    }
+  ]
+}

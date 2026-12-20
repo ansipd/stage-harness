@@ -1,0 +1,50 @@
+{
+  "id": "shot1-hook-a",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "a5d841fd728f19b0",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 2712080,
+      "text": "Ever"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 3330000,
+      "duration": 2830000,
+      "text": "boil"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 6278330,
+      "duration": 2240410,
+      "text": "eggs"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 8636660,
+      "duration": 825410,
+      "text": "in"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 9580000,
+      "duration": 707500,
+      "text": "an"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 10405830,
+      "duration": 4009580,
+      "text": "aluminum"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 14532910,
+      "duration": 2830000,
+      "text": "pot"
+    }
+  ]
+}

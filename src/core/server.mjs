@@ -14,7 +14,7 @@ const MIME = {
 };
 
 /** Static server scoped to this harness. No directory browsing or outside paths. */
-export async function serveHarness(root) {
+export async function serveHarness(root, { host = '127.0.0.1', port = 0 } = {}) {
   const absoluteRoot = path.resolve(root);
   const aliases = {
     '/': absoluteRoot,
@@ -27,12 +27,16 @@ export async function serveHarness(root) {
     try {
       const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
       let file;
-      for (const [prefix, directory] of Object.entries(aliases).sort((a,b)=>b[0].length-a[0].length)) {
-        if (prefix === '/' || pathname.startsWith(prefix)) {
-          file = path.resolve(directory, pathname.slice(prefix.length));
-          if(prefix === '/') file = path.resolve(directory, '.' + pathname);
-          if (pathname.endsWith('/')) file = path.join(file, 'index.html');
-          break;
+      if (pathname === '/') {
+        file = path.join(absoluteRoot, 'src/browser/index.html');
+      } else {
+        for (const [prefix, directory] of Object.entries(aliases).sort((a,b)=>b[0].length-a[0].length)) {
+          if (prefix === '/' || pathname.startsWith(prefix)) {
+            file = path.resolve(directory, pathname.slice(prefix.length));
+            if(prefix === '/') file = path.resolve(directory, '.' + pathname);
+            if (pathname.endsWith('/')) file = path.join(file, 'index.html');
+            break;
+          }
         }
       }
       if (!file || (!file.startsWith(absoluteRoot + path.sep) && file !== absoluteRoot)) {
@@ -56,11 +60,12 @@ export async function serveHarness(root) {
   });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
-    server.listen(0, '127.0.0.1', resolve);
+    server.listen(port, host, resolve);
   });
+  const address = server.address();
   return {
     server,
-    url: `http://127.0.0.1:${server.address().port}`,
+    url: `http://${host === '0.0.0.0' ? '127.0.0.1' : host}:${address.port}`,
     async close() { await new Promise(resolve => server.close(resolve)); },
   };
 }

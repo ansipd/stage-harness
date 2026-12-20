@@ -1,0 +1,38 @@
+{
+  "id": "shot2-reaction-a",
+  "provider": "edge",
+  "voice": "en-US-AndrewNeural",
+  "key": "dc6581575c7e7c9e",
+  "wordBoundaries": [
+    {
+      "type": "WordBoundary",
+      "offset": 500000,
+      "duration": 2240410,
+      "text": "It's"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 2858330,
+      "duration": 1768750,
+      "text": "not"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 4745410,
+      "duration": 2830000,
+      "text": "dirt"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 10995410,
+      "duration": 2004580,
+      "text": "It's"
+    },
+    {
+      "type": "WordBoundary",
+      "offset": 13117910,
+      "duration": 5542500,
+      "text": "chemistry"
+    }
+  ]
+}

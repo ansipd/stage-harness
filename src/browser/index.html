@@ -5,22 +5,41 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="data:,">
   <title>Stage Harness — deterministic renderer</title>
-  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111820}canvas{display:block;width:100vw;height:100vh}</style>
+  <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111820}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style>
   <script type="importmap">
     {"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}
   </script>
 </head>
 <body>
 <script type="module">
-import { StageRunner } from './stage-runner.mjs';
+import { StageRunner } from '/browser/stage-runner.mjs';
 
+const nativeRaf = window.requestAnimationFrame.bind(window);
+const nativeCancelRaf = window.cancelAnimationFrame.bind(window);
 window.__stageRafCalls = 0;
 window.requestAnimationFrame = () => { window.__stageRafCalls++; return 0; };
 window.cancelAnimationFrame = () => {};
 window.__stageReady = false;
 window.stage = null;
 
+let previewRafId = 0;
+let previewActive = false;
+
+function stopPreviewLoop() {
+  previewActive = false;
+  if (previewRafId) {
+    nativeCancelRaf(previewRafId);
+    previewRafId = 0;
+  }
+}
+
 window.startStage = async (spec, options = {}) => {
+  stopPreviewLoop();
+  if (window.stage?.dispose) {
+    try { await window.stage.dispose(); } catch {}
+    const existingCanvas = document.querySelector('canvas');
+    if (existingCanvas) existingCanvas.remove();
+  }
   window.__stageReady = false;
   try {
     const runner = new StageRunner({ forceSoftware: !!options.software });
@@ -60,7 +79,7 @@ window.startStage = async (spec, options = {}) => {
         runner.renderFrame();
         return runner.memory();
       },
-      dispose: async () => { await runner.dispose(); return runner.memory(); },
+      dispose: async () => { stopPreviewLoop(); await runner.dispose(); return runner.memory(); },
     };
     window.__stageReady = true;
     return { device: runner.device, quality: runner.quality };
@@ -70,6 +89,53 @@ window.startStage = async (spec, options = {}) => {
     throw error;
   }
 };
+
+// Auto-boot a scene when opened directly at '/' (not via headless /browser/index.html).
+const params = new URLSearchParams(location.search);
+if (location.pathname === '/' || params.has('scene')) {
+  const allowedScenes = new Set(['eggs-aluminum-pot.json', 'demo-storm.json', 'core-smoke.json']);
+  const requested = params.get('scene') || 'eggs-aluminum-pot.json';
+  const sceneFile = allowedScenes.has(requested) ? requested : 'eggs-aluminum-pot.json';
+  fetch(`/scenes/${sceneFile}`)
+    .then(res => {
+      if (!res.ok) throw new Error(`Failed to load scene ${sceneFile}: ${res.status}`);
+      return res.json();
+    })
+    .then(async spec => {
+      await window.startStage(spec, { quality: params.get('quality') || spec.quality || 'low' });
+      const duration = Number(spec.durationSec) || 5;
+      const stepSec = 1 / 24;
+      let lastTime = performance.now();
+      let acc = 0;
+      let seeking = false;
+      previewActive = true;
+      const tick = now => {
+        if (!previewActive || !window.stage || window.stage.runner.disposed) return;
+        const dt = Math.min(0.1, (now - lastTime) / 1000);
+        lastTime = now;
+        if (!seeking) {
+          acc += dt;
+          while (acc >= stepSec) {
+            acc -= stepSec;
+            if (window.stage.runner.elapsed + stepSec > duration + 1e-6) {
+              seeking = true;
+              acc = 0;
+              window.stage.runner.seek(0)
+                .then(() => { if (previewActive && window.stage) window.stage.frame(); })
+                .finally(() => { seeking = false; lastTime = performance.now(); });
+              break;
+            }
+            window.stage.step();
+          }
+        }
+        previewRafId = nativeRaf(tick);
+      };
+      previewRafId = nativeRaf(tick);
+    })
+    .catch(err => {
+      console.error('STAGE_PREVIEW_BOOT_FAILED', err);
+    });
+}
 </script>
 </body>
 </html>
