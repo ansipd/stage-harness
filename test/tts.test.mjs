@@ -87,3 +87,23 @@ test('SRT and ASS formatters produce synced cue output', () => {
   assert.match(ass, /Dialogue: 0,0:00:00\.20,0:00:04\.00,Tag/);
   assert.match(ass, /Boiling eggs!/);
 });
+
+test('kokoro provider validates cleanly, defaults to am_michael, and parses speed multipliers', async () => {
+  const { KOKORO_VOICES, parseKokoroSpeed } = await import('../src/core/tts-timeline.mjs');
+  const spec = validateVoiceoverSpec({
+    provider: 'kokoro',
+    segments: [{ id: 'hook', startSec: 0, text: 'Ninety-nine percent of the internet crosses the ocean floor.' }],
+  }, { durationSec: 12 });
+  assert.equal(spec.provider, 'kokoro');
+  assert.equal(spec.voice, 'am_michael');
+  assert.ok(KOKORO_VOICES.some(v => v.shortName === 'am_michael'));
+  assert.ok(KOKORO_VOICES.some(v => v.shortName === 'bm_george'));
+  assert.equal(parseKokoroSpeed('+4%'), 1.04);
+  assert.equal(parseKokoroSpeed('-10%'), 0.9);
+  assert.equal(parseKokoroSpeed(1.2), 1.2);
+  assert.equal(parseKokoroSpeed(2.5), 1.6);
+  assert.notEqual(
+    hashSegment(spec.segments[0], 'kokoro'),
+    hashSegment(spec.segments[0], 'edge')
+  );
+});

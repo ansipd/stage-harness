@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { scenePath } from '../node/session.mjs';
 import { parseArgsFor, readAudio } from '../node/args.mjs';
-import { synthesizeSceneVoiceover, muxVoiceoverOntoVideo, listEdgeVoices } from '../node/tts.mjs';
+import { synthesizeSceneVoiceover, muxVoiceoverOntoVideo, listEdgeVoices, listKokoroVoices } from '../node/tts.mjs';
 
 const { values, positionals } = parseArgsFor({
   provider: { type: 'string' },
@@ -17,14 +17,16 @@ const { values, positionals } = parseArgsFor({
 });
 
 if (values['list-voices']) {
-  const voices = await listEdgeVoices(values.locale);
+  const voices = String(values.provider || '').toLowerCase() === 'kokoro'
+    ? listKokoroVoices(values.locale)
+    : await listEdgeVoices(values.locale);
   console.log(JSON.stringify(voices, null, 2));
   process.exit(0);
 }
 
 if (!positionals[0]) {
   throw new Error(
-    'Usage: npm run tts -- <scene.json> [--voice en-US-AndrewNeural] [--provider edge|gemini|local] [--force] [--mux clean.mp4 --out out-clean.mp4 --out-captioned out.mp4]'
+    'Usage: npm run tts -- <scene.json> [--provider kokoro|edge|gemini|local] [--voice am_michael] [--force] [--mux clean.mp4 --out out-clean.mp4 --out-captioned out.mp4]'
   );
 }
 

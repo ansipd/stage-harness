@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@andresaya/edge-tts": "^1.9.2",
+    "kokoro-js": "^1.2.1",
     "three": "0.185.1"
   },
   "devDependencies": {

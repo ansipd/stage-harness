@@ -1,0 +1,41 @@
+{
+  "scene": "kokoro-smoke",
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "durationSec": 12,
+  "sampleRate": 48000,
+  "duckSfx": true,
+  "duckLevel": 0.32,
+  "targetLufs": -14,
+  "voiceMasterPath": "/app/applet/artifacts/verify/kokoro-smoke/voiceover.wav",
+  "relativeVoiceMasterPath": "artifacts/verify/kokoro-smoke/voiceover.wav",
+  "srtPath": "/app/applet/artifacts/verify/kokoro-smoke/kokoro-smoke.srt",
+  "assPath": "/app/applet/artifacts/verify/kokoro-smoke/kokoro-smoke.ass",
+  "duckSpans": [
+    {
+      "startSec": 0.12,
+      "endSec": 9.034
+    }
+  ],
+  "segments": [
+    {
+      "id": "hook",
+      "text": "Ninety-nine percent of international internet traffic crosses the ocean floor inside a cable barely thicker than a garden hose.",
+      "caption": null,
+      "provider": "kokoro",
+      "voice": "am_michael",
+      "rate": "+4%",
+      "cacheHit": false,
+      "path": "/app/applet/artifacts/verify/kokoro-smoke/hook.wav",
+      "relativePath": "artifacts/verify/kokoro-smoke/hook.wav",
+      "startSec": 0.2,
+      "endSec": 8.8737,
+      "durationSec": 8.6738,
+      "rawDurationSec": 9.65,
+      "maxDurationSec": 11.68,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": []
+    }
+  ]
+}

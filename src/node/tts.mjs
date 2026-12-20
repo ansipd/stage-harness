@@ -15,7 +15,39 @@ import {
   buildSrt,
   buildAssFromSpec,
   buildDuckVolumeExpr,
+  KOKORO_VOICES,
+  parseKokoroSpeed,
 } from '../core/tts-timeline.mjs';
+
+const KOKORO_MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+const kokoroInstanceCache = new Map();
+
+async function getKokoroModel({ modelId = KOKORO_MODEL_ID, dtype = process.env.KOKORO_DTYPE || 'q8', device = process.env.KOKORO_DEVICE || 'cpu' } = {}) {
+  const key = `${modelId}|${dtype}|${device}`;
+  if (!kokoroInstanceCache.has(key)) {
+    const promise = (async () => {
+      const { KokoroTTS } = await import('kokoro-js');
+      return KokoroTTS.from_pretrained(modelId, { dtype, device });
+    })();
+    kokoroInstanceCache.set(key, promise);
+  }
+  return kokoroInstanceCache.get(key);
+}
+
+async function synthesizeWithKokoro(segment, outRawPath, modelOverride = null) {
+  const modelId = modelOverride || KOKORO_MODEL_ID;
+  const tts = await getKokoroModel({ modelId });
+  const voice = segment.voice && !segment.voice.includes('Neural') ? segment.voice : 'am_michael';
+  const speed = parseKokoroSpeed(segment.rate);
+  const audio = await tts.generate(segment.text, { voice, speed });
+  await audio.save(outRawPath);
+  return { rawExt: '.wav', provider: 'kokoro', voice, wordBoundaries: [] };
+}
+
+/** List curated Apache-2.0 Kokoro-82M voices (optionally filtered by locale prefix). */
+export function listKokoroVoices(localePrefix = 'en-') {
+  return KOKORO_VOICES.filter(v => !localePrefix || v.locale.toLowerCase().startsWith(localePrefix.toLowerCase()));
+}
 
 const exec = promisify(execFile);
 const PROJECT_ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -220,7 +252,10 @@ export async function synthesizeSceneVoiceover(sceneFile, scene, options = {}) {
     }
 
     if (!cachedHit) {
-      if (provider === 'edge') {
+      if (provider === 'kokoro') {
+        const res = await synthesizeWithKokoro(seg, rawPath, spec.model);
+        wordBoundaries = res.wordBoundaries;
+      } else if (provider === 'edge') {
         const res = await synthesizeWithEdge(seg, rawPath);
         wordBoundaries = res.wordBoundaries;
       } else if (provider === 'gemini') {

@@ -182,21 +182,23 @@ async function cmdVoice(policy, slate, positional, flags) {
   if (flags.tts) {
     const engineRoot = getEngineRoot(policy);
     const draftSpec = path.join(epDir, 'draft-tts-scene.json');
+    const provider = String(flags.provider || 'kokoro').toLowerCase();
+    const voice = String(flags.voice || (provider === 'kokoro' ? 'am_michael' : 'en-US-AndrewNeural'));
     let t = 0;
     const segments = (ep.longForm?.acts || []).map(a => {
       const start = t;
       t += Number(a.targetSec || 60);
       return { id: a.id, startSec: start, maxDurationSec: Number(a.targetSec || 60), text: a.narration };
     });
-    await saveJson(draftSpec, { name: ep.id, fps: 24, durationSec: t, voiceover: { provider: 'edge', voice: 'en-US-AndrewNeural', segments } });
+    await saveJson(draftSpec, { name: ep.id, fps: 24, durationSec: t, voiceover: { provider, voice, segments } });
     const res = spawnSync('node', [path.join(engineRoot, 'src', 'cli', 'tts.mjs'), draftSpec], { cwd: engineRoot, stdio: 'inherit' });
     if (res.status !== 0) throw new Error('stage-harness TTS command exited non-zero.');
-    ep.voiceover = { ...ep.voiceover, mode: 'tts' };
+    ep.voiceover = { ...ep.voiceover, mode: 'tts', provider, voice };
     await saveJson(SLATE_PATH, slate);
     return;
   }
 
-  throw new Error('Specify --file <path.wav|mp3> (human recording) or --tts (draft pre-viz).');
+  throw new Error('Specify --file <path.wav|mp3> (human recording) or --tts [--provider kokoro|edge] [--voice am_michael].');
 }
 
 async function cmdNew(policy, slate, positional, flags) {

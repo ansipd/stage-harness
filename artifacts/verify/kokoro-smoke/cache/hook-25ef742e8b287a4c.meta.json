@@ -1,0 +1,7 @@
+{
+  "id": "hook",
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "key": "25ef742e8b287a4c",
+  "wordBoundaries": []
+}

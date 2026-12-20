@@ -16,23 +16,67 @@ export const DEFAULT_VOICEOVER = {
   leadTrim: true,
 };
 
+export const KOKORO_VOICES = [
+  { shortName: 'am_michael', gender: 'Male', locale: 'en-US', style: 'Documentary narrator (default)' },
+  { shortName: 'am_adam', gender: 'Male', locale: 'en-US', style: 'Warm clear explainer' },
+  { shortName: 'am_fenrir', gender: 'Male', locale: 'en-US', style: 'Deep authoritative' },
+  { shortName: 'am_onyx', gender: 'Male', locale: 'en-US', style: 'Rich cinematic baritone' },
+  { shortName: 'am_eric', gender: 'Male', locale: 'en-US', style: 'Crisp analytical' },
+  { shortName: 'am_liam', gender: 'Male', locale: 'en-US', style: 'Modern conversational' },
+  { shortName: 'am_puck', gender: 'Male', locale: 'en-US', style: 'Energetic upbeat' },
+  { shortName: 'am_echo', gender: 'Male', locale: 'en-US', style: 'Calm neutral' },
+  { shortName: 'bm_george', gender: 'Male', locale: 'en-GB', style: 'British documentary classic' },
+  { shortName: 'bm_daniel', gender: 'Male', locale: 'en-GB', style: 'British broadcast clear' },
+  { shortName: 'bm_fable', gender: 'Male', locale: 'en-GB', style: 'British storytelling' },
+  { shortName: 'bm_lewis', gender: 'Male', locale: 'en-GB', style: 'British deep calm' },
+  { shortName: 'af_heart', gender: 'Female', locale: 'en-US', style: 'Natural expressive lead' },
+  { shortName: 'af_bella', gender: 'Female', locale: 'en-US', style: 'Warm studio narrator' },
+  { shortName: 'af_nicole', gender: 'Female', locale: 'en-US', style: 'Soft intimate explainer' },
+  { shortName: 'af_sarah', gender: 'Female', locale: 'en-US', style: 'Clear broadcast tone' },
+  { shortName: 'bf_emma', gender: 'Female', locale: 'en-GB', style: 'British studio narrator' },
+  { shortName: 'bf_isabella', gender: 'Female', locale: 'en-GB', style: 'British calm documentary' },
+];
+
+/** Convert percentage rate strings (e.g. "+4%", "-10%") or numbers to Kokoro speed multiplier. */
+export function parseKokoroSpeed(rate) {
+  if (typeof rate === 'number' && Number.isFinite(rate)) {
+    return Number(Math.max(0.6, Math.min(1.6, rate)).toFixed(3));
+  }
+  const s = String(rate ?? '').trim();
+  const pct = s.match(/^([+-]?\d+(?:\.\d+)?)%$/);
+  if (pct) {
+    return Number(Math.max(0.6, Math.min(1.6, 1 + Number(pct[1]) / 100)).toFixed(3));
+  }
+  const num = Number(s);
+  if (Number.isFinite(num) && num > 0) {
+    return Number(Math.max(0.6, Math.min(1.6, num)).toFixed(3));
+  }
+  return 1.0;
+}
+
 /** Normalize & validate a scene's `voiceover` direction block. */
 export function validateVoiceoverSpec(spec, { durationSec = null } = {}) {
   if (!spec || typeof spec !== 'object' || Array.isArray(spec)) {
     throw new TypeError('voiceover spec must be an object.');
   }
   const provider = String(spec.provider || DEFAULT_VOICEOVER.provider).toLowerCase();
-  if (!['auto', 'edge', 'gemini', 'local'].includes(provider)) {
-    throw new RangeError(`Unsupported voiceover provider '${provider}'. Expected auto, edge, gemini, or local.`);
+  if (!['auto', 'kokoro', 'edge', 'gemini', 'local'].includes(provider)) {
+    throw new RangeError(`Unsupported voiceover provider '${provider}'. Expected auto, kokoro, edge, gemini, or local.`);
   }
   const rawSegments = spec.segments;
   if (!Array.isArray(rawSegments) || rawSegments.length === 0) {
     throw new Error('voiceover.segments must be a non-empty array.');
   }
 
+  const defaultVoiceForProvider = provider === 'gemini'
+    ? 'Kore'
+    : provider === 'kokoro'
+      ? 'am_michael'
+      : DEFAULT_VOICEOVER.voice;
+
   const defaults = {
     provider,
-    voice: spec.voice || (provider === 'gemini' ? 'Kore' : DEFAULT_VOICEOVER.voice),
+    voice: spec.voice || defaultVoiceForProvider,
     rate: spec.rate ?? DEFAULT_VOICEOVER.rate,
     pitch: spec.pitch ?? DEFAULT_VOICEOVER.pitch,
     volume: spec.volume ?? DEFAULT_VOICEOVER.volume,
