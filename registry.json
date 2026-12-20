@@ -136,6 +136,22 @@
           "showRibcage": {"type":"boolean","default":true}
         }
       }
+    },
+    "subsea-cable": {
+      "module": "/adapters/subsea-cable.mjs",
+      "license": "MIT",
+      "source": "Original studio-grade 8-layer armored subsea fiber-optic cable cutaway with helical steel strands, brushed copper tube, translucent polycarbonate sleeve, glowing silica cores, and laser data packets.",
+      "tags": ["engineering", "subsea", "cable", "fiber", "internet", "tech", "cutaway", "industrial", "laser"],
+      "vramCostMiB": 14,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "seed": {"type":"integer","default":7741,"minimum":0,"maximum":100000},
+          "peelProgress": {"type":"number","default":0.72,"minimum":0,"maximum":1},
+          "pulseSpeed": {"type":"number","default":1.0,"minimum":0.1,"maximum":4.0},
+          "particleCount": {"type":"integer","default":110,"minimum":0,"maximum":400}
+        }
+      }
     }
   }
 }

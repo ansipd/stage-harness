@@ -1,0 +1,95 @@
+{
+  "episodeId": "ep01-subsea-cables",
+  "title": "How Subsea Internet Cables Survive 8,000 Meters Under the Ocean",
+  "niche": "industrial-hidden-tech",
+  "longForm": {
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "fps": 24,
+    "totalDurationSec": 570,
+    "totalDurationFormatted": "09:30",
+    "midRollEligible": true,
+    "sponsorSlot": {
+      "atSec": 240,
+      "durationSec": 65,
+      "fit": "Cloud, cybersecurity, VPN, developer infrastructure, or engineering learning platforms"
+    },
+    "youtubeChaptersText": "00:00 Hook Scale\n01:00 Layer Peel\n03:30 Laser Physics\n06:00 Hazards Repair\n08:15 Future Limits",
+    "bespokeVisualMoments": [
+      "Helical double-layer steel armor peeling radially backward in sync with narration",
+      "Infrared laser packets streaking inside translucent glass cores with repeater glow pulses",
+      "High-pressure abyssal trench cross-section contrasting shallow armored vs deep lightweight cable"
+    ],
+    "acts": [
+      {
+        "id": "hook-scale",
+        "startSec": 0,
+        "endSec": 60,
+        "timestamp": "00:00",
+        "durationSec": 60,
+        "narration": "Show the illusion of wireless clouds vs 550+ physical seafloor cables carrying global banking and video."
+      },
+      {
+        "id": "layer-peel",
+        "startSec": 60,
+        "endSec": 210,
+        "timestamp": "01:00",
+        "durationSec": 150,
+        "narration": "Peel open polyethylene jacket, copper power tube, bitumen, dual helical steel armor, gel barrier, and fiber cores."
+      },
+      {
+        "id": "laser-physics",
+        "startSec": 210,
+        "endSec": 360,
+        "timestamp": "03:30",
+        "durationSec": 150,
+        "narration": "Total internal reflection pulsing infrared light across hair-thin glass plus EDFA repeaters every 60–100 km."
+      },
+      {
+        "id": "hazards-repair",
+        "startSec": 360,
+        "endSec": 495,
+        "timestamp": "06:00",
+        "durationSec": 135,
+        "narration": "Ship anchors, fishing trawlers, seismic turbidity flows, shark curiosity, and cable-ship grapnel splicing at sea."
+      },
+      {
+        "id": "future-limits",
+        "startSec": 495,
+        "endSec": 570,
+        "timestamp": "08:15",
+        "durationSec": 75,
+        "narration": "Multi-core fiber capacity limits and why satellites still complement rather than replace seabed glass."
+      }
+    ]
+  },
+  "companionShort": {
+    "aspectRatio": "9:16",
+    "resolution": "720x1280",
+    "fps": 24,
+    "derivedFromAct": "layer-peel",
+    "extractWindowSec": {
+      "startSec": 60,
+      "endSec": 102,
+      "durationSec": 42
+    },
+    "ctaToLongForm": "Full 9-minute 3D cutaway of optical repeaters and deep-sea cable repair linked below.",
+    "ffmpegCropFilter": "scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280"
+  },
+  "visualSignature": {
+    "adapters": [
+      "subsea-cable",
+      "vfx-pack"
+    ],
+    "eteruPreset": "Optical cyan laser pulse + deep-sea abyssal particle drift",
+    "cameraStyle": "axial-peel-dolly-into-fiber-core",
+    "palette": "abyssal-navy-copper-steel-cyan-laser",
+    "heroObject": "multi-layer-armored-subsea-cable",
+    "look": "studio_product"
+  },
+  "sources": [
+    "https://www.submarinenetworks.com/en/nv/faq/submarine-cable-structure",
+    "https://www.itu.int/en/ITU-T/ClimateChange/Pages/Submarine-Cables.aspx",
+    "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+  ]
+}

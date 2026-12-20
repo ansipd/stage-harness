@@ -146,6 +146,17 @@
       "summary": "2x2x2 km 16cm destructible voxel & liquid simulation — noted as out-of-scope for lightweight CPU Three.js.",
       "harnessFit": "out-of-scope",
       "mappedTo": ["rapier3d-compat"]
+    },
+    {
+      "id": "sunnev-eteru-threejs-vfx",
+      "author": "SunneV",
+      "url": "https://sunnev.github.io/Eteru-ThreeJS-VFX/",
+      "repoUrl": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+      "category": "vfx-studio",
+      "tags": ["vfx", "eteru", "webgl2", "particles", "mist", "lightning", "fire", "shockwave", "apache-2.0", "science-metaphor", "anime"],
+      "summary": "Eteru-ThreeJS-VFX (Apache-2.0, WebGL 2) — 4,825+ procedural presets, 7 surface reactions, parting mist, and live Three.js/shader-atlas exports for dramatic VFX bursts.",
+      "harnessFit": "high",
+      "mappedTo": ["eteru-threejs-vfx", "vfx-pack"]
     }
   ]
 }

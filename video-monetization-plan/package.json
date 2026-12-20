@@ -1,0 +1,23 @@
+{
+  "name": "video-monetization-plan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "High-effort US/UK everyday-science 3D YouTube monetization harness orchestrating stage-harness + Eteru-ThreeJS-VFX with Inauthentic Content Policy gates.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "slate": "node src/cli.mjs slate",
+    "new": "node src/cli.mjs new",
+    "bundle": "node src/cli.mjs bundle",
+    "extract-short": "node src/cli.mjs extract-short",
+    "teleprompter": "node src/cli.mjs teleprompter",
+    "voice": "node src/cli.mjs voice",
+    "policy": "node src/cli.mjs policy",
+    "scorecard": "node src/cli.mjs scorecard",
+    "vfx": "node src/cli.mjs vfx",
+    "build": "node --check src/policy-engine.mjs && node --check src/cli.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

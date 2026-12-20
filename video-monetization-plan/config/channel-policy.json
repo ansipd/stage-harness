@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "channelName": "Hidden Systems Lab",
+  "targetRegion": ["US", "UK", "CA", "AU"],
+  "language": "en-US",
+  "primaryFormat": "long-form-first",
+  "secondaryFormat": "companion-short-funnel",
+  "excludedCategories": ["health", "medical", "clinical-advice", "crypto-trading", "get-rich-quick"],
+  "niches": [
+    {
+      "id": "industrial-hidden-tech",
+      "name": "Industrial Automation & Hidden Tech Systems",
+      "estimatedCpmUsd": { "low": 14, "high": 30 },
+      "competition": "very-low",
+      "whyItWins": "Cameras are barred inside cleanrooms, quantum fridges, dark warehouses, and deep ocean cable beds. Procedural 3D cutaways + Eteru VFX fill a true visual gap."
+    },
+    {
+      "id": "civil-structural-physics",
+      "name": "Civil Engineering & Structural Physics",
+      "estimatedCpmUsd": { "low": 10, "high": 22 },
+      "competition": "low",
+      "whyItWins": "Same high-value US/UK engineering/B2B sponsor pool (CAD, cloud, SaaS, hardware). Shows invisible loads, pressure, and failure-prevention mechanisms."
+    }
+  ],
+  "engineRoot": "..",
+  "yppTargets": {
+    "subscribers": 1000,
+    "longFormWatchHours365d": 4000,
+    "shortsViews90d": 10000000
+  },
+  "benchmarks": {
+    "longFormRpmUsd": { "low": 6.5, "mid": 11.5, "high": 18.0 },
+    "shortsRpmUsd": { "low": 0.01, "mid": 0.04, "high": 0.07 },
+    "sponsorMidRollCpmUsd": { "low": 30, "high": 60 },
+    "midRollMinDurationSec": 480
+  },
+  "policyRules": {
+    "minSources": 3,
+    "maxVisualSimilarity": 0.60,
+    "minLongFormDurationSec": 480,
+    "maxLongFormDurationSec": 900,
+    "minShortTeaserSec": 25,
+    "maxShortTeaserSec": 58,
+    "minDistinctActs": 4,
+    "minBespokeVisualMoments": 3,
+    "forbiddenPersonaPatterns": [
+      "i am a doctor",
+      "as your doctor",
+      "medical advice",
+      "diagnose",
+      "cure disease",
+      "guaranteed cure",
+      "financial advice",
+      "guaranteed profit",
+      "translated from",
+      "reupload"
+    ],
+    "requireDisclosureDecision": true,
+    "requireUniqueVisualSignature": true,
+    "preferredVoiceMode": "human",
+    "allowDraftTts": true
+  },
+  "tenEpisodeValidation": {
+    "minLongFormUploads": 6,
+    "scaleTargets": {
+      "medianViews": 5000,
+      "avgViewDurationPct": 42,
+      "avgCtrPct": 5.5,
+      "minUsUkPct": 45
+    },
+    "iterateTargets": {
+      "medianViews": 1000,
+      "avgCtrPct": 4.0
+    }
+  }
+}

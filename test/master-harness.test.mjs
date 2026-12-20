@@ -64,16 +64,18 @@ test('searchEcosystem prioritizes built-in adapters, surfaces compatible librari
   assert.deepEqual(reg.tags, ['water', 'ocean']);
 });
 
-test('references catalog preserves all 14 X/Twitter benchmarks and matches discovery queries', async () => {
+test('references catalog preserves all 14 X/Twitter benchmarks plus Eteru VFX and matches discovery queries', async () => {
   const { searchEcosystem } = await import('../src/core/ecosystem.mjs');
   const fs = await import('node:fs/promises');
   const registry = JSON.parse(await fs.readFile('registry.json', 'utf8'));
   const catalog = JSON.parse(await fs.readFile('catalog/libraries.json', 'utf8'));
   const references = JSON.parse(await fs.readFile('catalog/references.json', 'utf8'));
 
-  assert.equal(references.references.length, 14);
+  assert.equal(references.references.length, 15);
+  const xCount = references.references.filter(r => r.url.startsWith('https://x.com/')).length;
+  assert.equal(xCount, 14);
   for (const ref of references.references) {
-    assert.ok(ref.url.startsWith('https://x.com/'));
+    assert.ok(ref.url.startsWith('https://'));
     assert.ok(ref.id && ref.author && ref.summary);
   }
 
@@ -84,6 +86,10 @@ test('references catalog preserves all 14 X/Twitter benchmarks and matches disco
   const envRes = searchEcosystem('silverscreen shader environments', { registry, catalog, references });
   assert.ok(envRes.recommendedLibraries.some(e => e.id === 'silverscreen'));
   assert.ok(envRes.matchedReferences.some(r => r.id === 'gokayfem-silverscreen-50envs'));
+
+  const vfxRes = searchEcosystem('eteru lightning mist vfx', { registry, catalog, references });
+  assert.ok(vfxRes.recommendedLibraries.some(e => e.id === 'eteru-threejs-vfx'));
+  assert.ok(vfxRes.matchedReferences.some(r => r.id === 'sunnev-eteru-threejs-vfx'));
 });
 
 

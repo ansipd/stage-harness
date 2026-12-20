@@ -1,0 +1,31 @@
+{
+  "title": "Everyday Science Explained in 3D (Vol. 1)",
+  "music": {
+    "mood": "documentary",
+    "volume": 0.16
+  },
+  "transition": "fade",
+  "transitionSec": 0.45,
+  "clips": [
+    {
+      "src": "../out/chapters/ep01-aluminum-pot-black.mp4",
+      "title": "Hidden Kitchen Oxidation: The Black Egg Pot"
+    },
+    {
+      "src": "../out/chapters/ep02-ice-floats.mp4",
+      "title": "The Anomaly That Saved Earth's Oceans"
+    },
+    {
+      "src": "../out/chapters/ep03-onions-cry.mp4",
+      "title": "Why Onions Weaponize Your Own Tears"
+    },
+    {
+      "src": "../out/chapters/ep04-pressure-cooker.mp4",
+      "title": "Trapped Steam: Raising Boiling Point Above 100°C"
+    },
+    {
+      "src": "../out/chapters/ep05-microwave-cold-center.mp4",
+      "title": "Standing Waves Inside a Metal Kitchen Box"
+    }
+  ]
+}

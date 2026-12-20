@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-20",
+  "notes": "Log real YouTube Studio metrics per published Short to evaluate the 10-upload validation gate honestly before scaling.",
+  "uploads": []
+}

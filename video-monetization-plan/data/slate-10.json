@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 2,
+  "episodes": [
+    {
+      "id": "ep01-subsea-cables",
+      "number": 1,
+      "niche": "industrial-hidden-tech",
+      "title": "How Subsea Internet Cables Survive 8,000 Meters Under the Ocean",
+      "mechanism": "Concentric armored layers (steel strands, copper power conductor, polycarbonate, petroleum jelly, and hair-thin silica fiber) carry laser data pulses while resisting shark bites, anchors, and 800-bar pressure.",
+      "hook": "99% of the global internet travels through a garden-hose-thin tube sitting in pitch-black crushing darkness.",
+      "status": "adapter-ready",
+      "adapterModule": "subsea-cable",
+      "voiceover": {
+        "mode": "human",
+        "draftAudio": null,
+        "humanAudio": null,
+        "notes": "Record crisp 8–10 min documentary narration via teleprompter; optional Edge TTS for timing pre-viz only."
+      },
+      "disclosure": {
+        "alteredOrSynthetic": true,
+        "reason": "Procedural 3D engineering cutaway and optical signal visualization.",
+        "reviewed": false
+      },
+      "originality": {
+        "thesis": "Peel back all 8 real engineering armor layers in sequence while tracking a single laser packet crossing an optical repeater under 800 atmospheres.",
+        "humanReviewed": false,
+        "notCopiedTranslation": true
+      },
+      "sources": [
+        "https://www.submarinenetworks.com/en/nv/faq/submarine-cable-structure",
+        "https://www.itu.int/en/ITU-T/ClimateChange/Pages/Submarine-Cables.aspx",
+        "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+      ],
+      "longForm": {
+        "targetDurationSec": 570,
+        "aspectRatio": "16:9",
+        "acts": [
+          { "id": "hook-scale", "targetSec": 60, "narration": "Show the illusion of wireless clouds vs 550+ physical seafloor cables carrying global banking and video." },
+          { "id": "layer-peel", "targetSec": 150, "narration": "Peel open polyethylene jacket, copper power tube, bitumen, dual helical steel armor, gel barrier, and fiber cores." },
+          { "id": "laser-physics", "targetSec": 150, "narration": "Total internal reflection pulsing infrared light across hair-thin glass plus EDFA repeaters every 60–100 km." },
+          { "id": "hazards-repair", "targetSec": 135, "narration": "Ship anchors, fishing trawlers, seismic turbidity flows, shark curiosity, and cable-ship grapnel splicing at sea." },
+          { "id": "future-limits", "targetSec": 75, "narration": "Multi-core fiber capacity limits and why satellites still complement rather than replace seabed glass." }
+        ],
+        "bespokeVisualMoments": [
+          "Helical double-layer steel armor peeling radially backward in sync with narration",
+          "Infrared laser packets streaking inside translucent glass cores with repeater glow pulses",
+          "High-pressure abyssal trench cross-section contrasting shallow armored vs deep lightweight cable"
+        ],
+        "sponsorSlot": { "atSec": 240, "durationSec": 65, "fit": "Cloud, cybersecurity, VPN, developer infrastructure, or engineering learning platforms" }
+      },
+      "companionShort": {
+        "extractFromAct": "layer-peel",
+        "targetDurationSec": 42,
+        "aspectRatio": "9:16",
+        "ctaToLongForm": "Full 9-minute 3D cutaway of optical repeaters and deep-sea cable repair linked below."
+      },
+      "visualSignature": {
+        "adapters": ["subsea-cable", "vfx-pack"],
+        "eteruPreset": "Optical cyan laser pulse + deep-sea abyssal particle drift",
+        "cameraStyle": "axial-peel-dolly-into-fiber-core",
+        "palette": "abyssal-navy-copper-steel-cyan-laser",
+        "heroObject": "multi-layer-armored-subsea-cable",
+        "look": "studio_product"
+      }
+    },
+    {
+      "id": "ep02-quantum-fridge",
+      "number": 2,
+      "niche": "industrial-hidden-tech",
+      "title": "Inside a Quantum Computer's Gold Chandelier (Colder Than Space)",
+      "mechanism": "A multi-stage helium dilution refrigerator drops superconducting qubits to ~15 millikelvin while gold-plated copper shields block infrared heat and microwave noise.",
+      "hook": "The iconic golden chandelier is not the quantum computer—it is a $15-million thermos fighting heat.",
+      "status": "planned",
+      "voiceover": { "mode": "human", "draftAudio": null, "humanAudio": null },
+      "disclosure": { "alteredOrSynthetic": true, "reason": "3D cryostat and qubit microwave cutaway.", "reviewed": false },
+      "originality": {
+        "thesis": "Descend tier by tier from 300 K room temperature down to 0.015 K showing exactly why a single stray photon destroys quantum superposition.",
+        "humanReviewed": false,
+        "notCopiedTranslation": true
+      },
+      "sources": [
+        "https://quantum.ibm.com/composer/docs/iqx/guide/hardware",
+        "https://www.nist.gov/topics/quantum-information-science",
+        "https://research.ibm.com/blog/inside-quantum-computer"
+      ],
+      "longForm": {
+        "targetDurationSec": 600,
+        "aspectRatio": "16:9",
+        "acts": [
+          { "id": "chandelier-myth", "targetSec": 65, "narration": "Reveal that the actual superconducting chip is thumbnail-sized at the very bottom." },
+          { "id": "thermal-stages", "targetSec": 165, "narration": "Step down 50 K, 4 K, 800 mK, 100 mK, and 15 mK gold-plated copper flanges." },
+          { "id": "helium-dilution", "targetSec": 145, "narration": "Explain Helium-3 / Helium-4 phase separation absorbing heat like a quantum radiator." },
+          { "id": "coax-attenuation", "targetSec": 140, "narration": "Microwave control lines carrying single-photon pulses downward while blocking thermal hiss." },
+          { "id": "shielding-future", "targetSec": 85, "narration": "Cryoperm magnetic shields, error-correction overhead, and scaling beyond 1,000 qubits." }
+        ],
+        "bespokeVisualMoments": [
+          "Vertical temperature-gradient cutaway descending through 5 nested gold flanges",
+          "Coaxial microwave attenuation waveform cooling from bright amber to quiet cyan",
+          "Helium-3/Helium-4 mixing chamber droplet boundary animation"
+        ],
+        "sponsorSlot": { "atSec": 260, "durationSec": 65, "fit": "Cloud compute, dev tools, electronics hardware, or STEM education" }
+      },
+      "companionShort": {
+        "extractFromAct": "thermal-stages",
+        "targetDurationSec": 44,
+        "aspectRatio": "9:16",
+        "ctaToLongForm": "Watch the full 10-minute descent inside the dilution refrigerator."
+      },
+      "visualSignature": {
+        "adapters": ["vfx-pack"],
+        "eteruPreset": "Thermal shimmer cooling into crystalline frost/cyan pulse",
+        "cameraStyle": "vertical-chandelier-plunge-cutaway",
+        "palette": "brushed-gold-obsidian-cryo-blue",
+        "heroObject": "dilution-refrigerator-cryostat-tiers",
+        "look": "studio_product"
+      }
+    },
+    {
+      "id": "ep03-dark-warehouse",
+      "number": 3,
+      "niche": "industrial-hidden-tech",
+      "title": "Inside a Lights-Out Dark Warehouse (How 1,000 Robots Never Collide)",
+      "mechanism": "Centralized multi-agent pathfinding reserves space-time grid cells ahead of autonomous mobile robots (AMRs) navigating optical floor markers and dynamic ASRS vertical lifts.",
+      "hook": "Millions of orders ship every night inside pitch-black buildings where zero humans walk the aisles.",
+      "status": "planned",
+      "voiceover": { "mode": "human", "draftAudio": null, "humanAudio": null },
+      "disclosure": { "alteredOrSynthetic": true, "reason": "3D warehouse automation simulation.", "reviewed": false },
+      "originality": {
+        "thesis": "Make invisible Multi-Agent Path Finding (MAPF) reservation beams visible in 3D space so viewers literally watch traffic deadlock avoidance happen live.",
+        "humanReviewed": false,
+        "notCopiedTranslation": true
+      },
+      "sources": [
+        "https://www.nist.gov/el/intelligent-systems-division-73500",
+        "https://www.aboutamazon.com/news/operations/amazon-robotics-technology",
+        "https://ieeexplore.ieee.org/document/9130833"
+      ],
+      "longForm": {
+        "targetDurationSec": 540,
+        "aspectRatio": "16:9",
+        "acts": [
+          { "id": "lights-out", "targetSec": 55, "narration": "Why removing lights, HVAC, and wide aisles triples storage density instantly." },
+          { "id": "cube-grid", "targetSec": 140, "narration": "Automated storage grid stacking bins 20 deep with overhead gantry extraction." },
+          { "id": "pathfinding", "targetSec": 155, "narration": "Space-time reservation corridors stopping 1,000 robots from deadlocking at intersections." },
+          { "id": "power-uptime", "targetSec": 115, "narration": "Opportunistic induction charging loops and automated fault-lane rerouting." },
+          { "id": "economics", "targetSec": 75, "narration": "Throughput speed, defect scanning, and hybrid human-station handoffs." }
+        ],
+        "bespokeVisualMoments": [
+          "Isometric grid lighting up colored space-time path reservations milliseconds before robots turn",
+          "Cutaway vertical lift swapping deep-stacked bins with zero wasted aisle clearance",
+          "Slow-motion intersection deadlock prevented by dynamic priority recalculation"
+        ],
+        "sponsorSlot": { "atSec": 230, "durationSec": 60, "fit": "Logistics SaaS, robotics kits, developer tools, productivity software" }
+      },
+      "companionShort": {
+        "extractFromAct": "pathfinding",
+        "targetDurationSec": 40,
+        "aspectRatio": "9:16",
+        "ctaToLongForm": "Full 9-minute 3D breakdown of lights-out warehouse architecture linked below."
+      },
+      "visualSignature": {
+        "adapters": ["vfx-pack"],
+        "eteruPreset": "Laser LiDAR sweep arcs + amber pathfinding grid lines",
+        "cameraStyle": "high-isometric-grid-dive-to-amr-chase",
+        "palette": "matte-concrete-safety-amber-lidar-teal",
+        "heroObject": "asrs-cube-grid-amr-fleet",
+        "look": "studio_product"
+      }
+    },
+    {
+      "id": "ep04-earthquake-skyscrapers",
+      "number": 4,
+      "niche": "civil-structural-physics",
+      "title": "Why Supertall Skyscrapers Sway Instead of Snapping in Earthquakes",
+      "mechanism": "Tuned mass dampers, base isolation bearings, and ductile moment frames shift natural resonance frequencies and dissipate seismic energy safely as heat and controlled sway.",
+      "hook": "A rigid skyscraper would snap like dry spaghetti—engineers intentionally design towers to bend.",
+      "status": "planned",
+      "voiceover": { "mode": "human", "draftAudio": null, "humanAudio": null },
+      "disclosure": { "alteredOrSynthetic": true, "reason": "3D structural physics cutaway.", "reviewed": false },
+      "originality": {
+        "thesis": "Side-by-side structural resonance demo comparing a stiff box failing against base-isolated + 660-ton pendulum damped steel frames.",
+        "humanReviewed": false,
+        "notCopiedTranslation": true
+      },
+      "sources": [
+        "https://www.usgs.gov/programs/earthquake-hazards/science/building-safety",
+        "https://www.asce.org/publications-and-news/civil-engineering-source",
+        "https://www.nist.gov/el/materials-and-structural-systems-division-73100"
+      ],
+      "longForm": {
+        "targetDurationSec": 585,
+        "aspectRatio": "16:9",
+        "acts": [
+          { "id": "stiffness-trap", "targetSec": 60, "narration": "Show why earthquake shear waves shred rigid masonry while steel frames flex safely." },
+          { "id": "resonance", "targetSec": 140, "narration": "Visualize ground frequency matching building height resonance (short vs tall sway)." },
+          { "id": "base-isolation", "targetSec": 140, "narration": "Cutaway of lead-rubber elastomeric bearings decoupling the tower from shaking bedrock." },
+          { "id": "tuned-mass-damper", "targetSec": 160, "narration": "Inside a 660-ton suspended steel sphere moving out-of-phase with wind and tremor energy." },
+          { "id": "ductile-joints", "targetSec": 85, "narration": "Sacrificial steel fuse plates designed to bend and be swapped after a major quake." }
+        ],
+        "bespokeVisualMoments": [
+          "Split-tower shake-table cutaway showing stress-heat maps lighting up red vs green",
+          "Close-up rubber-and-lead base bearing sliding smoothly over violent bedrock",
+          "Giant suspended gold-steel pendulum swinging opposite the glass spire"
+        ],
+        "sponsorSlot": { "atSec": 250, "durationSec": 65, "fit": "CAD/engineering software, hardware tools, online STEM courses" }
+      },
+      "companionShort": {
+        "extractFromAct": "tuned-mass-damper",
+        "targetDurationSec": 43,
+        "aspectRatio": "9:16",
+        "ctaToLongForm": "See how base isolators and sacrificial steel fuses protect the entire tower in the full video."
+      },
+      "visualSignature": {
+        "adapters": ["terrain", "vfx-pack"],
+        "eteruPreset": "Seismic ground shockwave + red-to-emerald stress contour glow",
+        "cameraStyle": "bedrock-tilt-up-through-glass-frame-cutaway",
+        "palette": "structural-steel-glass-slate-stress-crimson",
+        "heroObject": "skyscraper-tuned-mass-damper-frame",
+        "look": "realistic_day"
+      }
+    },
+    {
+      "id": "ep05-deep-sea-tunnel",
+      "number": 5,
+      "niche": "civil-structural-physics",
+      "title": "How Undersea Tunnels Keep Millions of Tons of Ocean Out",
+      "mechanism": "Tunnel boring machines inject bentonite slurry at the face while interlocking reinforced concrete ring segments and double EPDM elastomer gaskets form a self-sealing compression arch.",
+      "hook": "At 100 meters below the sea, water pressure wants to punch straight through concrete—yet cars drive dry underneath.",
+      "status": "planned",
+      "voiceover": { "mode": "human", "draftAudio": null, "humanAudio": null },
+      "disclosure": { "alteredOrSynthetic": true, "reason": "3D seabed tunnel boring cutaway.", "reviewed": false },
+      "originality": {
+        "thesis": "Follow one pressurized concrete ring segment from hydraulic erector arm lock-in through double-gasket compression sealing against hydrostatic head.",
+        "humanReviewed": false,
+        "notCopiedTranslation": true
+      },
+      "sources": [
+        "https://www.fhwa.dot.gov/bridge/tunnel/pubs/nhi09010/",
+        "https://www.eurotunnel.com/uk/build/engineering/",
+        "https://www.ita-aites.org/en/wg-committees/working-groups"
+      ],
+      "longForm": {
+        "targetDurationSec": 560,
+        "aspectRatio": "16:9",
+        "acts": [
+          { "id": "hydrostatic-wall", "targetSec": 60, "narration": "Calculate crushing ocean force per square meter trying to collapse a hollow tube." },
+          { "id": "arch-compression", "targetSec": 135, "narration": "Why circular concrete rings turn deadly external water load into stabilizing squeeze." },
+          { "id": "tbm-cutterhead", "targetSec": 150, "narration": "Slurry-shield face balancing rock pressure ahead of the spinning cutterhead." },
+          { "id": "double-gaskets", "targetSec": 135, "narration": "Compressed rubber gaskets swelling on water contact + continuous drainage sumps." },
+          { "id": "safety-service", "targetSec": 80, "narration": "Cross-passages, positive-pressure escape tunnels, and flood-gate bulkhead engineering." }
+        ],
+        "bespokeVisualMoments": [
+          "Cross-section seabed rock strata peeling away to reveal glowing hydrostatic pressure arrows",
+          "TBM rotary cutterhead advancing with pressurized blue slurry front wall",
+          "Micro-zoom onto dual EPDM gasket ribs locking tightly as bolts torque home"
+        ],
+        "sponsorSlot": { "atSec": 240, "durationSec": 60, "fit": "Engineering platforms, hardware, educational documentaries" }
+      },
+      "companionShort": {
+        "extractFromAct": "arch-compression",
+        "targetDurationSec": 41,
+        "aspectRatio": "9:16",
+        "ctaToLongForm": "Full 9-minute 3D cutaway of slurry TBMs and emergency sea-tunnel flood gates linked below."
+      },
+      "visualSignature": {
+        "adapters": ["terrain", "vfx-pack"],
+        "eteruPreset": "Pressurized water mist jet + sediment dust billows",
+        "cameraStyle": "seabed-bore-tracking-shot-inside-shield",
+        "palette": "chalk-limestone-concrete-turquoise-amber-beacon",
+        "heroObject": "slurry-tbm-concrete-ring-tunnel",
+        "look": "realistic_storm"
+      }
+    },
+    {
+      "id": "ep06-suspension-bridge-cables",
+      "number": 6,
+      "niche": "civil-structural-physics",
+      "title": "How Two Steel Cables Hold Up an Entire Suspension Bridge",
+      "mechanism": "Thousands of parallel cold-drawn steel wires spun in-place carry tensile road-deck loads smoothly up over towers in pure compression down into massive rock-anchored gravity blocks.",
+      "hook": "The entire highway deck hangs from two bundles no wider than a doorway—and gravity is what keeps them locked.",
+      "status": "planned",
+      "voiceover": { "mode": "human", "draftAudio": null, "humanAudio": null },
+      "disclosure": { "alteredOrSynthetic": true, "reason": "3D tension/compression bridge load diagram.", "reviewed": false },
+      "originality": {
+        "thesis": "Color-code live tension (cyan) vs compression (amber) force highways flowing from a passing truck wheel all the way into bedrock anchorages.",
+        "humanReviewed": false,
+        "notCopiedTranslation": true
+      },
+      "sources": [
+        "https://www.fhwa.dot.gov/bridge/suspension.cfm",
+        "https://www.asce.org/about-civil-engineering/history-and-heritage",
+        "https://www.goldengate.org/bridge/history-research/engineering-design/"
+      ],
+      "longForm": {
+        "targetDurationSec": 545,
+        "aspectRatio": "16:9",
+        "acts": [
+          { "id": "wire-count", "targetSec": 55, "narration": "Why one solid steel bar would snap or sag impossibly—27,000 spun wires win instead." },
+          { "id": "force-highway", "targetSec": 150, "narration": "Trace a single vehicle load through suspender ropes, parabolic catenary, and tower saddles." },
+          { "id": "anchorage-mass", "targetSec": 130, "narration": "Inside the concrete gravity anchor blocks gripping fanned-out eyebar chains." },
+          { "id": "aerodynamics", "targetSec": 135, "narration": "Flutter vortices, streamlined steel box decks, and wind-tunnel deck slots." },
+          { "id": "corrosion-defense", "targetSec": 75, "narration": "Active dehumidification pushing dry air inside wrapped main cables for a 100-year life." }
+        ],
+        "bespokeVisualMoments": [
+          "Live cyan/amber force vectors running dynamically along deck, suspenders, and tower legs",
+          "Close-up aerial spinning wheel laying parallel wires into hexagonal compacted bundle",
+          "Streamlined box-girder slicing vortex air ribbons cleanly in crosswind"
+        ],
+        "sponsorSlot": { "atSec": 235, "durationSec": 60, "fit": "CAD tools, STEM learning, cloud engineering platforms" }
+      },
+      "companionShort": {
+        "extractFromAct": "force-highway",
+        "targetDurationSec": 39,
+        "aspectRatio": "9:16",
+        "ctaToLongForm": "Watch the full 9-minute tension-vs-compression breakdown linked below."
+      },
+      "visualSignature": {
+        "adapters": ["terrain", "vfx-pack"],
+        "eteruPreset": "Aerodynamic wind ribbon trails + glowing tension conduits",
+        "cameraStyle": "aerial-span-sweep-to-anchorage-xray",
+        "palette": "fog-silver-international-orange-cyan-force",
+        "heroObject": "suspension-bridge-cable-anchorage",
+        "look": "golden_hour"
+      }
+    }
+  ]
+}

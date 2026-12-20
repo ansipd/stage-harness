@@ -201,6 +201,19 @@
       "summary": "Interactive beach with shallow-water physics, breaking surf, and diggable sand — uses Three.js + WebGPU.",
       "reason": "Targets Three.js WebGPU backend; stage-harness uses WebGL2 + SwiftShader fallback.",
       "alternative": "Use WateryJS (if WebGL2-compatible) or built-in three/addons/objects/Water.js + terrain heightfield."
+    },
+    {
+      "id": "eteru-threejs-vfx",
+      "name": "SunneV/Eteru-ThreeJS-VFX",
+      "kind": "github",
+      "repo": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+      "demoUrl": "https://sunnev.github.io/Eteru-ThreeJS-VFX/",
+      "license": "Apache-2.0",
+      "status": "caution",
+      "tags": ["vfx", "particles", "fire", "ice", "lightning", "storm", "mist", "shockwave", "explosion", "sparks", "magic", "surface-reaction", "webgl2", "eteru", "anime", "energy", "heat"],
+      "adapter": "vfx-pack",
+      "summary": "4,825+ procedural WebGL 2 VFX presets (fire, lightning, surface reactions like Charged Puddle #518, parting mist, shockwaves, shader atlases) that export live Three.js modules, images, and WebM. Uses three@0.187.0 (pinned harness is 0.185.1).",
+      "installHint": "Keep three@0.185.1 pinned. Export only targeted WebGL 2 live modules/shader atlases from Eteru Studio, wrap in a compliant StageModule adapter (zero rAF, full dispose), and verify with: npm run verify -- <adapter> --software"
     }
   ]
 }

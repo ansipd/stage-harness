@@ -22,6 +22,7 @@ async function verify(id, values) {
   if (id === 'forest-oak') binding.params = { seed: 5221, heightMeters: 8.2, branchDepth: 3, leafClusters: 240, groveCount: 1, gardenGrass: 160, wildflowers: 28 };
   if (id === 'vfx-pack') binding.params = { preset: 'sunbeams_dust', areaMeters: 8, heightMeters: 6, particleCount: 100, shaftCount: 4 };
   if (id === 'heart-attack') binding.params = { seed: 9012, blockageStartSec: 0.25, fullClotSec: 0.9, rbcCount: 64, showRibcage: true };
+  if (id === 'subsea-cable') binding.params = { seed: 7741, peelProgress: 0.72, pulseSpeed: 1.2, particleCount: 90 };
   for (const required of definition.requires || []) {
     if (required !== 'terrain') throw new Error(`No default scene provider has been reviewed for '${required}'.`);
   }
@@ -30,12 +31,14 @@ async function verify(id, values) {
     'forest-oak': 'golden_hour',
     'vfx-pack': 'golden_hour',
     'heart-attack': 'studio_product',
+    'subsea-cable': 'studio_product',
   };
   const shotMap = {
     'boiling-pot': [{ fromSec: 0, toSec: 1, from: { position: [0.92, 0.94, 1.48], target: [0, 0.36, 0], fov: 42 }, easing: 'linear' }],
     'forest-oak': [{ fromSec: 0, toSec: 1, from: { position: [8.4, 4.3, 16.2], target: [0, 4.2, 0], fov: 44 }, easing: 'linear' }],
     'vfx-pack': [{ fromSec: 0, toSec: 1, from: { position: [0, 3.0, 9.2], target: [0, 2.8, 0], fov: 46 }, easing: 'linear' }],
     'heart-attack': [{ fromSec: 0, toSec: 1, from: { position: [0.22, 1.38, 3.85], target: [0.02, 1.24, 0], fov: 40 }, easing: 'linear' }],
+    'subsea-cable': [{ fromSec: 0, toSec: 1, from: { position: [3.8, 2.4, 8.4], target: [0.45, 0.9, 0], fov: 40 }, easing: 'linear' }],
   };
   const scene = {
     name: `verify-${id}`, fps: 24, durationSec: 1, quality: 'cpu_safe',
