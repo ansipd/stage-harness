@@ -1,0 +1,292 @@
+{
+    "schemaVersion":  1,
+    "name":  "why-pot-bottom-black",
+    "title":  "Why does a pot bottom turn black while boiling eggs?",
+    "seed":  3437864,
+    "fps":  24,
+    "durationSec":  47.583333333333336,
+    "aspect":  "9:16",
+    "quality":  "balanced",
+    "look":  "realistic_day",
+    "modules":  [
+                    {
+                        "params":  {
+                                       "cleanStartSec":  28.083333333333332,
+                                       "seed":  47,
+                                       "poorEndSec":  19.958333333333332,
+                                       "goodStartSec":  28.083333333333332
+                                   },
+                        "id":  "kitchen-soot",
+                        "adapter":  "kitchen-soot"
+                    },
+                    {
+                        "params":  {
+                                       "segments":  [
+                                                        {
+                                                            "from":  0,
+                                                            "body":  "Usually soot from combustion, not the eggs.",
+                                                            "title":  "WHY POT BOTTOMS TURN BLACK"
+                                                        },
+                                                        {
+                                                            "from":  4.791666666666667,
+                                                            "body":  "Low oxygen means incomplete combustion, and more yellow in the flame.",
+                                                            "title":  "OXYGEN-STARVED FLAME"
+                                                        },
+                                                        {
+                                                            "from":  11.625,
+                                                            "body":  "Carbon particles rise with the hot gases and stick to the metal underneath.",
+                                                            "title":  "CARBON BECOMES SOOT"
+                                                        },
+                                                        {
+                                                            "from":  19.958333333333332,
+                                                            "body":  "Clean the burner and use a mostly blue flame, with good kitchen ventilation.",
+                                                            "title":  "FIX THE AIR / FUEL MIX"
+                                                        },
+                                                        {
+                                                            "from":  28.083333333333332,
+                                                            "body":  "Baking-soda paste, dish soap and a soft cloth. Let the pot cool first.",
+                                                            "title":  "CLEAN IT AFTER IT COOLS"
+                                                        },
+                                                        {
+                                                            "from":  37.708333333333336,
+                                                            "body":  "Rainbow stains are heat oxide. Persistent smoky flames or a gas smell need expert attention.",
+                                                            "title":  "NOT EVERY DARK MARK IS SOOT"
+                                                        }
+                                                    ],
+                                       "footer":  "3D illustration • soot particles exaggerated for clarity"
+                                   },
+                        "id":  "story-captions",
+                        "adapter":  "story-captions"
+                    }
+                ],
+    "shots":  [
+                  {
+                      "id":  "intro",
+                      "easing":  "smoothstep",
+                      "fromSec":  0,
+                      "toSec":  4.791666666666667,
+                      "from":  {
+                                   "position":  [
+                                                    0.78,
+                                                    1.8,
+                                                    1.32
+                                                ],
+                                   "fov":  41,
+                                   "target":  [
+                                                  0,
+                                                  1.08,
+                                                  0.015
+                                              ]
+                               },
+                      "to":  {
+                                 "position":  [
+                                                  0.81500000000000006,
+                                                  1.824,
+                                                  1.2550000000000001
+                                              ],
+                                 "fov":  40,
+                                 "target":  [
+                                                0,
+                                                1.08,
+                                                0.015
+                                            ]
+                             }
+                  },
+                  {
+                      "id":  "oxygen",
+                      "easing":  "smoothstep",
+                      "fromSec":  4.791666666666667,
+                      "toSec":  11.625,
+                      "from":  {
+                                   "position":  [
+                                                    0.46,
+                                                    1.64,
+                                                    1.22
+                                                ],
+                                   "fov":  39,
+                                   "target":  [
+                                                  0.01,
+                                                  1.09,
+                                                  0.017
+                                              ]
+                               },
+                      "to":  {
+                                 "position":  [
+                                                  0.495,
+                                                  1.664,
+                                                  1.155
+                                              ],
+                                 "fov":  38,
+                                 "target":  [
+                                                0.01,
+                                                1.09,
+                                                0.017
+                                            ]
+                             }
+                  },
+                  {
+                      "id":  "soot",
+                      "easing":  "smoothstep",
+                      "fromSec":  11.625,
+                      "toSec":  19.958333333333332,
+                      "from":  {
+                                   "position":  [
+                                                    0.45,
+                                                    1.28,
+                                                    1.25
+                                                ],
+                                   "fov":  40,
+                                   "target":  [
+                                                  0,
+                                                  1.08,
+                                                  0.04
+                                              ]
+                               },
+                      "to":  {
+                                 "position":  [
+                                                  0.485,
+                                                  1.304,
+                                                  1.185
+                                              ],
+                                 "fov":  39,
+                                 "target":  [
+                                                0,
+                                                1.08,
+                                                0.04
+                                            ]
+                             }
+                  },
+                  {
+                      "id":  "blue",
+                      "easing":  "smoothstep",
+                      "fromSec":  19.958333333333332,
+                      "toSec":  28.083333333333332,
+                      "from":  {
+                                   "position":  [
+                                                    0.55,
+                                                    1.6,
+                                                    1.3
+                                                ],
+                                   "fov":  40,
+                                   "target":  [
+                                                  0,
+                                                  1.09,
+                                                  0.015
+                                              ]
+                               },
+                      "to":  {
+                                 "position":  [
+                                                  0.58500000000000008,
+                                                  1.624,
+                                                  1.235
+                                              ],
+                                 "fov":  39,
+                                 "target":  [
+                                                0,
+                                                1.09,
+                                                0.015
+                                            ]
+                             }
+                  },
+                  {
+                      "id":  "clean",
+                      "easing":  "smoothstep",
+                      "fromSec":  28.083333333333332,
+                      "toSec":  37.708333333333336,
+                      "from":  {
+                                   "position":  [
+                                                    0.45,
+                                                    1.5,
+                                                    1.36
+                                                ],
+                                   "fov":  39,
+                                   "target":  [
+                                                  0,
+                                                  1.09,
+                                                  0.02
+                                              ]
+                               },
+                      "to":  {
+                                 "position":  [
+                                                  0.485,
+                                                  1.524,
+                                                  1.2950000000000002
+                                              ],
+                                 "fov":  38,
+                                 "target":  [
+                                                0,
+                                                1.09,
+                                                0.02
+                                            ]
+                             }
+                  },
+                  {
+                      "id":  "oxide",
+                      "easing":  "smoothstep",
+                      "fromSec":  37.708333333333336,
+                      "toSec":  47.583333333333336,
+                      "from":  {
+                                   "position":  [
+                                                    0.74,
+                                                    1.6,
+                                                    1.04
+                                                ],
+                                   "fov":  45,
+                                   "target":  [
+                                                  0,
+                                                  1.08,
+                                                  0.02
+                                              ]
+                               },
+                      "to":  {
+                                 "position":  [
+                                                  0.775,
+                                                  1.624,
+                                                  0.97500000000000009
+                                              ],
+                                 "fov":  45,
+                                 "target":  [
+                                                0,
+                                                1.08,
+                                                0.02
+                                            ]
+                             }
+                  }
+              ],
+    "audio":  [
+                  {
+                      "path":  "assets/soot-narration/boil-ambience.wav",
+                      "volume":  0.12
+                  },
+                  {
+                      "path":  "assets/soot-narration/01-introduction.wav",
+                      "volume":  0.9,
+                      "startSec":  0.16
+                  },
+                  {
+                      "path":  "assets/soot-narration/02-oxygen.wav",
+                      "volume":  0.9,
+                      "startSec":  4.9516666666666671
+                  },
+                  {
+                      "path":  "assets/soot-narration/03-soot.wav",
+                      "volume":  0.9,
+                      "startSec":  11.785
+                  },
+                  {
+                      "path":  "assets/soot-narration/04-blue-flame.wav",
+                      "volume":  0.9,
+                      "startSec":  20.118333333333332
+                  },
+                  {
+                      "path":  "assets/soot-narration/05-clean.wav",
+                      "volume":  0.9,
+                      "startSec":  28.243333333333332
+                  },
+                  {
+                      "path":  "assets/soot-narration/06-oxide.wav",
+                      "volume":  0.9,
+                      "startSec":  37.868333333333332
+                  }
+              ]
+}

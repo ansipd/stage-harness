@@ -39,6 +39,7 @@ export class LookPipeline {
     this.scene = ctx.scene;
     this.scene.background = new THREE.Color(this.style.skyBottom);
     this.scene.fog = new THREE.FogExp2(this.style.fog, this.style.density);
+    this.buildEnvironment();
     this.buildSky();
     this.buildRig();
     ctx.renderer.toneMapping = this.preset === 'anime_cinematic' && ctx.quality.simplifiedShaders
@@ -51,6 +52,31 @@ export class LookPipeline {
       get preset() { return owner.preset; },
       get fogColor() { return owner.style.fog; },
     });
+  }
+
+  buildEnvironment() {
+    const faces = [];
+    for (let face = 0; face < 6; face++) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 64;
+      const g = canvas.getContext('2d');
+      const gradient = g.createLinearGradient(0, 0, 0, 64);
+      gradient.addColorStop(0, this.preset === 'realistic_storm' ? '#546881' : '#a8c4df');
+      gradient.addColorStop(.55, '#a5adb5');
+      gradient.addColorStop(1, '#41413d');
+      g.fillStyle = gradient; g.fillRect(0, 0, 64, 64);
+      g.fillStyle = this.preset === 'realistic_storm' ? '#8292a5' : '#fff1cf';
+      if (face === 0 || face === 4) g.fillRect(11, 9, 14, 44);
+      if (face === 1) { g.fillStyle = '#8194be'; g.fillRect(44, 18, 8, 34); }
+      faces.push(canvas);
+    }
+    this.environmentTexture = new THREE.CubeTexture(faces);
+    this.environmentTexture.colorSpace = THREE.SRGBColorSpace;
+    this.environmentTexture.needsUpdate = true;
+    this.pmrem = new THREE.PMREMGenerator(this.ctx.renderer);
+    this.environmentTarget = this.pmrem.fromCubemap(this.environmentTexture);
+    this.scene.environment = this.environmentTarget.texture;
+    this.scene.environmentIntensity = this.preset === 'realistic_storm' ? .38 : .86;
   }
 
   buildSky() {
@@ -136,6 +162,10 @@ export class LookPipeline {
   }
 
   dispose() {
+    this.scene.environment = null;
+    this.environmentTarget?.dispose();
+    this.environmentTexture?.dispose();
+    this.pmrem?.dispose();
     if (this.sky) {
       this.sky.removeFromParent();
       this.sky.geometry.dispose(); this.sky.material.dispose();

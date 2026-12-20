@@ -270,10 +270,20 @@ export class StageRunner {
     const pixels = new Uint8Array(width * height * 4);
     gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
     const digest = [];
-    const stride = Math.max(1, Math.floor((width * height) / sampleSize));
-    for (let pixel = 0; pixel < width * height; pixel += stride) {
-      const index = pixel * 4;
-      digest.push(pixels[index], pixels[index + 1], pixels[index + 2]);
+    // Compare averaged native-pixel blocks across the entire frame.
+    // Sparse individual samples can miss small actors, grass and text.
+    const columns = 12, rows = Math.max(1, Math.ceil(sampleSize / columns));
+    for (let row = 0; row < rows; row++) {
+      const y0 = Math.floor(row * height / rows), y1 = Math.floor((row + 1) * height / rows);
+      for (let col = 0; col < columns; col++) {
+        const x0 = Math.floor(col * width / columns), x1 = Math.floor((col + 1) * width / columns);
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+          const index = (y * width + x) * 4;
+          r += pixels[index]; g += pixels[index + 1]; b += pixels[index + 2]; count++;
+        }
+        if (count) digest.push(r / count, g / count, b / count);
+      }
     }
     return digest;
   }

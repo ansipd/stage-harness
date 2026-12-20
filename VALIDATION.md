@@ -76,4 +76,23 @@ The gate disables reference-only shadow-target allocation and warms shared PBR l
 - Video and audio metadata independently verified with FFprobe: smoke includes stereo 48 kHz AAC, and storm has the expected silent-video stream as configured.
 - Full original rigged-model GLB is generated locally; external actor files are not silently substituted for it, and the fixture has its own CC0 declaration.
 
-The completed code and generated proof are included in `stage-harness-delivery.zip`. Reproduction commands are in `README.md`. No git commit or pull request was created.
+The original baseline code and generated proof were also delivered as `stage-harness-delivery.zip`. Reproduction commands are in `README.md`. The initial harness was later published to the authorized private GitHub repository; subsequent changes are separately reviewed and committed there.
+
+## Narrated kitchen explainer
+
+**PASS** — `artifacts/why-pot-bottom-black.mp4`, rendered with the harness using hardware WebGL2 / Intel Arc 140T through ANGLE D3D11.
+
+| Measure | Result |
+|---|---|
+| Format | Native 1080×1920 portrait, balanced profile |
+| Video | H.264 High / yuv420p, 24/1 fps |
+| Frames and duration | 1,142 decoded frames, 47.583333 seconds |
+| Audio | AAC stereo, 48 kHz, matching 47.583333 seconds |
+| Camera shots | Six, including flame, soot and cleanup views |
+| Wall time / mean frame | 52.9578 s / 41.8305 ms |
+| Maximum sampled harness RSS | 2,051,493,888 bytes / 1,956.457 MiB across 60 samples |
+| Browser exceptions / shader errors | 0 |
+
+FFprobe independently verified both streams, and the completed MP4's entire video and audio streams were decoded with FFmpeg without error. A final encoded-frame storyboard (`artifacts/why-pot-bottom-black-storyboard.png`) was inspected after camera corrections. It shows the pot and eggs, a yellow flame, darkening lower metal, a blue flame, cleaning guidance, and the heat-oxide distinction. It is labelled as an exaggerated 3D illustration rather than a measured simulation or live recording.
+
+Both `kitchen-soot` and `story-captions` passed all four adapter gates (bounds, visible clock-derived motion, exact geometry/texture restoration, zero browser errors); all five current registry adapters passed. The full-frame comparison samples average RGB over a grid so small text and motion cannot disappear between sparse point samples. Narration is locally generated from the included script with offline English SAPI Microsoft Zira; water/room ambience is original synthesized audio. The scene, full transcript, captions, and WAV assets stay editable. See `docs/kitchen-soot-demo.md`.

@@ -39,6 +39,37 @@
         }
       }
     },
+    "kitchen-soot": {
+      "module": "/adapters/kitchen-soot.mjs",
+      "license": "MIT",
+      "source": "Original procedural kitchen, cookware, water, flame and soot implementation.",
+      "tags": ["kitchen", "cooking", "flame", "gas", "soot", "boiling", "eggs", "educational"],
+      "vramCostMiB": 18,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "seed": {"type":"integer","default":317},
+          "poorEndSec": {"type":"number","default":11,"minimum":0,"maximum":120},
+          "goodStartSec": {"type":"number","default":22,"minimum":0,"maximum":120},
+          "cleanStartSec": {"type":"number","default":31,"minimum":0,"maximum":180}
+        }
+      }
+    },
+    "story-captions": {
+      "module": "/adapters/story-captions.mjs",
+      "license": "MIT",
+      "source": "Original camera-attached CanvasTexture captions, synchronized with scene duration.",
+      "tags": ["education", "captions", "labels", "hud", "narrative"],
+      "vramCostMiB": 2,
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "segments": {"type":"array"},
+          "footer": {"type":"string","default":"Illustrated combustion • soot particles exaggerated"}
+        },
+        "required": ["segments"]
+      }
+    },
     "glb-actor": {
       "module": "/adapters/glb-actor.mjs",
       "license": "MIT",

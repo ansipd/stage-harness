@@ -1,0 +1,47 @@
+{
+  "scene": "why-pot-bottom-black.json",
+  "backend": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "software": false,
+    "mode": "hardware_webgl2"
+  },
+  "frames": [
+    {
+      "seconds": 17,
+      "path": "D:\\Three Js\\stage-harness\\artifacts\\previews\\why-pot-bottom-black\\t17.000.png",
+      "bytes": 476258
+    },
+    {
+      "seconds": 26,
+      "path": "D:\\Three Js\\stage-harness\\artifacts\\previews\\why-pot-bottom-black\\t26.000.png",
+      "bytes": 694090
+    },
+    {
+      "seconds": 32,
+      "path": "D:\\Three Js\\stage-harness\\artifacts\\previews\\why-pot-bottom-black\\t32.000.png",
+      "bytes": 647684
+    }
+  ],
+  "quality": {
+    "id": "balanced",
+    "width": 1080,
+    "height": 1920,
+    "shadowMap": 2048,
+    "pixelRatio": 1,
+    "particles": 4500,
+    "post": "bloom",
+    "maxTextures": 12,
+    "simplifiedShaders": false,
+    "preferSoftware": false
+  },
+  "gpuMemory": {
+    "geometries": 119,
+    "textures": 23,
+    "objects": 6,
+    "frame": 768,
+    "elapsed": 32.00000000000036
+  },
+  "errors": []
+}

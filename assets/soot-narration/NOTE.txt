@@ -1,0 +1,7 @@
+Original deterministic TTS and synthesized ambience for an illustrated cooking-safety explainer.
+
+Narration is generated offline using Microsoft voices available on this Windows installation, not a human recording.
+
+The pot, stove, bubbles, flame and soot are an illustrative 3D simulation, not measured laboratory footage. Soot particles and glow are exaggerated for readability.
+
+Reasoning scope: black marks under a pot are OFTEN soot from oxygen-poor gas combustion, not always soot. Heat oxide or other surface deposits can be unrelated. Follow the supplied burner, ventilation and cooling precautions.

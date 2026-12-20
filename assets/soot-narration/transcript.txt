@@ -1,0 +1,17 @@
+INTRO [0.160s]
+The black around your pot is often soot, not something the eggs caused.
+
+OXYGEN [4.952s]
+When a gas flame does not get enough oxygen, it burns incompletely. You will see more yellow in the flame.
+
+SOOT [11.785s]
+That makes tiny carbon particles called soot. They rise with the hot gases, land on the hot metal, and form a dark coating underneath.
+
+BLUE [20.118s]
+Keep the burner clean and adjust its air supply for a mostly blue flame. Better combustion means less soot. Ventilate the kitchen.
+
+CLEAN [28.243s]
+Let the pot cool completely. Then use baking-soda paste, a little dish soap, and a soft cloth. Avoid harsh scouring on non-stick coatings.
+
+OXIDE [37.868s]
+Rainbow or straw-colored stains are heat oxides, not soot. If the flame stays yellow and smoky, or you smell gas, stop using it and have the burner checked.

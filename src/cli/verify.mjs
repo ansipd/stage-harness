@@ -18,6 +18,11 @@ async function verify(id, values) {
   };
   if (id === 'weather') binding.params = { count: 200, areaMeters: 28, heightMeters: 16, mistCount: 5, seed: 71 };
   if (id === 'terrain') binding.params = { widthMeters: 40, depthMeters: 34, resolution: 24, seed: 61 };
+  if (id === 'kitchen-soot') binding.params = { seed:47, poorEndSec:.35, goodStartSec:.6, cleanStartSec:.75 };
+  if (id === 'story-captions') binding.params = { segments:[
+    {from:0,title:'WHY SOOT FORMS',body:'Low oxygen leads to incomplete combustion.'},
+    {from:.5,title:'USE A BLUE FLAME',body:'Good ventilation helps combustion.'},
+  ] };
   for (const required of definition.requires || []) {
     if (required !== 'terrain') throw new Error(`No default scene provider has been reviewed for '${required}'.`);
   }
@@ -25,7 +30,9 @@ async function verify(id, values) {
     name: `verify-${id}`, fps: 24, durationSec: 1, quality: 'cpu_safe',
     look: 'realistic_day', mode: 'verify', seed: 38145483,
     modules: [binding],
-    shots: [{ fromSec: 0, toSec: 1, from: { position: [4.6,3.2,6.5], target: [0,.65,0], fov: 45 }, easing: 'linear' }],
+    shots: [id === 'kitchen-soot'
+      ? { fromSec:0, toSec:1, from: {position:[.85,1.48,1.28],target:[0,1.12,.02],fov:40}, easing:'linear' }
+      : { fromSec: 0, toSec: 1, from: { position: [4.6,3.2,6.5], target: [0,.65,0], fov: 45 }, easing: 'linear' }],
   };
   const session = await StageSession.open({ software: flagSoftware(values) });
   const report = { adapter: id, license: definition.license, checks: {}, metrics: {}, passed: false };
@@ -87,9 +94,10 @@ async function verify(id, values) {
 }
 
 const { values, positionals } = parseArgsFor({});
+const registryForAll = JSON.parse(await fs.readFile(path.join(ROOT,'registry.json'),'utf8'));
 if (!positionals.length) {
   const results = [];
-  for (const id of ['terrain','weather','glb-actor']) { const result = await verify(id, values); results.push(result); }
+  for (const id of Object.keys(registryForAll.adapters)) { const result = await verify(id, values); results.push(result); }
   const summary = path.join(ROOT,'artifacts','verify','summary.json');
   await fs.writeFile(summary,JSON.stringify(results,null,2));
   console.log(JSON.stringify(results.map(result => ({ id:result.adapter, passed:result.passed, checks:result.checks })),null,2));

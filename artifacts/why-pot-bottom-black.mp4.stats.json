@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "output": {
+    "path": "D:\\Three Js\\stage-harness\\artifacts\\why-pot-bottom-black.mp4",
+    "bytes": 12056397,
+    "frames": 1142,
+    "ffmpegDiagnostics": "[aist#1:0/pcm_s16le @ 0000021e04ecedc0] Guessed Channel Layout: stereo\r\n[aist#2:0/pcm_s16le @ 0000021e02cd7a80] Guessed Channel Layout: mono\r\n[aist#3:0/pcm_s16le @ 0000021e05293b80] Guessed Channel Layout: mono\r\n[aist#4:0/pcm_s16le @ 0000021e04c0ea80] Guessed Channel Layout: mono\r\n[aist#5:0/pcm_s16le @ 0000021e051767c0] Guessed Channel Layout: mono\r\n[aist#6:0/pcm_s16le @ 0000021e0520e880] Guessed Channel Layout: mono\r\n[aist#7:0/pcm_s16le @ 0000021e05177480] Guessed Channel Layout: mono\r\n[swscaler @ 0000021e0627f200] deprecated pixel format used, make sure you did set range correctly"
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "declaredDurationSec": 47.583333333333336,
+    "encodedDurationSec": 47.583333,
+    "codec": "h264",
+    "pixelFormat": "yuv420p"
+  },
+  "backend": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "software": false,
+    "mode": "hardware_webgl2"
+  },
+  "quality": {
+    "id": "balanced",
+    "width": 1080,
+    "height": 1920,
+    "shadowMap": 2048,
+    "pixelRatio": 1,
+    "particles": 4500,
+    "post": "bloom",
+    "maxTextures": 12,
+    "simplifiedShaders": false,
+    "preferSoftware": false
+  },
+  "performance": {
+    "wallSeconds": 52.9578,
+    "meanFrameMs": 41.8305,
+    "p95FrameMs": 56.7539,
+    "exportFps": 21.5643
+  },
+  "memory": {
+    "maxSampledRssBytes": 2051493888,
+    "maxSampledRssMiB": 1956.45703125,
+    "samples": 60,
+    "errors": [],
+    "note": "Maximum sampled working-set RSS for the harness Node process, FFmpeg and browser workers reported by CDP."
+  },
+  "audioTracks": 7,
+  "browserErrors": [],
+  "inheritedBackendFailure": null
+}

@@ -1,0 +1,68 @@
+[
+    {
+        "id":  "01-introduction",
+        "text":  "The black around your pot is often soot, not something the eggs caused.",
+        "voiceStartSec":  0.16,
+        "wav":  "01-introduction.wav",
+        "fromSec":  0,
+        "toSec":  4.791666666666667,
+        "phase":  "intro",
+        "camera":  "intro",
+        "duration":  3.883855
+    },
+    {
+        "id":  "02-oxygen",
+        "text":  "When a gas flame does not get enough oxygen, it burns incompletely. You will see more yellow in the flame.",
+        "voiceStartSec":  4.9516666666666671,
+        "wav":  "02-oxygen.wav",
+        "fromSec":  4.791666666666667,
+        "toSec":  11.625,
+        "phase":  "oxygen",
+        "camera":  "oxygen",
+        "duration":  5.90322
+    },
+    {
+        "id":  "03-soot",
+        "text":  "That makes tiny carbon particles called soot. They rise with the hot gases, land on the hot metal, and form a dark coating underneath.",
+        "voiceStartSec":  11.785,
+        "wav":  "03-soot.wav",
+        "fromSec":  11.625,
+        "toSec":  19.958333333333332,
+        "phase":  "soot",
+        "camera":  "soot",
+        "duration":  7.413061
+    },
+    {
+        "id":  "04-blue-flame",
+        "text":  "Keep the burner clean and adjust its air supply for a mostly blue flame. Better combustion means less soot. Ventilate the kitchen.",
+        "voiceStartSec":  20.118333333333332,
+        "wav":  "04-blue-flame.wav",
+        "fromSec":  19.958333333333332,
+        "toSec":  28.083333333333332,
+        "phase":  "blue",
+        "camera":  "blue",
+        "duration":  7.188345
+    },
+    {
+        "id":  "05-clean",
+        "text":  "Let the pot cool completely. Then use baking-soda paste, a little dish soap, and a soft cloth. Avoid harsh scouring on non-stick coatings.",
+        "voiceStartSec":  28.243333333333332,
+        "wav":  "05-clean.wav",
+        "fromSec":  28.083333333333332,
+        "toSec":  37.708333333333336,
+        "phase":  "clean",
+        "camera":  "clean",
+        "duration":  8.708163
+    },
+    {
+        "id":  "06-oxide",
+        "text":  "Rainbow or straw-colored stains are heat oxides, not soot. If the flame stays yellow and smoky, or you smell gas, stop using it and have the burner checked.",
+        "voiceStartSec":  37.868333333333332,
+        "wav":  "06-oxide.wav",
+        "fromSec":  37.708333333333336,
+        "toSec":  47.583333333333336,
+        "phase":  "oxide",
+        "camera":  "oxide",
+        "duration":  8.953152
+    }
+]
