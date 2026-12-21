@@ -1,6 +1,31 @@
 # AI Video Director Guide (`stage-harness`)
 
-Use this exact workflow to turn **any** video prompt into a deterministic, realistic, audio-synced 24 FPS MP4 using `stage-harness`.
+Use this workflow to turn a video prompt plus appropriate models or licensed assets into a deterministic, audio-synced 24 FPS MP4. **Source/art direction still determine visual quality; the harness does not guarantee photorealism from a topic sentence.**
+
+## Content-first episode workflow
+
+`npm run director` provides one current entry point around the existing planner, voiceover, preview and renderers. New subjects start from files, not a caption replacement:
+
+```bash
+npm run director -- init my-topic --topic "A mechanism explained" --source story.txt --adapter my-topic-model
+npm run director -- check scenes/my-topic.json
+npm run director -- verify my-topic-model --software
+npm run director -- prepare scenes/my-topic.json
+npm run director -- preview scenes/my-topic.json --times 0.5,2.5
+npm run director -- render scenes/my-topic.json --out out/my-topic.mp4 --software
+```
+
+The intake step preserves the narrative (and optional supplied audio) in `episodes/<slug>/`. A new adapter is explicitly a **draft model scaffold**: replace its placeholder geometry with subject-specific models or a validated GLB before calling it production. The real `gear-studio-proof` example uses a registered gear-model adapter and its supplied narration. Never treat a completed FFmpeg command as evidence of good lighting, composition or factual correctness.
+
+## A now-working supported lesson
+
+```bash
+npm run director -- lesson --topic "why bottom of pot turns black while boiling eggs" --aspect 16:9
+```
+
+This guarded recipe prepares the reviewed scene, generates local Kokoro narration and an original score, and exports native rendered frames with audio and captions. It uses a procedural illustrative kitchen, not a photographic or physically simulated kitchen. It is **one supported topic**, not automatic subject creation from every arbitrary sentence. Unknown topics must be rejected rather than silently reusing a wrong model.
+
+Use a new `--variant <name>` to avoid overwriting existing scenes and media. `[Full system review, measured evidence, and realism limitations](docs/REALISM-REVIEW.md)`.
 
 ## 1. End-to-End Autonomous Loop
 
@@ -10,7 +35,7 @@ Use this exact workflow to turn **any** video prompt into a deterministic, reali
    npm run plan -- scenes/<slug>.json --lock --out scenes/<slug>.json
    ```
    - Validates the entire scene against `registry.json`.
-   - Synthesizes & caches neural voiceover (`edge` zero-config default, or `gemini` with `GEMINI_API_KEY`).
+   - Synthesizes narration: `provider: "kokoro"` for verified local neural synthesis, `edge` as the online default with word boundaries, optional `gemini` with `GEMINI_API_KEY`, or configured local tools.
    - Re-packs `shots[].fromSec/toSec`, `durationSec`, and caption tags to exact **24 FPS** boundaries around measured spoken durations.
    - Prints `recommendedPreviewTimes` (one exact mid-shot frame per shot).
 3. **Verify Custom Adapters (only if writing a new module):**
@@ -19,18 +44,18 @@ Use this exact workflow to turn **any** video prompt into a deterministic, reali
    ```
 4. **Render Preview Frames & Run Automated QA Critic:**
    ```bash
-   npm run preview -- scenes/<slug>.json -- --times <t1,t2,t3,t4> --out out/previews/<slug> --software
+   npm run preview -- scenes/<slug>.json --times <t1,t2,t3,t4> --out out/previews/<slug> --software
    npm run qa -- out/previews/<slug> --ass assets/audio/generated/<slug>/<slug>.ass --out-json out/previews/<slug>/qa.json
    ```
    - Fix any `UNDEREXPOSED`, `OVEREXPOSED`, `LOW_CONTRAST_OR_FLAT`, `HIGHLIGHT_CLIP`, `STATIC_CUT`, or caption safe-zone issues before rendering the full video.
 5. **Render Full Video (Chunked & Resumable on CPU):**
    ```bash
-   npm run render -- scenes/<slug>.json -- --out out/<slug>.mp4 --quality low --chunk-sec 4 --resume --burn-captions --software
+   npm run render -- scenes/<slug>.json --out out/<slug>.mp4 --quality low --chunk-sec 4 --resume --burn-captions --software
    ```
    - Automatically synthesizes `sfx` + cached `voiceover`, ducks SFX smoothly under speech, normalizes loudness to `-14 LUFS`, concatenates chunks losslessly, and outputs both clean (`out/<slug>.mp4`) and captioned (`out/<slug>.captioned.mp4`) MP4s.
 6. **Fast Audio-Only Re-Mux (No 3D Re-Render):**
    ```bash
-   npm run tts -- scenes/<slug>.json -- --mux out/<video-only>.mp4 --out out/<clean>.mp4 --out-captioned out/<captioned>.mp4
+   npm run tts -- scenes/<slug>.json --mux out/<video-only>.mp4 --out out/<clean>.mp4 --out-captioned out/<captioned>.mp4
    ```
 
 *(On Linux headless containers without system Chrome, prefix CLI commands with `STAGE_CHROME=/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell`.)*
@@ -45,7 +70,7 @@ Use this exact workflow to turn **any** video prompt into a deterministic, reali
   - **Beat micro-zooms:** `beats: [{ "atSec": 2.4, "zoom": 1.08, "durationSec": 0.34 }]`.
   - **Cut transitions:** `transition: { "type": "dip_black" | "dip_white" | "flash", "durationSec": 0.25 }`.
 - **Voiceover Direction (`voiceover`):**
-  - `provider`: `"edge"` (default, zero-config + exact word boundaries), `"gemini"` (`GEMINI_API_KEY`), `"local"` (`espeak-ng`/`espeak`), or `"auto"`.
+  - `provider`: `"kokoro"` (local neural generation), `"edge"` (online default with word boundaries), `"gemini"` (optional `GEMINI_API_KEY`), or `"local"` (`espeak-ng`/`espeak`).
   - Automatic SHA-256 content-hash caching, silence trim, clamped `atempo` slot-fitting, EQ/compression, SFX ducking (`duckSfx`, `duckLevel`), and `-14 LUFS` loudness.
   - Discover voices with `npm run tts -- --list-voices --locale en-`.
 - **Captions (`captions`):**
@@ -64,6 +89,10 @@ Use this exact workflow to turn **any** video prompt into a deterministic, reali
   - `vfx-pack` — Reusable god-ray light shafts, dust motes, fireflies, embers, smoke plumes, and pulse shockwaves.
   - `heart-attack` — Anatomical beating human heart, translucent ribcage silhouette, coronary artery plaque/clot occlusion, flowing red blood cells, and ischemic tissue transition.
   - `boiling-pot` — Aluminum pot, gas stove, eggs cutaway, PBR oxidation shader, boiling bubbles, sulfur particles, steam, and lemon reveal.
+  - `subsea-cable` — Multi-layer studio cable cutaway with helical armor and animated optical packets.
+  - `studio-gear-train` — Customizable normalized gear pair with exact integer-ratio rotation and an observable proof counter (`src/studio/gear-train.mjs`).
+  - `studio-frame` — Optional studio backdrop, native chapter typography, progress bars and mechanism metrics. No second renderer or animation loop.
+  - Camera projection: `camera: { "projection": "orthographic", "frustumHeightMeters": 1.2 }` for diagrammatic close-ups; optional per-shot `from`/`to.frustumHeightMeters` and `roll` in radians. Perspective remains available. `lookOptions.dof` requires perspective and is rejected on orthographic scenes.
 - **Music & Multi-Scene Movies (`npm run movie`):**
   - Synthesize mood-matched 48 kHz stereo music beds (`wonder`, `documentary`, `tension`, `emotional`, `upbeat`) and stitch multiple rendered acts with `xfade` / `acrossfade` transitions and `-14 LUFS` mastering:
     ```bash

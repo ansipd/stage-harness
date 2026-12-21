@@ -1,0 +1,43 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '.\artifacts\pot-surface-stains-final-lesson\pot-surface-stains-final-lesson.captioned.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf63.22.100
+  Duration: 00:00:28.04, start: 0.000000, bitrate: 3544 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 3346 kb/s, 24 fps, 24 tbr, 12288 tbn (default)
+    Metadata:
+      handler_name    : VideoHandler
+      encoder         : Lavc63.31.102 libx264
+    Side data:
+      ICC Profile: (456 bytes)
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 192 kb/s (default)
+    Metadata:
+      handler_name    : SoundHandler
+Stream mapping:
+  Stream #0:1 -> #0:0 (aac (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'NUL':
+  Metadata:
+    encoder         : Lavf63.22.100
+  Stream #0:0(und): Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s (default)
+    Metadata:
+      encoder         : Lavc63.31.102 pcm_s16le
+      handler_name    : SoundHandler
+size=N/A time=00:00:10.90 bitrate=N/A speed=21.5x elapsed=0:00:00.50    
+size=N/A time=00:00:23.50 bitrate=N/A speed=  23x elapsed=0:00:01.02    
+[Parsed_loudnorm_0 @ 0000022f1e96a540] 
+{
+	"input_i" : "-13.85",
+	"input_tp" : "-0.99",
+	"input_lra" : "1.50",
+	"input_thresh" : "-24.17",
+	"output_i" : "-13.92",
+	"output_tp" : "-1.00",
+	"output_lra" : "1.30",
+	"output_thresh" : "-24.15",
+	"normalization_type" : "dynamic",
+	"target_offset" : "-0.08"
+}
+[out#0/null @ 0000022f1e96f880] video:0KiB audio:21031KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:28.10 bitrate=N/A speed=24.3x elapsed=0:00:01.15    

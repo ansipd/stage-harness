@@ -72,7 +72,7 @@ function smooth(edge0, edge1, x) {
 }
 
 /** Synthesize a lush stereo 48 kHz background music bed matching scene mood & duration. */
-export function renderMusicBuffers({ mood = 'documentary', durationSec = 10, volume = 0.22, bpm = null } = {}) {
+export function renderMusicBuffers({ mood = 'documentary', durationSec = 10, volume = 0.22, bpm = null, gainAtTime = null } = {}) {
   const preset = MUSIC_MOODS[mood] || MUSIC_MOODS.documentary;
   const tempo = bpm || preset.bpm;
   const beatSec = 60 / tempo;
@@ -88,6 +88,7 @@ export function renderMusicBuffers({ mood = 'documentary', durationSec = 10, vol
     const barLocal = t % barSec;
     const chord = preset.chords[barIdx];
     const barEnv = smooth(0, 0.45, barLocal) * (1 - smooth(barSec - 0.55, barSec, barLocal));
+    const sectionGain = gainAtTime ? gainAtTime(t) : 1;
 
     // Warm detuned pad voices spread across stereo image
     let padL = 0, padR = 0;
@@ -115,8 +116,8 @@ export function renderMusicBuffers({ mood = 'documentary', durationSec = 10, vol
     const arp = Math.sin(2 * Math.PI * arpFreq * t) * arpEnv * preset.shimmer * 0.12;
     const arpPan = arpStep % 2 === 0 ? 0.25 : -0.25;
 
-    left[i] = masterEnv * volume * (padL * barEnv + pulse + arp * (1 - Math.max(0, arpPan)));
-    right[i] = masterEnv * volume * (padR * barEnv + pulse + arp * (1 + Math.min(0, arpPan)));
+    left[i] = masterEnv * sectionGain * volume * (padL * barEnv + pulse + arp * (1 - Math.max(0, arpPan)));
+    right[i] = masterEnv * sectionGain * volume * (padR * barEnv + pulse + arp * (1 + Math.min(0, arpPan)));
   }
   return { left, right, sampleRate: MUSIC_SAMPLE_RATE, numSamples, mood };
 }

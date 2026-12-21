@@ -1,0 +1,41 @@
+{
+  "scene": "kokoro-local-smoke",
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "durationSec": 4,
+  "sampleRate": 48000,
+  "duckSfx": true,
+  "duckLevel": 0.32,
+  "targetLufs": -14,
+  "voiceMasterPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\verify\\kokoro-local\\voiceover.wav",
+  "relativeVoiceMasterPath": "artifacts/verify/kokoro-local/voiceover.wav",
+  "srtPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\verify\\kokoro-local\\kokoro-local-smoke.srt",
+  "assPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\verify\\kokoro-local\\kokoro-local-smoke.ass",
+  "duckSpans": [
+    {
+      "startSec": 0,
+      "endSec": 3.077
+    }
+  ],
+  "segments": [
+    {
+      "id": "intro",
+      "text": "A gear train reduces speed and increases torque.",
+      "caption": null,
+      "provider": "kokoro",
+      "voice": "am_michael",
+      "rate": "+0%",
+      "cacheHit": false,
+      "path": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\verify\\kokoro-local\\intro.wav",
+      "relativePath": "artifacts/verify/kokoro-local/intro.wav",
+      "startSec": 0,
+      "endSec": 2.9167,
+      "durationSec": 2.9167,
+      "rawDurationSec": 4.05,
+      "maxDurationSec": 4,
+      "tempoRatio": 1,
+      "overflowSec": 0,
+      "wordBoundaries": []
+    }
+  ]
+}

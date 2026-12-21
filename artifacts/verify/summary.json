@@ -1,5 +1,261 @@
 [
   {
+    "adapter": "studio-gear-train",
+    "license": "MIT",
+    "checks": {
+      "bounds": {
+        "passed": true,
+        "entries": [
+          {
+            "id": "verify-target",
+            "min": [
+              -0.5562968637295644,
+              5.551115123125783e-17,
+              -0.031951799563274964
+            ],
+            "max": [
+              0.5562968637295643,
+              0.8599999999999999,
+              0.03195179956327496
+            ],
+            "size": [
+              1.1125937274591289,
+              0.8599999999999999,
+              0.06390359912654991
+            ],
+            "normalized": true
+          }
+        ]
+      },
+      "clock": {
+        "passed": true,
+        "changedSampleBytes": 18,
+        "totalSampleBytes": 288,
+        "rafCalls": 0
+      },
+      "dispose": {
+        "before": {
+          "geometries": 1,
+          "textures": 1
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 1,
+          "objects": 5,
+          "frame": 24,
+          "elapsed": 0.9999999999999996
+        },
+        "boneResources": null,
+        "geometriesRestored": true,
+        "texturesRestored": true,
+        "passed": true
+      },
+      "zeroErrors": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "metrics": {
+      "actorBefore": null,
+      "textureTrace": [
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:54136/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:54136/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:54136/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:54136/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:54136/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:54136/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:54136/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:54136/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:54136/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:54136/vendor/three/build/three.module.js:18110:6)"
+        }
+      ],
+      "textureUploads": [
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            1,
+            33327,
+            16
+          ]
+        }
+      ],
+      "device": {
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "software": true,
+        "mode": "software"
+      },
+      "quality": {
+        "id": "cpu_safe_software",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 0,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
+      }
+    },
+    "passed": true,
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
+    },
+    "rafCalls": 0
+  },
+  {
+    "adapter": "studio-frame",
+    "license": "MIT",
+    "checks": {
+      "bounds": {
+        "passed": true,
+        "entries": [
+          {
+            "id": "verify-target",
+            "min": [
+              -0.5,
+              0,
+              0
+            ],
+            "max": [
+              0.5,
+              1,
+              0
+            ],
+            "size": [
+              1,
+              1,
+              0
+            ],
+            "normalized": true
+          }
+        ]
+      },
+      "clock": {
+        "passed": true,
+        "changedSampleBytes": 39,
+        "totalSampleBytes": 288,
+        "rafCalls": 0
+      },
+      "dispose": {
+        "before": {
+          "geometries": 1,
+          "textures": 1
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 1,
+          "objects": 5,
+          "frame": 24,
+          "elapsed": 0.9999999999999996
+        },
+        "boneResources": null,
+        "geometriesRestored": true,
+        "texturesRestored": true,
+        "passed": true
+      },
+      "zeroErrors": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "metrics": {
+      "actorBefore": null,
+      "textureTrace": [
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61574/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61574/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61574/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61574/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61574/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61574/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61574/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61574/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61574/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61574/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61574/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61574/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61574/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61574/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61574/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61574/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61574/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61574/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61574/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61574/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61574/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61574/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61574/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61574/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61574/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:61574/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:61574/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:61574/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:61574/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:61574/adapters/studio-frame.mjs:135:152)\n    at StageRunner.disposeModule (http://127.0.0.1:61574/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:61574/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61574/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:61574/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:61574/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:61574/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:61574/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:61574/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:61574/adapters/studio-frame.mjs:135:152)\n    at StageRunner.disposeModule (http://127.0.0.1:61574/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:61574/browser/stage-runner.mjs:320:67)"
+        }
+      ],
+      "textureUploads": [
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            1,
+            33327,
+            16
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            11.321928094887362,
+            35907,
+            720
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            11.321928094887362,
+            35907,
+            720
+          ]
+        }
+      ],
+      "device": {
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "software": true,
+        "mode": "software"
+      },
+      "quality": {
+        "id": "cpu_safe_software",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 0,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
+      }
+    },
+    "passed": true,
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
+    },
+    "rafCalls": 0
+  },
+  {
     "adapter": "terrain",
     "license": "MIT",
     "checks": {
@@ -29,7 +285,7 @@
       },
       "clock": {
         "passed": true,
-        "changedSampleBytes": 3,
+        "changedSampleBytes": 21,
         "totalSampleBytes": 288,
         "rafCalls": 0
       },
@@ -41,7 +297,7 @@
         "after": {
           "geometries": 1,
           "textures": 1,
-          "objects": 4,
+          "objects": 5,
           "frame": 24,
           "elapsed": 0.9999999999999996
         },
@@ -60,15 +316,15 @@
       "textureTrace": [
         {
           "delta": 1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50495/browser/stage-runner.mjs:138:98)\n    at initTexture (http://127.0.0.1:50495/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:50495/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:50495/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:50495/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:50495/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:50495/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:50495/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:50495/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:50495/vendor/three/build/three.module.js:18110:6)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:59198/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:59198/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:59198/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:59198/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:59198/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:59198/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:59198/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:59198/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:59198/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:59198/vendor/three/build/three.module.js:18110:6)"
         },
         {
           "delta": 1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50495/browser/stage-runner.mjs:138:98)\n    at initTexture (http://127.0.0.1:50495/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:50495/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:50495/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:50495/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:50495/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:50495/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:50495/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:50495/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:50495/vendor/three/build/three.module.js:18110:6)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:59198/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:59198/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:59198/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:59198/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:59198/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:59198/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:59198/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:59198/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:59198/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:59198/vendor/three/build/three.module.js:18110:6)"
         },
         {
           "delta": -1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50495/browser/stage-runner.mjs:138:98)\n    at deleteTexture (http://127.0.0.1:50495/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:50495/vendor/three/build/three.module.js:11383:5)\n    at DataTexture.onTextureDispose (http://127.0.0.1:50495/vendor/three/build/three.module.js:11335:3)\n    at DataTexture.dispatchEvent (http://127.0.0.1:50495/vendor/three/build/three.core.js:2269:16)\n    at DataTexture.dispose (http://127.0.0.1:50495/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:50495/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:50495/adapters/terrain.mjs:162:9)\n    at StageRunner.disposeModule (http://127.0.0.1:50495/browser/stage-runner.mjs:294:20)\n    at StageRunner.disposeModules (http://127.0.0.1:50495/browser/stage-runner.mjs:303:67)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:59198/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:59198/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:59198/vendor/three/build/three.module.js:11383:5)\n    at DataTexture.onTextureDispose (http://127.0.0.1:59198/vendor/three/build/three.module.js:11335:3)\n    at DataTexture.dispatchEvent (http://127.0.0.1:59198/vendor/three/build/three.core.js:2269:16)\n    at DataTexture.dispose (http://127.0.0.1:59198/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:59198/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:59198/adapters/terrain.mjs:162:9)\n    at StageRunner.disposeModule (http://127.0.0.1:59198/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:59198/browser/stage-runner.mjs:320:67)"
         }
       ],
       "textureUploads": [
@@ -96,14 +352,14 @@
         }
       ],
       "device": {
-        "vendor": "Google Inc. (Intel)",
-        "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "software": false,
-        "mode": "hardware_webgl2"
+        "software": true,
+        "mode": "software"
       },
       "quality": {
-        "id": "cpu_safe",
+        "id": "cpu_safe_software",
         "width": 720,
         "height": 1280,
         "shadowMap": 0,
@@ -112,17 +368,18 @@
         "post": "off",
         "maxTextures": 4,
         "simplifiedShaders": true,
-        "preferSoftware": false,
-        "ramBudgetBytes": 2147483648
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
       }
     },
     "passed": true,
     "device": {
-      "vendor": "Google Inc. (Intel)",
-      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "software": false,
-      "mode": "hardware_webgl2"
+      "software": true,
+      "mode": "software"
     },
     "rafCalls": 0
   },
@@ -156,7 +413,7 @@
       },
       "clock": {
         "passed": true,
-        "changedSampleBytes": 7,
+        "changedSampleBytes": 149,
         "totalSampleBytes": 288,
         "rafCalls": 0
       },
@@ -168,7 +425,7 @@
         "after": {
           "geometries": 1,
           "textures": 1,
-          "objects": 4,
+          "objects": 5,
           "frame": 24,
           "elapsed": 0.9999999999999996
         },
@@ -187,15 +444,15 @@
       "textureTrace": [
         {
           "delta": 1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:49205/browser/stage-runner.mjs:138:98)\n    at initTexture (http://127.0.0.1:49205/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:49205/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:49205/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:49205/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:49205/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:49205/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:49205/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:49205/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:49205/vendor/three/build/three.module.js:18110:6)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:63942/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:63942/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:63942/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:63942/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:63942/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:63942/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:63942/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:63942/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:63942/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:63942/vendor/three/build/three.module.js:18110:6)"
         },
         {
           "delta": 1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:49205/browser/stage-runner.mjs:138:98)\n    at initTexture (http://127.0.0.1:49205/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:49205/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:49205/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:49205/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:49205/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:49205/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:49205/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:49205/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:49205/vendor/three/build/three.module.js:18110:6)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:63942/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:63942/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:63942/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:63942/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:63942/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:63942/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:63942/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:63942/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:63942/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:63942/vendor/three/build/three.module.js:18110:6)"
         },
         {
           "delta": -1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:49205/browser/stage-runner.mjs:138:98)\n    at deleteTexture (http://127.0.0.1:49205/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:49205/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:49205/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:49205/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:49205/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:49205/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:49205/adapters/weather.mjs:108:9)\n    at StageRunner.disposeModule (http://127.0.0.1:49205/browser/stage-runner.mjs:294:20)\n    at StageRunner.disposeModules (http://127.0.0.1:49205/browser/stage-runner.mjs:303:67)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:63942/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:63942/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:63942/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:63942/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:63942/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:63942/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:63942/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:63942/adapters/weather.mjs:108:9)\n    at StageRunner.disposeModule (http://127.0.0.1:63942/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:63942/browser/stage-runner.mjs:320:67)"
         }
       ],
       "textureUploads": [
@@ -223,14 +480,14 @@
         }
       ],
       "device": {
-        "vendor": "Google Inc. (Intel)",
-        "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "software": false,
-        "mode": "hardware_webgl2"
+        "software": true,
+        "mode": "software"
       },
       "quality": {
-        "id": "cpu_safe",
+        "id": "cpu_safe_software",
         "width": 720,
         "height": 1280,
         "shadowMap": 0,
@@ -239,17 +496,18 @@
         "post": "off",
         "maxTextures": 4,
         "simplifiedShaders": true,
-        "preferSoftware": false,
-        "ramBudgetBytes": 2147483648
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
       }
     },
     "passed": true,
     "device": {
-      "vendor": "Google Inc. (Intel)",
-      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "software": false,
-      "mode": "hardware_webgl2"
+      "software": true,
+      "mode": "software"
     },
     "rafCalls": 0
   },
@@ -283,7 +541,7 @@
       },
       "clock": {
         "passed": true,
-        "changedSampleBytes": 42,
+        "changedSampleBytes": 66,
         "totalSampleBytes": 288,
         "rafCalls": 0
       },
@@ -295,7 +553,7 @@
         "after": {
           "geometries": 1,
           "textures": 1,
-          "objects": 4,
+          "objects": 5,
           "frame": 24,
           "elapsed": 0.9999999999999996
         },
@@ -331,15 +589,15 @@
       "textureTrace": [
         {
           "delta": 1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61569/browser/stage-runner.mjs:138:98)\n    at initTexture (http://127.0.0.1:61569/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61569/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61569/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61569/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61569/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61569/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61569/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61569/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61569/vendor/three/build/three.module.js:18110:6)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52819/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:52819/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:52819/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:52819/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:52819/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:52819/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:52819/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:52819/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:52819/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:52819/vendor/three/build/three.module.js:18110:6)"
         },
         {
           "delta": 1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61569/browser/stage-runner.mjs:138:98)\n    at initTexture (http://127.0.0.1:61569/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61569/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61569/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61569/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.setValue (http://127.0.0.1:61569/vendor/three/build/three.module.js:6186:28)\n    at setProgram (http://127.0.0.1:61569/vendor/three/build/three.module.js:18650:17)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61569/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61569/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61569/vendor/three/build/three.module.js:18110:6)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52819/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:52819/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:52819/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:52819/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:52819/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.setValue (http://127.0.0.1:52819/vendor/three/build/three.module.js:6186:28)\n    at setProgram (http://127.0.0.1:52819/vendor/three/build/three.module.js:18650:17)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:52819/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:52819/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:52819/vendor/three/build/three.module.js:18110:6)"
         },
         {
           "delta": -1,
-          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61569/browser/stage-runner.mjs:138:98)\n    at deleteTexture (http://127.0.0.1:61569/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:61569/vendor/three/build/three.module.js:11383:5)\n    at DataTexture.onTextureDispose (http://127.0.0.1:61569/vendor/three/build/three.module.js:11335:3)\n    at DataTexture.dispatchEvent (http://127.0.0.1:61569/vendor/three/build/three.core.js:2269:16)\n    at DataTexture.dispose (http://127.0.0.1:61569/vendor/three/build/three.core.js:7873:8)\n    at Skeleton.dispose (http://127.0.0.1:61569/vendor/three/build/three.core.js:24558:21)\n    at disposeSkeletons (http://127.0.0.1:61569/core/geometry.mjs:104:46)\n    at Object.dispose (http://127.0.0.1:61569/adapters/glb-actor.mjs:139:9)\n    at StageRunner.disposeModule (http://127.0.0.1:61569/browser/stage-runner.mjs:294:20)"
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52819/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:52819/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:52819/vendor/three/build/three.module.js:11383:5)\n    at DataTexture.onTextureDispose (http://127.0.0.1:52819/vendor/three/build/three.module.js:11335:3)\n    at DataTexture.dispatchEvent (http://127.0.0.1:52819/vendor/three/build/three.core.js:2269:16)\n    at DataTexture.dispose (http://127.0.0.1:52819/vendor/three/build/three.core.js:7873:8)\n    at Skeleton.dispose (http://127.0.0.1:52819/vendor/three/build/three.core.js:24558:21)\n    at disposeSkeletons (http://127.0.0.1:52819/core/geometry.mjs:104:46)\n    at Object.dispose (http://127.0.0.1:52819/adapters/glb-actor.mjs:267:9)\n    at StageRunner.disposeModule (http://127.0.0.1:52819/browser/stage-runner.mjs:311:20)"
         }
       ],
       "textureUploads": [
@@ -367,14 +625,14 @@
         }
       ],
       "device": {
-        "vendor": "Google Inc. (Intel)",
-        "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
         "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-        "software": false,
-        "mode": "hardware_webgl2"
+        "software": true,
+        "mode": "software"
       },
       "quality": {
-        "id": "cpu_safe",
+        "id": "cpu_safe_software",
         "width": 720,
         "height": 1280,
         "shadowMap": 0,
@@ -383,17 +641,1324 @@
         "post": "off",
         "maxTextures": 4,
         "simplifiedShaders": true,
-        "preferSoftware": false,
-        "ramBudgetBytes": 2147483648
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
       }
     },
     "passed": true,
     "device": {
-      "vendor": "Google Inc. (Intel)",
-      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "software": false,
-      "mode": "hardware_webgl2"
+      "software": true,
+      "mode": "software"
+    },
+    "rafCalls": 0
+  },
+  {
+    "adapter": "boiling-pot",
+    "license": "MIT",
+    "checks": {
+      "bounds": {
+        "passed": true,
+        "entries": [
+          {
+            "id": "verify-target",
+            "min": [
+              -1.600000023841858,
+              0,
+              -1.399999976158142
+            ],
+            "max": [
+              1.600000023841858,
+              1.9739999885112047,
+              1.399999976158142
+            ],
+            "size": [
+              3.200000047683716,
+              1.9739999885112047,
+              2.799999952316284
+            ],
+            "normalized": true
+          }
+        ]
+      },
+      "clock": {
+        "passed": true,
+        "changedSampleBytes": 229,
+        "totalSampleBytes": 288,
+        "rafCalls": 0
+      },
+      "dispose": {
+        "before": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 2,
+          "objects": 6,
+          "frame": 24,
+          "elapsed": 0.9999999999999996
+        },
+        "boneResources": null,
+        "geometriesRestored": true,
+        "texturesRestored": true,
+        "passed": true
+      },
+      "zeroErrors": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "metrics": {
+      "actorBefore": null,
+      "textureTrace": [
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:62218/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:62218/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._sceneToCubeUV (http://127.0.0.1:62218/vendor/three/build/three.module.js:3025:13)\n    at PMREMGenerator.fromScene (http://127.0.0.1:62218/vendor/three/build/three.module.js:2725:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:62218/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:62218/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:62218/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:62218/browser/index.html:46:18)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:43)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:62218/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:62218/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._halfBlur (http://127.0.0.1:62218/vendor/three/build/three.module.js:3283:12)\n    at PMREMGenerator._blur (http://127.0.0.1:62218/vendor/three/build/three.module.js:3183:8)\n    at PMREMGenerator.fromScene (http://127.0.0.1:62218/vendor/three/build/three.module.js:2729:9)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:62218/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:62218/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:62218/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:62218/browser/index.html:46:18)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deallocateRenderTarget (http://127.0.0.1:62218/vendor/three/build/three.module.js:11483:26)\n    at WebGLRenderTarget.onRenderTargetDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11357:3)\n    at WebGLRenderTarget.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at WebGLRenderTarget.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:9486:8)\n    at PMREMGenerator._dispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:2837:73)\n    at PMREMGenerator.dispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:2809:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:62218/browser/look-pipeline.mjs:163:11)\n    at new LookPipeline (http://127.0.0.1:62218/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:62218/browser/stage-runner.mjs:104:17)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:62218/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:62218/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:62218/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:62218/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:62218/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:62218/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:62218/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:62218/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:62218/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:62218/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:62218/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:62218/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:62218/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:62218/adapters/boiling-pot.mjs:1362:9)\n    at StageRunner.disposeModule (http://127.0.0.1:62218/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:62218/browser/stage-runner.mjs:320:67)"
+        }
+      ],
+      "textureUploads": [
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            1,
+            33327,
+            16
+          ]
+        },
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            35907,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            32856,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            35907,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            32856,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            10,
+            35907,
+            512
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            10,
+            32856,
+            512
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            10,
+            32856,
+            512
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            35907,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            32856,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            35907,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            32856,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            35907,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            9,
+            32856,
+            256
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            7,
+            35907,
+            64
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            7,
+            35907,
+            64
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8,
+            35907,
+            128
+          ]
+        }
+      ],
+      "device": {
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "software": true,
+        "mode": "software"
+      },
+      "quality": {
+        "id": "cpu_safe_software",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 0,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
+      }
+    },
+    "passed": true,
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
+    },
+    "rafCalls": 0
+  },
+  {
+    "adapter": "forest-oak",
+    "license": "MIT",
+    "checks": {
+      "bounds": {
+        "passed": true,
+        "entries": [
+          {
+            "id": "verify-target",
+            "min": [
+              -13.529999732971191,
+              0,
+              -13.529999732971191
+            ],
+            "max": [
+              13.529999732971191,
+              9.145263149111937,
+              13.529999732971191
+            ],
+            "size": [
+              27.059999465942383,
+              9.145263149111937,
+              27.059999465942383
+            ],
+            "normalized": true
+          }
+        ]
+      },
+      "clock": {
+        "passed": true,
+        "changedSampleBytes": 174,
+        "totalSampleBytes": 288,
+        "rafCalls": 0
+      },
+      "dispose": {
+        "before": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 2,
+          "objects": 6,
+          "frame": 24,
+          "elapsed": 0.9999999999999996
+        },
+        "boneResources": null,
+        "geometriesRestored": true,
+        "texturesRestored": true,
+        "passed": true
+      },
+      "zeroErrors": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "metrics": {
+      "actorBefore": null,
+      "textureTrace": [
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:61316/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:61316/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._sceneToCubeUV (http://127.0.0.1:61316/vendor/three/build/three.module.js:3025:13)\n    at PMREMGenerator.fromScene (http://127.0.0.1:61316/vendor/three/build/three.module.js:2725:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:61316/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:61316/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:61316/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:61316/browser/index.html:46:18)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:43)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61316/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61316/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61316/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61316/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61316/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61316/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61316/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:61316/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:61316/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._halfBlur (http://127.0.0.1:61316/vendor/three/build/three.module.js:3283:12)\n    at PMREMGenerator._blur (http://127.0.0.1:61316/vendor/three/build/three.module.js:3183:8)\n    at PMREMGenerator.fromScene (http://127.0.0.1:61316/vendor/three/build/three.module.js:2729:9)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:61316/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:61316/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:61316/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:61316/browser/index.html:46:18)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at deallocateRenderTarget (http://127.0.0.1:61316/vendor/three/build/three.module.js:11483:26)\n    at WebGLRenderTarget.onRenderTargetDispose (http://127.0.0.1:61316/vendor/three/build/three.module.js:11357:3)\n    at WebGLRenderTarget.dispatchEvent (http://127.0.0.1:61316/vendor/three/build/three.core.js:2269:16)\n    at WebGLRenderTarget.dispose (http://127.0.0.1:61316/vendor/three/build/three.core.js:9486:8)\n    at PMREMGenerator._dispose (http://127.0.0.1:61316/vendor/three/build/three.module.js:2837:73)\n    at PMREMGenerator.dispose (http://127.0.0.1:61316/vendor/three/build/three.module.js:2809:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:61316/browser/look-pipeline.mjs:163:11)\n    at new LookPipeline (http://127.0.0.1:61316/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:61316/browser/stage-runner.mjs:104:17)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61316/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61316/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61316/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61316/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61316/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61316/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61316/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61316/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61316/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61316/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61316/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61316/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61316/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61316/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61316/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61316/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61316/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61316/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61316/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61316/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61316/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:61316/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:61316/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:61316/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:61316/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:61316/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:61316/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:61316/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:61316/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:61316/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:61316/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:61316/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:61316/adapters/forest-oak.mjs:469:9)\n    at StageRunner.disposeModule (http://127.0.0.1:61316/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:61316/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:61316/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:61316/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:61316/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:61316/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:61316/adapters/forest-oak.mjs:469:9)\n    at StageRunner.disposeModule (http://127.0.0.1:61316/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:61316/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:61316/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:61316/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:61316/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:61316/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:61316/adapters/forest-oak.mjs:469:9)\n    at StageRunner.disposeModule (http://127.0.0.1:61316/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:61316/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:61316/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:61316/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:61316/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:61316/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:61316/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:61316/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:61316/adapters/forest-oak.mjs:469:9)\n    at StageRunner.disposeModule (http://127.0.0.1:61316/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:61316/browser/stage-runner.mjs:320:67)"
+        }
+      ],
+      "textureUploads": [
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            1,
+            33327,
+            16
+          ]
+        },
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            35907,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            32856,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            35907,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            35907,
+            192
+          ]
+        }
+      ],
+      "device": {
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "software": true,
+        "mode": "software"
+      },
+      "quality": {
+        "id": "cpu_safe_software",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 0,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
+      }
+    },
+    "passed": true,
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
+    },
+    "rafCalls": 0
+  },
+  {
+    "adapter": "vfx-pack",
+    "license": "MIT",
+    "checks": {
+      "bounds": {
+        "passed": true,
+        "entries": [
+          {
+            "id": "verify-target",
+            "min": [
+              -4.461076348852669,
+              0,
+              -3.9561625719070435
+            ],
+            "max": [
+              4.461076348852669,
+              8.31929621566596,
+              3.9561625719070435
+            ],
+            "size": [
+              8.922152697705338,
+              8.31929621566596,
+              7.912325143814087
+            ],
+            "normalized": true
+          }
+        ]
+      },
+      "clock": {
+        "passed": true,
+        "changedSampleBytes": 248,
+        "totalSampleBytes": 288,
+        "rafCalls": 0
+      },
+      "dispose": {
+        "before": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 2,
+          "objects": 6,
+          "frame": 24,
+          "elapsed": 0.9999999999999996
+        },
+        "boneResources": null,
+        "geometriesRestored": true,
+        "texturesRestored": true,
+        "passed": true
+      },
+      "zeroErrors": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "metrics": {
+      "actorBefore": null,
+      "textureTrace": [
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:55102/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:55102/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._sceneToCubeUV (http://127.0.0.1:55102/vendor/three/build/three.module.js:3025:13)\n    at PMREMGenerator.fromScene (http://127.0.0.1:55102/vendor/three/build/three.module.js:2725:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:55102/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:55102/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:55102/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:55102/browser/index.html:46:18)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:43)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:55102/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:55102/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:55102/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:55102/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:55102/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:55102/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:55102/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:55102/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:55102/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._halfBlur (http://127.0.0.1:55102/vendor/three/build/three.module.js:3283:12)\n    at PMREMGenerator._blur (http://127.0.0.1:55102/vendor/three/build/three.module.js:3183:8)\n    at PMREMGenerator.fromScene (http://127.0.0.1:55102/vendor/three/build/three.module.js:2729:9)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:55102/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:55102/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:55102/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:55102/browser/index.html:46:18)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at deallocateRenderTarget (http://127.0.0.1:55102/vendor/three/build/three.module.js:11483:26)\n    at WebGLRenderTarget.onRenderTargetDispose (http://127.0.0.1:55102/vendor/three/build/three.module.js:11357:3)\n    at WebGLRenderTarget.dispatchEvent (http://127.0.0.1:55102/vendor/three/build/three.core.js:2269:16)\n    at WebGLRenderTarget.dispose (http://127.0.0.1:55102/vendor/three/build/three.core.js:9486:8)\n    at PMREMGenerator._dispose (http://127.0.0.1:55102/vendor/three/build/three.module.js:2837:73)\n    at PMREMGenerator.dispose (http://127.0.0.1:55102/vendor/three/build/three.module.js:2809:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:55102/browser/look-pipeline.mjs:163:11)\n    at new LookPipeline (http://127.0.0.1:55102/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:55102/browser/stage-runner.mjs:104:17)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:55102/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:55102/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:55102/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:55102/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:55102/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:55102/vendor/three/build/three.module.js:18131:11)\n    at renderObjects (http://127.0.0.1:55102/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:55102/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:55102/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:55102/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:55102/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:55102/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:55102/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:55102/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:55102/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:55102/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:55102/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:55102/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:55102/adapters/vfx-pack.mjs:191:9)\n    at StageRunner.disposeModule (http://127.0.0.1:55102/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:55102/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:55102/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:55102/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:55102/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:55102/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:55102/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:55102/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:55102/adapters/vfx-pack.mjs:191:9)\n    at StageRunner.disposeModule (http://127.0.0.1:55102/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:55102/browser/stage-runner.mjs:320:67)"
+        }
+      ],
+      "textureUploads": [
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            1,
+            33327,
+            16
+          ]
+        },
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8,
+            32856,
+            64
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            7,
+            32856,
+            64
+          ]
+        }
+      ],
+      "device": {
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "software": true,
+        "mode": "software"
+      },
+      "quality": {
+        "id": "cpu_safe_software",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 0,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
+      }
+    },
+    "passed": true,
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
+    },
+    "rafCalls": 0
+  },
+  {
+    "adapter": "heart-attack",
+    "license": "MIT",
+    "checks": {
+      "bounds": {
+        "passed": true,
+        "entries": [
+          {
+            "id": "verify-target",
+            "min": [
+              -1.2661786079406738,
+              0,
+              -0.7420434081393202
+            ],
+            "max": [
+              1.2661786079406738,
+              1.699673881976235,
+              0.7420434081393202
+            ],
+            "size": [
+              2.5323572158813477,
+              1.699673881976235,
+              1.4840868162786405
+            ],
+            "normalized": true
+          }
+        ]
+      },
+      "clock": {
+        "passed": true,
+        "changedSampleBytes": 144,
+        "totalSampleBytes": 288,
+        "rafCalls": 0
+      },
+      "dispose": {
+        "before": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 2,
+          "objects": 6,
+          "frame": 24,
+          "elapsed": 0.9999999999999996
+        },
+        "boneResources": null,
+        "geometriesRestored": true,
+        "texturesRestored": true,
+        "passed": true
+      },
+      "zeroErrors": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "metrics": {
+      "actorBefore": null,
+      "textureTrace": [
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:50410/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:50410/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._sceneToCubeUV (http://127.0.0.1:50410/vendor/three/build/three.module.js:3025:13)\n    at PMREMGenerator.fromScene (http://127.0.0.1:50410/vendor/three/build/three.module.js:2725:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:50410/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:50410/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:50410/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:50410/browser/index.html:46:18)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:43)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:50410/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:50410/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:50410/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:50410/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:50410/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:50410/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:50410/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:50410/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:50410/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._halfBlur (http://127.0.0.1:50410/vendor/three/build/three.module.js:3283:12)\n    at PMREMGenerator._blur (http://127.0.0.1:50410/vendor/three/build/three.module.js:3183:8)\n    at PMREMGenerator.fromScene (http://127.0.0.1:50410/vendor/three/build/three.module.js:2729:9)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:50410/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:50410/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:50410/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:50410/browser/index.html:46:18)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at deallocateRenderTarget (http://127.0.0.1:50410/vendor/three/build/three.module.js:11483:26)\n    at WebGLRenderTarget.onRenderTargetDispose (http://127.0.0.1:50410/vendor/three/build/three.module.js:11357:3)\n    at WebGLRenderTarget.dispatchEvent (http://127.0.0.1:50410/vendor/three/build/three.core.js:2269:16)\n    at WebGLRenderTarget.dispose (http://127.0.0.1:50410/vendor/three/build/three.core.js:9486:8)\n    at PMREMGenerator._dispose (http://127.0.0.1:50410/vendor/three/build/three.module.js:2837:73)\n    at PMREMGenerator.dispose (http://127.0.0.1:50410/vendor/three/build/three.module.js:2809:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:50410/browser/look-pipeline.mjs:163:11)\n    at new LookPipeline (http://127.0.0.1:50410/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:50410/browser/stage-runner.mjs:104:17)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:50410/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:50410/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:50410/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:50410/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:50410/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:50410/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:50410/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:50410/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:50410/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:50410/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:50410/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:50410/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:50410/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:50410/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:50410/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:50410/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:50410/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:50410/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:50410/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:50410/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:50410/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:50410/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:50410/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:50410/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:50410/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:50410/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:50410/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:50410/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:50410/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:50410/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:50410/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:50410/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:50410/adapters/heart-attack.mjs:485:9)\n    at StageRunner.disposeModule (http://127.0.0.1:50410/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:50410/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:50410/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:50410/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:50410/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:50410/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:50410/adapters/heart-attack.mjs:485:9)\n    at StageRunner.disposeModule (http://127.0.0.1:50410/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:50410/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:50410/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:50410/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:50410/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:50410/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:50410/adapters/heart-attack.mjs:485:9)\n    at StageRunner.disposeModule (http://127.0.0.1:50410/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:50410/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:50410/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:50410/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:50410/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:50410/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:50410/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:50410/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:50410/adapters/heart-attack.mjs:485:9)\n    at StageRunner.disposeModule (http://127.0.0.1:50410/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:50410/browser/stage-runner.mjs:320:67)"
+        }
+      ],
+      "textureUploads": [
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            1,
+            33327,
+            16
+          ]
+        },
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            35907,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            32856,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            32856,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8,
+            35907,
+            128
+          ]
+        }
+      ],
+      "device": {
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "software": true,
+        "mode": "software"
+      },
+      "quality": {
+        "id": "cpu_safe_software",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 0,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
+      }
+    },
+    "passed": true,
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
+    },
+    "rafCalls": 0
+  },
+  {
+    "adapter": "subsea-cable",
+    "license": "MIT",
+    "checks": {
+      "bounds": {
+        "passed": true,
+        "entries": [
+          {
+            "id": "verify-target",
+            "min": [
+              -4.160853624343872,
+              1.1102230246251565e-16,
+              -2.9126522541046143
+            ],
+            "max": [
+              4.160853624343872,
+              2.8845507144315707,
+              2.9126522541046143
+            ],
+            "size": [
+              8.321707248687744,
+              2.8845507144315707,
+              5.8253045082092285
+            ],
+            "normalized": true
+          }
+        ]
+      },
+      "clock": {
+        "passed": true,
+        "changedSampleBytes": 106,
+        "totalSampleBytes": 288,
+        "rafCalls": 0
+      },
+      "dispose": {
+        "before": {
+          "geometries": 1,
+          "textures": 2
+        },
+        "after": {
+          "geometries": 1,
+          "textures": 2,
+          "objects": 6,
+          "frame": 24,
+          "elapsed": 0.9999999999999996
+        },
+        "boneResources": null,
+        "geometriesRestored": true,
+        "texturesRestored": true,
+        "passed": true
+      },
+      "zeroErrors": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "metrics": {
+      "actorBefore": null,
+      "textureTrace": [
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:52639/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:52639/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._sceneToCubeUV (http://127.0.0.1:52639/vendor/three/build/three.module.js:3025:13)\n    at PMREMGenerator.fromScene (http://127.0.0.1:52639/vendor/three/build/three.module.js:2725:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:52639/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:52639/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:52639/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:52639/browser/index.html:46:18)\n    at eval (eval at evaluate (:303:30), <anonymous>:1:43)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:52639/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:52639/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:52639/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:52639/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:52639/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:52639/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:52639/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at WebGLTextures.setupRenderTarget (http://127.0.0.1:52639/vendor/three/build/three.module.js:13043:25)\n    at WebGLRenderer.setRenderTarget (http://127.0.0.1:52639/vendor/three/build/three.module.js:18918:15)\n    at PMREMGenerator._halfBlur (http://127.0.0.1:52639/vendor/three/build/three.module.js:3283:12)\n    at PMREMGenerator._blur (http://127.0.0.1:52639/vendor/three/build/three.module.js:3183:8)\n    at PMREMGenerator.fromScene (http://127.0.0.1:52639/vendor/three/build/three.module.js:2729:9)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:52639/browser/look-pipeline.mjs:159:28)\n    at new LookPipeline (http://127.0.0.1:52639/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:52639/browser/stage-runner.mjs:104:17)\n    at window.startStage (http://127.0.0.1:52639/browser/index.html:46:18)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at deallocateRenderTarget (http://127.0.0.1:52639/vendor/three/build/three.module.js:11483:26)\n    at WebGLRenderTarget.onRenderTargetDispose (http://127.0.0.1:52639/vendor/three/build/three.module.js:11357:3)\n    at WebGLRenderTarget.dispatchEvent (http://127.0.0.1:52639/vendor/three/build/three.core.js:2269:16)\n    at WebGLRenderTarget.dispose (http://127.0.0.1:52639/vendor/three/build/three.core.js:9486:8)\n    at PMREMGenerator._dispose (http://127.0.0.1:52639/vendor/three/build/three.module.js:2837:73)\n    at PMREMGenerator.dispose (http://127.0.0.1:52639/vendor/three/build/three.module.js:2809:8)\n    at LookPipeline.buildEnvironment (http://127.0.0.1:52639/browser/look-pipeline.mjs:163:11)\n    at new LookPipeline (http://127.0.0.1:52639/browser/look-pipeline.mjs:109:10)\n    at StageRunner.init (http://127.0.0.1:52639/browser/stage-runner.mjs:104:17)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:52639/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:52639/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:52639/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:52639/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:52639/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:52639/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:52639/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:52639/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:52639/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:52639/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:52639/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:52639/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:52639/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:52639/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": 1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:52639/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:52639/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:52639/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:52639/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:52639/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:52639/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:52639/vendor/three/build/three.module.js:18110:6)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:52639/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:52639/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:52639/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:52639/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:52639/adapters/subsea-cable.mjs:315:9)\n    at StageRunner.disposeModule (http://127.0.0.1:52639/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:52639/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:52639/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:52639/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:52639/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:52639/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:52639/adapters/subsea-cable.mjs:315:9)\n    at StageRunner.disposeModule (http://127.0.0.1:52639/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:52639/browser/stage-runner.mjs:320:67)"
+        },
+        {
+          "delta": -1,
+          "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:52639/browser/stage-runner.mjs:144:98)\n    at deleteTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11410:24)\n    at deallocateTexture (http://127.0.0.1:52639/vendor/three/build/three.module.js:11383:5)\n    at CanvasTexture.onTextureDispose (http://127.0.0.1:52639/vendor/three/build/three.module.js:11335:3)\n    at CanvasTexture.dispatchEvent (http://127.0.0.1:52639/vendor/three/build/three.core.js:2269:16)\n    at CanvasTexture.dispose (http://127.0.0.1:52639/vendor/three/build/three.core.js:7873:8)\n    at disposeHierarchy (http://127.0.0.1:52639/core/geometry.mjs:127:13)\n    at Object.dispose (http://127.0.0.1:52639/adapters/subsea-cable.mjs:315:9)\n    at StageRunner.disposeModule (http://127.0.0.1:52639/browser/stage-runner.mjs:311:20)\n    at StageRunner.disposeModules (http://127.0.0.1:52639/browser/stage-runner.mjs:320:67)"
+        }
+      ],
+      "textureUploads": [
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            1,
+            33327,
+            16
+          ]
+        },
+        {
+          "kind": "texImage2D",
+          "count": 9,
+          "sourceType": "object",
+          "args": [
+            3553,
+            0,
+            34842,
+            768,
+            1024,
+            0,
+            6408,
+            5131
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            35907,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            32856,
+            192
+          ]
+        },
+        {
+          "kind": "texStorage2D",
+          "count": 5,
+          "sourceType": "Number",
+          "args": [
+            3553,
+            8.584962500721156,
+            35907,
+            192
+          ]
+        }
+      ],
+      "device": {
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "software": true,
+        "mode": "software"
+      },
+      "quality": {
+        "id": "cpu_safe_software",
+        "width": 720,
+        "height": 1280,
+        "shadowMap": 0,
+        "pixelRatio": 1,
+        "particles": 900,
+        "post": "off",
+        "maxTextures": 4,
+        "simplifiedShaders": true,
+        "preferSoftware": true,
+        "ramBudgetBytes": 2147483648,
+        "softwareFallback": true
+      }
+    },
+    "passed": true,
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
     },
     "rafCalls": 0
   }

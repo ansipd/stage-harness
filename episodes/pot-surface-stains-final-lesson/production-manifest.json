@@ -1,0 +1,13 @@
+{
+  "recipeId": "pot-black-bottom-v1",
+  "userTopic": "why bottom of pot turns black while boiling eggs",
+  "scene": "scenes/pot-surface-stains-final-lesson.json",
+  "fps": 24,
+  "frames": 672,
+  "aspect": "16:9",
+  "quality": "balanced",
+  "actualVisualModel": "boiling-pot",
+  "intendedCoverage": "Pot-bottom discoloration and burner soot, with distinctions and safety limit notes",
+  "noGeneralTextToScenePromise": true,
+  "noOnlineVoiceServices": true
+}

@@ -20,6 +20,7 @@ export async function serveHarness(root, { host = '127.0.0.1', port = 0 } = {}) 
     '/': absoluteRoot,
     '/browser/': path.join(absoluteRoot, 'src/browser/'),
     '/core/': path.join(absoluteRoot, 'src/core/'),
+    '/studio/': path.join(absoluteRoot, 'src/studio/'),
     '/adapters/': path.join(absoluteRoot, 'src/adapters/'),
     '/vendor/three/': path.join(absoluteRoot, 'node_modules/three/'),
   };

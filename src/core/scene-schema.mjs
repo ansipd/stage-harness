@@ -75,6 +75,15 @@ export function validateSceneSpec(spec, { registry = null } = {}) {
   }
 
   const look = spec.look || 'realistic_day';
+  const projection = spec.camera?.projection || 'perspective';
+  if (!['perspective','orthographic'].includes(projection)) errors.push(`camera.projection '${projection}' is unsupported.`);
+  if (spec.camera?.frustumHeightMeters !== undefined && (!Number.isFinite(spec.camera.frustumHeightMeters) || spec.camera.frustumHeightMeters <= 0)) {
+    errors.push('camera.frustumHeightMeters must be finite and positive.');
+  }
+  if (projection === 'orthographic' && spec.lookOptions?.dof) errors.push('Orthographic camera does not support lookOptions.dof in the shared pipeline.');
+  for (const [name,vector] of Object.entries(spec.camera || {})) {
+    if (['position','target'].includes(name) && (!Array.isArray(vector) || vector.length!==3 || !vector.every(Number.isFinite))) errors.push(`camera.${name} must be a finite [x,y,z] array.`);
+  }
   if (!VALID_LOOKS.includes(look)) {
     warnings.push(`Unknown look '${look}'; runtime will fall back to 'realistic_day'. Valid: ${VALID_LOOKS.join(', ')}.`);
   }
@@ -115,6 +124,9 @@ export function validateSceneSpec(spec, { registry = null } = {}) {
       }
       if (Number.isFinite(durationSec) && to > durationSec + 1e-4) {
         warnings.push(`shots[${i}] (${sid}) ends at ${to}s, past durationSec (${durationSec}s).`);
+      }
+      if ([shot?.from?.frustumHeightMeters,shot?.to?.frustumHeightMeters].some(value => value !== undefined && (!Number.isFinite(value) || value <= 0))) {
+        errors.push(`shots[${i}] (${sid}) has an invalid orthographic frustum height.`);
       }
       if (shot?.easing && !VALID_EASINGS.includes(shot.easing)) {
         warnings.push(`shots[${i}] (${sid}) uses unknown easing '${shot.easing}'.`);

@@ -1,0 +1,306 @@
+{
+  "name": "pot-surface-stains",
+  "fps": 24,
+  "durationSec": 28,
+  "aspect": "9:16",
+  "quality": "balanced",
+  "look": "realistic_kitchen",
+  "lookOptions": {
+    "envUrl": "assets/environments/studio_small_09_1k.hdr",
+    "envIntensity": 0.58,
+    "sunIntensity": 1,
+    "exposure": 0.72,
+    "dof": {
+      "focusOnTarget": true,
+      "aperture": 0.00014,
+      "maxblur": 0.0035
+    }
+  },
+  "modules": [
+    {
+      "id": "pot-stage",
+      "adapter": "boiling-pot",
+      "params": {
+        "seed": 1042,
+        "mode": "burner-soot",
+        "modelScale": 0.3333333333333333,
+        "physicalWater": true,
+        "realisticLighting": true,
+        "showDiagramParticles": false,
+        "showLemon": false,
+        "bubbleCount": 180,
+        "cues": {
+          "richFlameStartSec": 7.6,
+          "stainRevealSec": 11.5,
+          "stainDifferentSec": 17.1,
+          "cleaningStartSec": 19.25,
+          "safetyStartSec": 24
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "cookware",
+      "fromSec": 0,
+      "toSec": 5,
+      "from": {
+        "position": [
+          0.44,
+          0.37,
+          0.86
+        ],
+        "target": [
+          0,
+          0.148,
+          0
+        ],
+        "fov": 41
+      },
+      "to": {
+        "position": [
+          0.35,
+          0.32,
+          0.7
+        ],
+        "target": [
+          0,
+          0.14,
+          0
+        ],
+        "fov": 39
+      },
+      "easing": "smoothstep"
+    },
+    {
+      "id": "underside",
+      "fromSec": 5,
+      "toSec": 11,
+      "from": {
+        "position": [
+          0.34,
+          0.22,
+          0.69
+        ],
+        "target": [
+          0,
+          0.1,
+          0.02
+        ],
+        "fov": 42
+      },
+      "to": {
+        "position": [
+          0.22,
+          0.032,
+          0.62
+        ],
+        "target": [
+          0,
+          0.066,
+          0
+        ],
+        "fov": 43
+      },
+      "easing": "smoothstep"
+    },
+    {
+      "id": "cutaway",
+      "fromSec": 11,
+      "toSec": 17,
+      "from": {
+        "position": [
+          0.1,
+          0.33,
+          0.86
+        ],
+        "target": [
+          0,
+          0.15,
+          0
+        ],
+        "fov": 40
+      },
+      "to": {
+        "position": [
+          -0.09,
+          0.28,
+          0.78
+        ],
+        "target": [
+          0,
+          0.145,
+          0
+        ],
+        "fov": 39
+      },
+      "easing": "smoothstep"
+    },
+    {
+      "id": "finish",
+      "fromSec": 17,
+      "toSec": 28,
+      "from": {
+        "position": [
+          0.32,
+          0.42,
+          0.86
+        ],
+        "target": [
+          0,
+          0.14,
+          0
+        ],
+        "fov": 43
+      },
+      "to": {
+        "position": [
+          0.2,
+          0.38,
+          0.78
+        ],
+        "target": [
+          0,
+          0.14,
+          0
+        ],
+        "fov": 41
+      },
+      "easing": "smoothstep"
+    }
+  ],
+  "production": {
+    "phase": "curated-story-ready",
+    "recipeId": "pot-black-bottom-v1",
+    "style": "real-time physically based illustration",
+    "factualScope": "General educational illustration, not a diagnosis of a particular pot or an appliance service procedure. Exterior soot, inner patina and other residues are different conditions. No claim of CFD/combustion simulation, laboratory reaction measurements or universal cleaner suitability.",
+    "narrationProvider": "local_kokoro",
+    "onlineVoiceServices": false,
+    "creditNote": "Geometry and procedural sound/music are harness-generated. Studio Small 09 lighting is a separate CC0 asset with recorded provenance.",
+    "visualReviewRequired": true,
+    "audioListeningReviewRequired": true,
+    "durationRationale": "28-second lesson. Voice clip boundaries and cue starts are derived from the actual local speech, including non-overlap with next-line narration and a short closing hold."
+  },
+  "audio": [
+    {
+      "path": "assets/audio/boiling-eggs-sfx.wav",
+      "volume": 0.65,
+      "startSec": 0,
+      "loop": false,
+      "role": "effects"
+    }
+  ],
+  "music": {
+    "enabled": true,
+    "mood": "documentary",
+    "volume": 0.15,
+    "bpm": 84,
+    "mixVolume": 0.65,
+    "sections": [
+      {
+        "startSec": 0,
+        "endSec": 5,
+        "gain": 0.7
+      },
+      {
+        "startSec": 5,
+        "endSec": 11,
+        "gain": 0.9
+      },
+      {
+        "startSec": 11,
+        "endSec": 17,
+        "gain": 0.68
+      },
+      {
+        "startSec": 17,
+        "endSec": 28,
+        "gain": 1
+      }
+    ]
+  },
+  "voiceover": {
+    "provider": "kokoro",
+    "voice": "am_michael",
+    "rate": "+0%",
+    "duckSfx": true,
+    "duckLevel": 0.28,
+    "targetLufs": -14,
+    "autoFit": true,
+    "maxTempo": 1.12,
+    "segments": [
+      {
+        "id": "hook",
+        "startSec": 0.22,
+        "maxDurationSec": 4.5,
+        "text": "A dark pot bottom can have different causes. The location matters."
+      },
+      {
+        "id": "normal-flame",
+        "startSec": 5.2,
+        "maxDurationSec": 3,
+        "text": "A healthy gas flame is mostly blue."
+      },
+      {
+        "id": "rich-flame",
+        "startSec": 7.6,
+        "maxDurationSec": 3.75,
+        "text": "A yellow flame can leave soot on the outside of the pot."
+      },
+      {
+        "id": "patina",
+        "startSec": 11.5,
+        "maxDurationSec": 5.35,
+        "text": "Inside, mineral residues or sulfur compounds from food can discolor cookware."
+      },
+      {
+        "id": "different-stains",
+        "startSec": 17.1,
+        "maxDurationSec": 2.4,
+        "text": "That is a different stain from burner soot."
+      },
+      {
+        "id": "cleaning",
+        "startSec": 19.25,
+        "maxDurationSec": 4.25,
+        "text": "Follow the cookware cleaning instructions, and never mix cleaning products."
+      },
+      {
+        "id": "safety",
+        "startSec": 24,
+        "maxDurationSec": 3.9,
+        "text": "If soot keeps building up, switch off the burner and have it checked."
+      }
+    ]
+  },
+  "captions": {
+    "title": "Why does the pot bottom turn black?",
+    "titleBanner": {
+      "startSec": 0.18,
+      "endSec": 4.8,
+      "text": "WHY DOES A POT\\NTURN BLACK?"
+    },
+    "tags": [
+      {
+        "startSec": 0.18,
+        "endSec": 4.8,
+        "text": "LOCATION AND MATERIAL"
+      },
+      {
+        "startSec": 5,
+        "endSec": 10.8,
+        "text": "OUTSIDE / BURNER SOOT"
+      },
+      {
+        "startSec": 11,
+        "endSec": 16.8,
+        "text": "OTHER SURFACE STAINS"
+      },
+      {
+        "startSec": 17,
+        "endSec": 27.8,
+        "text": "CLEANER SELECTION"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "output": {
+    "path": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\studio-gear\\gear-train-studio.mp4",
+    "bytes": 8852331,
+    "frames": 330,
+    "ffmpegDiagnostics": "[aist#1:0/pcm_s16le @ 00000215b58026c0] Guessed Channel Layout: mono\r\n[swscaler @ 00000215b57b99c0] deprecated pixel format used, make sure you did set range correctly"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "declaredDurationSec": 13.749999999999998,
+    "encodedDurationSec": 13.75,
+    "codec": "h264",
+    "pixelFormat": "yuv420p"
+  },
+  "backend": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "software": false,
+    "mode": "hardware_webgl2"
+  },
+  "quality": {
+    "id": "balanced",
+    "width": 1920,
+    "height": 1080,
+    "shadowMap": 2048,
+    "pixelRatio": 1,
+    "particles": 4500,
+    "post": "bloom",
+    "maxTextures": 12,
+    "simplifiedShaders": false,
+    "preferSoftware": false
+  },
+  "performance": {
+    "wallSeconds": 33.2608,
+    "meanFrameMs": 82.7357,
+    "p95FrameMs": 110.5886,
+    "exportFps": 9.9216
+  },
+  "memory": {
+    "maxSampledRssBytes": 2069282816,
+    "maxSampledRssMiB": 1973.421875,
+    "samples": 30,
+    "errors": [],
+    "note": "Maximum sampled working-set RSS for the harness Node process, FFmpeg and browser workers reported by CDP."
+  },
+  "audioTracks": 1,
+  "voiceover": null,
+  "browserErrors": [],
+  "inheritedBackendFailure": null
+}

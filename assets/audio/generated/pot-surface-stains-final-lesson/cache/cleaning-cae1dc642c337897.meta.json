@@ -1,0 +1,7 @@
+{
+  "id": "cleaning",
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "key": "cae1dc642c337897",
+  "wordBoundaries": []
+}

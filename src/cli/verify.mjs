@@ -106,9 +106,10 @@ async function verify(id, values) {
 }
 
 const { values, positionals } = parseArgsFor({});
+const registryForAll = JSON.parse(await fs.readFile(path.join(ROOT, 'registry.json'), 'utf8'));
 if (!positionals.length) {
   const results = [];
-  for (const id of ['terrain','weather','glb-actor']) { const result = await verify(id, values); results.push(result); }
+  for (const id of Object.keys(registryForAll.adapters)) { const result = await verify(id, values); results.push(result); }
   const summary = path.join(ROOT,'artifacts','verify','summary.json');
   await fs.writeFile(summary,JSON.stringify(results,null,2));
   console.log(JSON.stringify(results.map(result => ({ id:result.adapter, passed:result.passed, checks:result.checks })),null,2));

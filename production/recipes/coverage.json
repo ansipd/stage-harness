@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "pot-black-bottom-v1",
+      "scene": "pot-black-bottom.scene.json",
+      "requiredTokenSets": [
+        [
+          "pot",
+          "pan",
+          "saucepan",
+          "cookware"
+        ],
+        [
+          "egg",
+          "eggs"
+        ],
+        [
+          "bottom",
+          "base",
+          "underside"
+        ],
+        [
+          "black",
+          "blacken",
+          "darkened",
+          "tarnish",
+          "stain",
+          "stained",
+          "discoloration"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name":"pot-realism-smoke",
+  "fps":24,
+  "durationSec":30,
+  "aspect":"16:9",
+  "quality":"balanced",
+  "look":"realistic_kitchen",
+  "lookOptions":{"envUrl":"assets/environments/studio_small_09_1k.hdr","envIntensity":0.58,"sunIntensity":1.0,"exposure":0.72,"dof":{"focusOnTarget":true,"aperture":0.00014,"maxblur":0.0035}},
+  "modules":[{"id":"pot-stage","adapter":"boiling-pot","params":{"seed":1042,"mode":"burner-soot","modelScale":0.3333333333,"physicalWater":true,"realisticLighting":true,"showDiagramParticles":false,"showLemon":false}}],
+  "shots":[
+    {"id":"cookware","fromSec":0,"toSec":6,"from":{"position":[0.44,0.37,0.86],"target":[0,0.148,0],"fov":41},"to":{"position":[0.35,0.32,0.70],"target":[0,0.14,0],"fov":39},"easing":"smoothstep"},
+    {"id":"underside","fromSec":6,"toSec":14,"from":{"position":[0.34,0.22,0.69],"target":[0,0.10,0.02],"fov":42},"to":{"position":[0.22,0.032,0.62],"target":[0,0.066,0],"fov":43},"easing":"smoothstep"},
+    {"id":"cutaway","fromSec":14,"toSec":22,"from":{"position":[0.10,0.33,0.86],"target":[0,0.15,0],"fov":40},"to":{"position":[-0.09,0.28,0.78],"target":[0,0.145,0],"fov":39},"easing":"smoothstep"},
+    {"id":"finish","fromSec":22,"toSec":30,"from":{"position":[0.32,0.42,0.86],"target":[0,0.14,0],"fov":43},"to":{"position":[0.20,0.38,0.78],"target":[0,0.14,0],"fov":41},"easing":"smoothstep"}
+  ]
+}

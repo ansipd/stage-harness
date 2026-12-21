@@ -1,0 +1,420 @@
+{
+  "scene": {
+    "name": "pot-surface-stains-verified-handoff",
+    "fps": 24,
+    "durationSec": 28,
+    "aspect": "16:9",
+    "quality": "balanced",
+    "look": "realistic_kitchen",
+    "lookOptions": {
+      "envUrl": "assets/environments/studio_small_09_1k.hdr",
+      "envIntensity": 0.58,
+      "sunIntensity": 1,
+      "exposure": 0.72,
+      "dof": {
+        "focusOnTarget": true,
+        "aperture": 0.00014,
+        "maxblur": 0.0035
+      }
+    },
+    "modules": [
+      {
+        "id": "pot-stage",
+        "adapter": "boiling-pot",
+        "params": {
+          "seed": 1042,
+          "mode": "burner-soot",
+          "modelScale": 0.3333333333333333,
+          "physicalWater": true,
+          "realisticLighting": true,
+          "showDiagramParticles": false,
+          "showLemon": false,
+          "bubbleCount": 180,
+          "cues": {
+            "richFlameStartSec": 7.6,
+            "stainRevealSec": 11.5,
+            "stainDifferentSec": 17.1,
+            "cleaningStartSec": 19.25,
+            "safetyStartSec": 24
+          }
+        }
+      }
+    ],
+    "shots": [
+      {
+        "id": "cookware",
+        "fromSec": 0,
+        "toSec": 5,
+        "from": {
+          "position": [
+            0.44,
+            0.37,
+            0.86
+          ],
+          "target": [
+            0,
+            0.148,
+            0
+          ],
+          "fov": 41
+        },
+        "to": {
+          "position": [
+            0.35,
+            0.32,
+            0.7
+          ],
+          "target": [
+            0,
+            0.14,
+            0
+          ],
+          "fov": 39
+        },
+        "easing": "smoothstep"
+      },
+      {
+        "id": "underside",
+        "fromSec": 5,
+        "toSec": 11,
+        "from": {
+          "position": [
+            0.34,
+            0.22,
+            0.69
+          ],
+          "target": [
+            0,
+            0.1,
+            0.02
+          ],
+          "fov": 42
+        },
+        "to": {
+          "position": [
+            0.22,
+            0.032,
+            0.62
+          ],
+          "target": [
+            0,
+            0.066,
+            0
+          ],
+          "fov": 43
+        },
+        "easing": "smoothstep"
+      },
+      {
+        "id": "cutaway",
+        "fromSec": 11,
+        "toSec": 17,
+        "from": {
+          "position": [
+            0.1,
+            0.33,
+            0.86
+          ],
+          "target": [
+            0,
+            0.15,
+            0
+          ],
+          "fov": 40
+        },
+        "to": {
+          "position": [
+            -0.09,
+            0.28,
+            0.78
+          ],
+          "target": [
+            0,
+            0.145,
+            0
+          ],
+          "fov": 39
+        },
+        "easing": "smoothstep"
+      },
+      {
+        "id": "finish",
+        "fromSec": 17,
+        "toSec": 28,
+        "from": {
+          "position": [
+            0.32,
+            0.42,
+            0.86
+          ],
+          "target": [
+            0,
+            0.14,
+            0
+          ],
+          "fov": 43
+        },
+        "to": {
+          "position": [
+            0.2,
+            0.38,
+            0.78
+          ],
+          "target": [
+            0,
+            0.14,
+            0
+          ],
+          "fov": 41
+        },
+        "easing": "smoothstep"
+      }
+    ],
+    "production": {
+      "phase": "curated-story-ready",
+      "recipeId": "pot-black-bottom-v1",
+      "style": "real-time physically based illustration",
+      "factualScope": "General educational illustration, not a diagnosis of a particular pot or an appliance service procedure. Exterior soot, inner patina and other residues are different conditions. No claim of CFD/combustion simulation, laboratory reaction measurements or universal cleaner suitability.",
+      "narrationProvider": "local_kokoro",
+      "onlineVoiceServices": false,
+      "creditNote": "Geometry and procedural sound/music are harness-generated. Studio Small 09 lighting is a separate CC0 asset with recorded provenance.",
+      "visualReviewRequired": true,
+      "audioListeningReviewRequired": true,
+      "durationRationale": "28-second lesson. Voice clip boundaries and cue starts are derived from the actual local speech, including non-overlap with next-line narration and a short closing hold.",
+      "topic": "why bottom of pot turns black while boiling eggs",
+      "coverage": "reviewed-curated-lesson",
+      "topicLexicalMatch": true,
+      "offlineVoiceServices": true,
+      "stage": "complete-proposal"
+    },
+    "audio": [
+      {
+        "path": "assets/audio/boiling-eggs-sfx.wav",
+        "volume": 0.65,
+        "startSec": 0,
+        "loop": false,
+        "role": "effects"
+      }
+    ],
+    "music": {
+      "enabled": true,
+      "mood": "documentary",
+      "volume": 0.15,
+      "bpm": 84,
+      "mixVolume": 0.65,
+      "sections": [
+        {
+          "startSec": 0,
+          "endSec": 5,
+          "gain": 0.7
+        },
+        {
+          "startSec": 5,
+          "endSec": 11,
+          "gain": 0.9
+        },
+        {
+          "startSec": 11,
+          "endSec": 17,
+          "gain": 0.68
+        },
+        {
+          "startSec": 17,
+          "endSec": 28,
+          "gain": 1
+        }
+      ]
+    },
+    "voiceover": {
+      "provider": "kokoro",
+      "voice": "am_michael",
+      "rate": "+0%",
+      "duckSfx": true,
+      "duckLevel": 0.28,
+      "targetLufs": -14,
+      "autoFit": true,
+      "maxTempo": 1.12,
+      "segments": [
+        {
+          "id": "hook",
+          "startSec": 0.22,
+          "maxDurationSec": 4.5,
+          "text": "A dark pot bottom can have different causes. The location matters."
+        },
+        {
+          "id": "normal-flame",
+          "startSec": 5.2,
+          "maxDurationSec": 3,
+          "text": "A healthy gas flame is mostly blue."
+        },
+        {
+          "id": "rich-flame",
+          "startSec": 7.6,
+          "maxDurationSec": 3.75,
+          "text": "A yellow flame can leave soot on the outside of the pot."
+        },
+        {
+          "id": "patina",
+          "startSec": 11.5,
+          "maxDurationSec": 5.35,
+          "text": "Inside, mineral residues or sulfur compounds from food can discolor cookware."
+        },
+        {
+          "id": "different-stains",
+          "startSec": 17.1,
+          "maxDurationSec": 2.4,
+          "text": "That is a different stain from burner soot."
+        },
+        {
+          "id": "cleaning",
+          "startSec": 19.25,
+          "maxDurationSec": 4.25,
+          "text": "Follow the cookware cleaning instructions, and never mix cleaning products."
+        },
+        {
+          "id": "safety",
+          "startSec": 24,
+          "maxDurationSec": 3.9,
+          "text": "If soot keeps building up, switch off the burner and have it checked."
+        }
+      ]
+    },
+    "captions": {
+      "title": "Why does the pot bottom turn black?",
+      "titleBanner": {
+        "startSec": 0.18,
+        "endSec": 4.8,
+        "text": "WHY DOES A POT\\NTURN BLACK?"
+      },
+      "tags": [
+        {
+          "startSec": 0.18,
+          "endSec": 4.8,
+          "text": "LOCATION AND MATERIAL"
+        },
+        {
+          "startSec": 5,
+          "endSec": 10.8,
+          "text": "OUTSIDE / BURNER SOOT"
+        },
+        {
+          "startSec": 11,
+          "endSec": 16.8,
+          "text": "OTHER SURFACE STAINS"
+        },
+        {
+          "startSec": 17,
+          "endSec": 27.8,
+          "text": "CLEANER SELECTION"
+        }
+      ]
+    }
+  },
+  "scenePath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\scenes\\pot-surface-stains-verified-handoff.json",
+  "manifest": {
+    "recipeId": "pot-black-bottom-v1",
+    "userTopic": "why bottom of pot turns black while boiling eggs",
+    "scene": "scenes/pot-surface-stains-verified-handoff.json",
+    "fps": 24,
+    "frames": 672,
+    "aspect": "16:9",
+    "quality": "balanced",
+    "actualVisualModel": "boiling-pot",
+    "intendedCoverage": "Pot-bottom discoloration and burner soot, with distinctions and safety limit notes",
+    "noGeneralTextToScenePromise": true,
+    "noOnlineVoiceServices": true
+  },
+  "resolvedRecipe": {
+    "id": "pot-black-bottom-v1",
+    "scene": "pot-black-bottom.scene.json",
+    "requiredTokenSets": [
+      [
+        "pot",
+        "pan",
+        "saucepan",
+        "cookware"
+      ],
+      [
+        "egg",
+        "eggs"
+      ],
+      [
+        "bottom",
+        "base",
+        "underside"
+      ],
+      [
+        "black",
+        "blacken",
+        "darkened",
+        "tarnish",
+        "stain",
+        "stained",
+        "discoloration"
+      ]
+    ]
+  },
+  "productionReportPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\pot-surface-stains-verified-handoff\\production-report.json",
+  "media": {
+    "status": "passed",
+    "output": {
+      "path": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\pot-surface-stains-verified-handoff\\pot-surface-stains-verified-handoff.mp4",
+      "bytes": 11781936,
+      "frames": 673,
+      "ffmpegDiagnostics": "[aist#1:0/pcm_s16le @ 000001e7aa6c5f00] Guessed Channel Layout: stereo\r\n[aist#2:0/pcm_s16le @ 000001e7aa6bb1c0] Guessed Channel Layout: stereo\r\n[aist#3:0/pcm_s16le @ 000001e7acbc6740] Guessed Channel Layout: stereo\r\n[Parsed_volume_2 @ 000001e7aa649780] Invalid value NaN for volume, setting to 0\r\n[Parsed_volume_4 @ 000001e7aa64a280] Invalid value NaN for volume, setting to 0\r\n[swscaler @ 000001e7ac57b1c0] deprecated pixel format used, make sure you did set range correctly"
+    },
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 24,
+      "declaredDurationSec": 28.041666666666668,
+      "encodedDurationSec": 28.041667,
+      "codec": "h264",
+      "pixelFormat": "yuv420p"
+    },
+    "backend": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": false,
+      "mode": "hardware_webgl2"
+    },
+    "quality": {
+      "id": "balanced",
+      "width": 1920,
+      "height": 1080,
+      "shadowMap": 2048,
+      "pixelRatio": 1,
+      "particles": 4500,
+      "post": "bloom",
+      "maxTextures": 12,
+      "simplifiedShaders": false,
+      "preferSoftware": false
+    },
+    "performance": {
+      "wallSeconds": 101.34,
+      "meanFrameMs": 139.2502,
+      "p95FrameMs": 200.8598,
+      "exportFps": 6.641
+    },
+    "memory": {
+      "maxSampledRssBytes": 2411360256,
+      "maxSampledRssMiB": 2299.65234375,
+      "samples": 119,
+      "errors": [],
+      "note": "Maximum sampled working-set RSS for the harness Node process, FFmpeg and browser workers reported by CDP."
+    },
+    "audioTracks": 2,
+    "voiceover": {
+      "provider": "kokoro",
+      "voice": "am_michael",
+      "segments": 7,
+      "assPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\assets\\audio\\generated\\pot-surface-stains-verified-handoff\\pot-surface-stains-verified-handoff.ass",
+      "srtPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\assets\\audio\\generated\\pot-surface-stains-verified-handoff\\pot-surface-stains-verified-handoff.srt"
+    },
+    "browserErrors": [],
+    "inheritedBackendFailure": null,
+    "fullEncodedDecode": "passed",
+    "captionedOutput": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\pot-surface-stains-verified-handoff\\pot-surface-stains-verified-handoff.captioned.mp4"
+  }
+}

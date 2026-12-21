@@ -1,0 +1,43 @@
+{
+  "voice": "am_michael",
+  "speed": 1,
+  "title": "GEAR TRAINS",
+  "shots": [
+    [
+      "pair",
+      "How do you slow a spinning shaft?",
+      "Same motor. Less speed.",
+      0,
+      2.25
+    ],
+    [
+      "small",
+      "The driving gear has twelve teeth.",
+      "12 teeth",
+      2.25,
+      2.375
+    ],
+    [
+      "large",
+      "Its partner has thirty six.",
+      "36 teeth",
+      4.625,
+      2.1666666666666665
+    ],
+    [
+      "count",
+      "Watch the dots. Three turns here, for just one there.",
+      "Three turns to one.",
+      6.791666666666666,
+      3.9166666666666665
+    ],
+    [
+      "trade",
+      "At the output, you trade speed for torque.",
+      "Slower. More torque.",
+      10.708333333333332,
+      3.0416666666666665
+    ]
+  ],
+  "duration": 13.749999999999998
+}

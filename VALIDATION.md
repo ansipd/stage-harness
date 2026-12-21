@@ -1,5 +1,7 @@
 # Validation results
 
+For the integrated studio-adapter and CPU-safe video proof, the local neural-speech probe, and all-adapter software gates, see [current studio validation](docs/STUDIO_VALIDATION.md).
+
 All validation below was run locally on the machine described in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Phase 0 — machine and stack selection

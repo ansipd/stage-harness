@@ -76,11 +76,22 @@ function computeTransition(shot, elapsed) {
   return { alpha: 0, color: 0x000000 };
 }
 
+export function solveOrthographicFraming(bounds, { aspect = 9 / 16, fillRatio = .62 } = {}) {
+  const size = bounds.getSize(new THREE.Vector3());
+  if (![size.x,size.y,size.z].every(Number.isFinite) || ![size.x,size.y,size.z].some(v => v > 0)) throw new Error('Orthographic framing needs finite, nonempty bounds.');
+  const width = Math.max(.01, Math.hypot(size.x,size.z) * 1.12);
+  return { center: bounds.getCenter(new THREE.Vector3()), height: Math.max(size.y,width / Math.max(.1,aspect)) / Math.max(.1,Math.min(1.6,fillRatio)) };
+}
+
 export class CameraDirector {
-  constructor(shots, objects, { aspect = 9 / 16 } = {}) {
+  constructor(shots, objects, { aspect = 9 / 16, projection = 'perspective', frustumHeight = 3 } = {}) {
     if (!Array.isArray(shots)) throw new Error('scene.shots must be an array.');
     this.objects = objects;
     this.aspect = aspect;
+    if (!['perspective','orthographic'].includes(projection)) throw new Error(`Unsupported camera projection '${projection}'.`);
+    this.orthographic = projection === 'orthographic';
+    this.framingHeight = Number(frustumHeight);
+    if (!Number.isFinite(this.framingHeight) || this.framingHeight <= 0) throw new RangeError('Camera frustum height must be positive and finite.');
     this.transitionState = { alpha: 0, color: 0x000000 };
     this.position = new THREE.Vector3();
     this.target = new THREE.Vector3();
@@ -130,6 +141,10 @@ export class CameraDirector {
         toTarget,
         fromFov,
         toFov,
+        fromFrustumHeight: Number(shot.from?.frustumHeightMeters ?? this.framingHeight),
+        toFrustumHeight: Number(shot.to?.frustumHeightMeters ?? this.framingHeight),
+        fromRoll: Number(shot.from?.roll ?? 0),
+        toRoll: Number(shot.to?.roll ?? shot.from?.roll ?? 0),
         easing: EASINGS[shot.easing] ? shot.easing : 'smoothstep',
         followOffset: vector(shot.followOffset, [0, 0, 0]),
         targetOffset: vector(shot.targetOffset, [0, .65, 0]),
@@ -137,8 +152,14 @@ export class CameraDirector {
       };
     });
     for (const shot of this.shots) {
+      if (this.orthographic && shot.frameId) {
+        const bounds = objects.get(shot.frameId).bounds;
+        if (shot.from?.frustumHeightMeters === undefined) shot.fromFrustumHeight = solveOrthographicFraming(bounds, { aspect:this.aspect, fillRatio:shot.from?.fillRatio ?? shot.fillRatio ?? .62 }).height;
+        if (shot.to?.frustumHeightMeters === undefined) shot.toFrustumHeight = solveOrthographicFraming(bounds, { aspect:this.aspect, fillRatio:shot.to?.fillRatio ?? (shot.fillRatio ?? .62) * 1.12 }).height;
+      }
       if (!Number.isFinite(shot.fromSec) || shot.toSec < shot.fromSec) throw new Error(`Invalid shot time range in ${shot.id}.`);
       if (!Number.isFinite(shot.fromFov) || !Number.isFinite(shot.toFov) || shot.fromFov < 2 || shot.toFov > 150) throw new Error(`Invalid camera FOV in ${shot.id}.`);
+      if (this.orthographic && ([shot.fromFrustumHeight,shot.toFrustumHeight,shot.fromRoll,shot.toRoll].some(v=>!Number.isFinite(v)) || shot.fromFrustumHeight <= 0 || shot.toFrustumHeight <= 0)) throw new Error(`Invalid orthographic framing in ${shot.id}.`);
       if (shot.followId && !objects.has(shot.followId)) throw new Error(`${shot.id}: unknown followId '${shot.followId}'. Mount that object first.`);
       const palm = shot.handheld;
       if (palm && typeof palm === 'object' && (!Number.isFinite(palm.amplitude ?? .018) || (palm.amplitude ?? .018) > .12)) throw new Error(`${shot.id}: handheld must be subtle (<=0.12m).`);
@@ -183,8 +204,19 @@ export class CameraDirector {
     camera.lookAt(this.target);
     const baseFov = THREE.MathUtils.lerp(shot.fromFov, shot.toFov, eased);
     const beatZoom = computeBeatZoom(shot.beats, elapsed);
-    camera.fov = THREE.MathUtils.clamp(baseFov / beatZoom, 12, 120);
+    if (this.orthographic) {
+      const height = THREE.MathUtils.lerp(shot.fromFrustumHeight,shot.toFrustumHeight,eased) / computeBeatZoom(shot.beats,elapsed);
+      camera.top = height / 2;
+      camera.bottom = -height / 2;
+      camera.left = -height * camera.aspect / 2;
+      camera.right = height * camera.aspect / 2;
+      camera.rotateZ(THREE.MathUtils.lerp(shot.fromRoll,shot.toRoll,eased));
+      camera.userData.viewHeightMeters = height;
+    } else camera.fov = THREE.MathUtils.clamp(baseFov / beatZoom, 12, 120);
     camera.updateProjectionMatrix();
+    camera.userData.focusPoint ||= this.target.clone();
+    camera.userData.focusPoint.copy(this.target);
+    camera.userData.studioViewChanged?.();
     this.transitionState = computeTransition(shot, elapsed);
   }
 }

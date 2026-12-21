@@ -1,0 +1,48 @@
+{
+  "name": "kokoro-local-smoke",
+  "fps": 24,
+  "durationSec": 4,
+  "aspect": "16:9",
+  "quality": "cpu_safe",
+  "look": "studio_product",
+  "modules": [
+    {
+      "id": "subject",
+      "adapter": "studio-gear-train",
+      "params": {}
+    }
+  ],
+  "shots": [
+    {
+      "fromSec": 0,
+      "toSec": 4,
+      "from": {
+        "position": [
+          1,
+          0.8,
+          3.4
+        ],
+        "target": [
+          0,
+          0.43,
+          0
+        ],
+        "frustumHeightMeters": 1.15
+      }
+    }
+  ],
+  "voiceover": {
+    "provider": "kokoro",
+    "voice": "am_michael",
+    "rate": "+0%",
+    "outputDir": "artifacts/verify/kokoro-local",
+    "segments": [
+      {
+        "id": "intro",
+        "text": "A gear train reduces speed and increases torque.",
+        "startSec": 0.25,
+        "maxDurationSec": 3.167
+      }
+    ]
+  }
+}

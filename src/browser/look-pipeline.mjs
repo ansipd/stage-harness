@@ -85,13 +85,14 @@ export class LookPipeline {
     this.ctx = ctx;
     this.preset = PRESETS[preset] ? preset : 'realistic_day';
     if (!PRESETS[preset]) console.warn(`Unknown look '${preset}'; using realistic_day.`);
+    if (options?.dof && !ctx.camera.isPerspectiveCamera) throw new Error('lookOptions.dof requires a perspective camera in the shared pipeline.');
     const base = PRESETS[this.preset];
     this.style = {
       ...base,
       exposure: Number.isFinite(options?.exposure) ? options.exposure : base.exposure,
       density: Number.isFinite(options?.fogDensity) ? options.fogDensity : base.density,
       envIntensity: Number.isFinite(options?.envIntensity) ? options.envIntensity : (base.envIntensity ?? 0.58),
-      sunColor: options?.keyColor ?? base.sunColor,
+      sun: Number.isFinite(options?.sunIntensity) ? Math.max(0, options.sunIntensity) : base.sun,
       rimColor: options?.rimColor ?? base.rimColor ?? 0xffcb8c,
       vignette: Number.isFinite(options?.vignette) ? options.vignette : (base.vignette ?? 0.16),
       warmth: Number.isFinite(options?.warmth) ? options.warmth : (base.warmth ?? 0.0),
@@ -266,6 +267,16 @@ export class LookPipeline {
     this.grade.uniforms.contrast.value = this.style.contrast;
     this.composer.addPass(this.grade);
     this.composer.addPass(new OutputPass());
+  }
+
+  updateFocus(camera = this.ctx.camera) {
+    if (!this.bokeh) return;
+    const options = this.style.dof;
+    const point = options.focusOnTarget ? camera.userData.focusPoint : options.focusTarget;
+    let focus = Number(point && options.focusOnTarget ? camera.position.distanceTo(point) : Number(options.focus ?? 4));
+    if (Array.isArray(options.focusTarget) && options.focusTarget.length === 3 && options.focusTarget.every(Number.isFinite)) focus = camera.position.distanceTo(new THREE.Vector3(...options.focusTarget));
+    if (!Number.isFinite(focus) || focus <= 0) throw new Error('Depth-of-field focus must resolve to a finite positive distance.');
+    this.bokeh.uniforms.focus.value = focus;
   }
 
   update(dt, elapsed) {

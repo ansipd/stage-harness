@@ -1,0 +1,109 @@
+{
+  "adapter": "studio-gear-train",
+  "license": "MIT",
+  "checks": {
+    "bounds": {
+      "passed": true,
+      "entries": [
+        {
+          "id": "verify-target",
+          "min": [
+            -0.5562968637295644,
+            5.551115123125783e-17,
+            -0.031951799563274964
+          ],
+          "max": [
+            0.5562968637295643,
+            0.8599999999999999,
+            0.03195179956327496
+          ],
+          "size": [
+            1.1125937274591289,
+            0.8599999999999999,
+            0.06390359912654991
+          ],
+          "normalized": true
+        }
+      ]
+    },
+    "clock": {
+      "passed": true,
+      "changedSampleBytes": 18,
+      "totalSampleBytes": 288,
+      "rafCalls": 0
+    },
+    "dispose": {
+      "before": {
+        "geometries": 1,
+        "textures": 1
+      },
+      "after": {
+        "geometries": 1,
+        "textures": 1,
+        "objects": 5,
+        "frame": 24,
+        "elapsed": 0.9999999999999996
+      },
+      "boneResources": null,
+      "geometriesRestored": true,
+      "texturesRestored": true,
+      "passed": true
+    },
+    "zeroErrors": {
+      "passed": true,
+      "errors": []
+    }
+  },
+  "metrics": {
+    "actorBefore": null,
+    "textureTrace": [
+      {
+        "delta": 1,
+        "stack": "Error\n    at Object.set [as textures] (http://127.0.0.1:54136/browser/stage-runner.mjs:144:98)\n    at initTexture (http://127.0.0.1:54136/vendor/three/build/three.module.js:11757:26)\n    at uploadTexture (http://127.0.0.1:54136/vendor/three/build/three.module.js:11912:23)\n    at WebGLTextures.setTexture2D (http://127.0.0.1:54136/vendor/three/build/three.module.js:11578:5)\n    at SingleUniform.setValueT1 [as setValue] (http://127.0.0.1:54136/vendor/three/build/three.module.js:5614:11)\n    at WebGLUniforms.upload (http://127.0.0.1:54136/vendor/three/build/three.module.js:6208:7)\n    at setProgram (http://127.0.0.1:54136/vendor/three/build/three.module.js:18743:19)\n    at WebGLRenderer.renderBufferDirect (http://127.0.0.1:54136/vendor/three/build/three.module.js:17184:20)\n    at renderObject (http://127.0.0.1:54136/vendor/three/build/three.module.js:18141:11)\n    at renderObjects (http://127.0.0.1:54136/vendor/three/build/three.module.js:18110:6)"
+      }
+    ],
+    "textureUploads": [
+      {
+        "kind": "texStorage2D",
+        "count": 5,
+        "sourceType": "Number",
+        "args": [
+          3553,
+          1,
+          33327,
+          16
+        ]
+      }
+    ],
+    "device": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "software": true,
+      "mode": "software"
+    },
+    "quality": {
+      "id": "cpu_safe_software",
+      "width": 720,
+      "height": 1280,
+      "shadowMap": 0,
+      "pixelRatio": 1,
+      "particles": 900,
+      "post": "off",
+      "maxTextures": 4,
+      "simplifiedShaders": true,
+      "preferSoftware": true,
+      "ramBudgetBytes": 2147483648,
+      "softwareFallback": true
+    }
+  },
+  "passed": true,
+  "device": {
+    "vendor": "Google Inc. (Google)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "software": true,
+    "mode": "software"
+  },
+  "rafCalls": 0
+}

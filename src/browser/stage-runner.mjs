@@ -79,7 +79,11 @@ export class StageRunner {
     this.canvas.addEventListener('webglcontextlost', () => { this.contextErrors.push('webglcontextlost'); });
     this.scene = new THREE.Scene();
     this.scene.name = spec.name || 'stage-scene';
-    this.camera = new THREE.PerspectiveCamera(spec.camera?.fov || 43, this.quality.width / this.quality.height, 0.05, 600);
+    this.camera = spec.camera?.projection === 'orthographic'
+      ? new THREE.OrthographicCamera(-4, 4, 2, -2, .01, 600)
+      : new THREE.PerspectiveCamera(spec.camera?.fov || 43, this.quality.width / this.quality.height, 0.05, 600);
+    this.camera.aspect = this.quality.width / this.quality.height;
+    if (this.camera.isOrthographicCamera) this.camera.userData.viewHeightMeters = Number(spec.camera?.frustumHeightMeters ?? 3);
     this.camera.position.set(5, 3.2, 7);
     this.camera.lookAt(0, 0.6, 0);
     let terrainHeight = () => 0;
@@ -120,7 +124,7 @@ export class StageRunner {
     this.registry = await (await fetch('/registry.json')).json();
     const ordered = this.sortModules(spec.modules);
     for (const state of ordered) await this.mountModule(state);
-    this.director = new CameraDirector(spec.shots || [], this.objects, { aspect: this.camera.aspect });
+    this.director = new CameraDirector(spec.shots || [], this.objects, { aspect: this.camera.aspect, projection: spec.camera?.projection || 'perspective', frustumHeight: this.camera.userData.viewHeightMeters || 3 });
     this.director.apply(this.camera, 0);
     this.look.setTransition(this.director.transitionState);
     this._updateModules(0, 0);
@@ -218,6 +222,7 @@ export class StageRunner {
     for (const module of this.modules) module.mounted.update(dt, elapsed);
     this.director?.apply(this.camera, elapsed);
     this.look?.setTransition(this.director?.transitionState);
+    this.look?.updateFocus(this.camera);
   }
 
   step(dt = 1 / this.fps) {
@@ -273,10 +278,20 @@ export class StageRunner {
     const pixels = new Uint8Array(width * height * 4);
     gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
     const digest = [];
-    const stride = Math.max(1, Math.floor((width * height) / sampleSize));
-    for (let pixel = 0; pixel < width * height; pixel += stride) {
-      const index = pixel * 4;
-      digest.push(pixels[index], pixels[index + 1], pixels[index + 2]);
+    // Compare averaged native-pixel blocks across the entire frame.
+    // Sparse samples miss small actors, gear markers and text.
+    const columns = 12, rows = Math.max(1, Math.ceil(sampleSize / columns));
+    for (let row = 0; row < rows; row++) {
+      const y0 = Math.floor(row * height / rows), y1 = Math.floor((row + 1) * height / rows);
+      for (let col = 0; col < columns; col++) {
+        const x0 = Math.floor(col * width / columns), x1 = Math.floor((col + 1) * width / columns);
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+          const offset = (y * width + x) * 4;
+          r += pixels[offset]; g += pixels[offset+1]; b += pixels[offset+2]; count++;
+        }
+        if (count) digest.push(r/count,g/count,b/count);
+      }
     }
     return digest;
   }

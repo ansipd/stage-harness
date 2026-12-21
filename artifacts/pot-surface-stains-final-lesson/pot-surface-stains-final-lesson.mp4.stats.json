@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "output": {
+    "path": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\pot-surface-stains-final-lesson\\pot-surface-stains-final-lesson.mp4",
+    "bytes": 12672390,
+    "frames": 673,
+    "ffmpegDiagnostics": "[aist#1:0/pcm_s16le @ 000002b333e668c0] Guessed Channel Layout: stereo\r\n[aist#2:0/pcm_s16le @ 000002b333c6e040] Guessed Channel Layout: stereo\r\n[aist#3:0/pcm_s16le @ 000002b331d9dd00] Guessed Channel Layout: stereo\r\n[Parsed_volume_2 @ 000002b331d09100] Invalid value NaN for volume, setting to 0\r\n[Parsed_volume_4 @ 000002b331d08f00] Invalid value NaN for volume, setting to 0\r\n[swscaler @ 000002b3349309c0] deprecated pixel format used, make sure you did set range correctly"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "declaredDurationSec": 28.041666666666668,
+    "encodedDurationSec": 28.041667,
+    "codec": "h264",
+    "pixelFormat": "yuv420p"
+  },
+  "backend": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (8GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "software": false,
+    "mode": "hardware_webgl2"
+  },
+  "quality": {
+    "id": "balanced",
+    "width": 1920,
+    "height": 1080,
+    "shadowMap": 2048,
+    "pixelRatio": 1,
+    "particles": 4500,
+    "post": "bloom",
+    "maxTextures": 12,
+    "simplifiedShaders": false,
+    "preferSoftware": false
+  },
+  "performance": {
+    "wallSeconds": 70.9568,
+    "meanFrameMs": 94.8732,
+    "p95FrameMs": 171.5245,
+    "exportFps": 9.4846
+  },
+  "memory": {
+    "maxSampledRssBytes": 2437140480,
+    "maxSampledRssMiB": 2324.23828125,
+    "samples": 85,
+    "errors": [],
+    "note": "Maximum sampled working-set RSS for the harness Node process, FFmpeg and browser workers reported by CDP."
+  },
+  "audioTracks": 2,
+  "voiceover": {
+    "provider": "kokoro",
+    "voice": "am_michael",
+    "segments": 7,
+    "assPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\assets\\audio\\generated\\pot-surface-stains-final-lesson\\pot-surface-stains-final-lesson.ass",
+    "srtPath": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\assets\\audio\\generated\\pot-surface-stains-final-lesson\\pot-surface-stains-final-lesson.srt"
+  },
+  "browserErrors": [],
+  "inheritedBackendFailure": null,
+  "fullEncodedDecode": "passed",
+  "captionedOutput": "D:\\Three Js\\stage-harness-blender-anime-short-prompts\\artifacts\\pot-surface-stains-final-lesson\\pot-surface-stains-final-lesson.captioned.mp4"
+}

@@ -1,11 +1,20 @@
 import * as THREE from 'three';
 import { disposeHierarchy } from '../core/geometry.mjs';
+import { createTessellatedWater, createPhysicalWaterMaterial, createPhysicalPotMaterial, enhanceAluminumShader, colorForBurnerGeometry } from '../studio/pot-realism.mjs';
+import { resolveStainTimeline } from '../studio/lesson-clock.mjs';
 import { computeTimelineState } from './boiling-pot-math.mjs';
 
 export const paramsSchema = {
   type: 'object',
   properties: {
     seed: { type: 'integer', default: 1042, minimum: 0, maximum: 100000 },
+    mode: { type: 'string', default: 'sulfur-reaction', enum: ['sulfur-reaction', 'burner-soot'] },
+    modelScale: { type: 'number', default: 1, minimum: 0.1, maximum: 4 },
+    physicalWater: { type: 'boolean', default: false },
+    realisticLighting: { type: 'boolean', default: false },
+    extendedEnvironment: { type: 'boolean', default: false },
+    showDiagramParticles: { type: 'boolean', default: true },
+    showLemon: { type: 'boolean', default: true },
     bubbleCount: { type: 'integer', default: 220, minimum: 40, maximum: 400 },
     sulfurCount: { type: 'integer', default: 140, minimum: 20, maximum: 300 },
     mineralCount: { type: 'integer', default: 90, minimum: 10, maximum: 200 },
@@ -503,6 +512,8 @@ export default {
       uCleanWipe: { value: 0 },
       uTime: { value: 0 },
       uImpact: { value: 0 },
+      uSoot: { value: 0 },
+      uSootEnabled: { value: params.mode === 'burner-soot' ? 1 : 0 },
     };
 
     // Procedural texture sets
@@ -573,9 +584,10 @@ export default {
       roughness: 0.48,
       metalness: 0.08,
     });
-    const backsplash = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.9, 0.06), wallMat);
-    backsplash.position.set(0, COUNTER_TOP_Y + 0.95, -1.36);
+    const backsplash = new THREE.Mesh(new THREE.BoxGeometry(params.extendedEnvironment ? 8 : 3.2, params.extendedEnvironment ? 3.5 : 1.9, 0.06), wallMat);
+    backsplash.position.set(0, COUNTER_TOP_Y + (params.extendedEnvironment ? 1.75 : 0.95), -1.36);
     backsplash.receiveShadow = true;
+    tileTex.map.repeat.set(params.extendedEnvironment ? 10 : 4, params.extendedEnvironment ? 4.5 : 2.5);
     kitchenGroup.add(backsplash);
 
     // Cast-iron burner grate & central burner crown
@@ -637,10 +649,10 @@ export default {
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: `varying vec2 vUv;
         void main(){
-          float tipFade = smoothstep(1.0, 0.08, vUv.y);
+          float tipFade = 1.0-smoothstep(0.08,1.0,vUv.y);
           float baseFade = smoothstep(0.0, 0.14, vUv.y);
           vec3 col = mix(vec3(0.16, 0.90, 1.0), vec3(0.06, 0.30, 1.0), smoothstep(0.0, 0.72, vUv.y));
-          float alpha = tipFade * baseFade * 0.95;
+          float alpha = tipFade * baseFade * 0.58;
           gl_FragColor = vec4(col, alpha);
         }`,
     });
@@ -653,10 +665,13 @@ export default {
       vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
       fragmentShader: `varying vec2 vUv;
         void main(){
-          float alpha = smoothstep(1.0, 0.15, vUv.y) * smoothstep(0.0, 0.10, vUv.y) * 0.96;
+          float alpha = (1.0-smoothstep(0.15,1.0,vUv.y)) * smoothstep(0.0,0.10,vUv.y) * 0.58;
           gl_FragColor = vec4(0.55, 0.96, 1.0, alpha);
         }`,
     });
+    const oxygen = { value: 1 };
+    colorForBurnerGeometry(outerFlameMat, oxygen);
+    colorForBurnerGeometry(innerFlameMat, oxygen);
     const outerFlames = new THREE.InstancedMesh(outerFlameGeo, outerFlameMat, flameCount);
     const innerFlames = new THREE.InstancedMesh(innerFlameGeo, innerFlameMat, flameCount);
     outerFlames.frustumCulled = false;
@@ -664,7 +679,13 @@ export default {
     flameGroup.add(outerFlames, innerFlames);
 
     // Keep blue burner light tightly scoped under the pot so it NEVER bleeds onto the inner water wall!
-    const flameLight = new THREE.PointLight(0x2d9cff, 1.15, 0.56, 2.6);
+    const flameLight = new THREE.PointLight(0x2d9cff, 1.15, 0.56, params.realisticLighting ? 2 : 2.6);
+    flameLight.castShadow = params.realisticLighting && !ctx.quality.simplifiedShaders && ctx.quality.shadowMap > 0;
+    flameLight.shadow.mapSize.set(Math.min(ctx.quality.shadowMap, 1024), Math.min(ctx.quality.shadowMap, 1024));
+    flameLight.shadow.camera.near = 0.001;
+    flameLight.shadow.camera.far = 0.56 * params.modelScale;
+    flameLight.shadow.normalBias = 0.002;
+    flameLight.shadow.bias = -0.00012;
     flameLight.position.set(0, STOVE_TOP_Y + 0.032, 0.08);
     flameGroup.add(flameLight);
     root.add(flameGroup);
@@ -676,7 +697,9 @@ export default {
     potGroup.name = 'Aluminum boiling pot';
     potGroup.position.set(0, POT_BASE_Y, 0);
 
-    const potMat = createOxidationAluminumMaterial(metalTex, potUniforms);
+    const potMat = params.physicalWater && !ctx.quality.simplifiedShaders
+      ? createPhysicalPotMaterial(metalTex, potUniforms, createOxidationAluminumMaterial(metalTex, potUniforms))
+      : enhanceAluminumShader(createOxidationAluminumMaterial(metalTex, potUniforms), potUniforms);
     const profilePts = createPotLatheProfile();
 
     // Back 230° permanent shell
@@ -752,8 +775,9 @@ export default {
     const waterGroup = new THREE.Group();
     waterGroup.name = 'Boiling water volume';
 
-    const waterDiscGeo = new THREE.CircleGeometry(R_IN - 0.004, 48, 0, Math.PI * 2);
-    waterDiscGeo.rotateX(-Math.PI * 0.5);
+    const waterSurface = createTessellatedWater(R_IN - 0.004);
+    const waterDiscGeo = waterSurface.geometry;
+    // Radial water geometry is already horizontal.
     // Keep base positions for animated wave displacement
     const wPosAttr = waterDiscGeo.attributes.position;
     const wBaseXZ = new Float32Array(wPosAttr.count * 2);
@@ -761,7 +785,7 @@ export default {
       wBaseXZ[i * 2] = wPosAttr.getX(i);
       wBaseXZ[i * 2 + 1] = wPosAttr.getZ(i);
     }
-    const waterTopMat = new THREE.MeshStandardMaterial({
+    const waterTopMat = params.physicalWater && !ctx.quality.simplifiedShaders ? createPhysicalWaterMaterial() : new THREE.MeshStandardMaterial({
       color: 0x19536e,
       emissive: 0x031118,
       emissiveIntensity: 0.14,
@@ -1071,7 +1095,7 @@ export default {
         transparent: true,
         opacity: 0.0,
         depthWrite: false,
-        color: 0xeaf2f9,
+        color: 0xd8e1e7,
       });
       const sprite = new THREE.Sprite(mat);
       sprite.userData = {
@@ -1135,13 +1159,14 @@ export default {
     // Deterministic Animation Clock
     // ---------------------------------------------------------
     const update = (_dt, elapsed) => {
-      const s = computeTimelineState(elapsed);
+      const s = params.mode === 'burner-soot' ? resolveStainTimeline(computeTimelineState(elapsed), elapsed, params.cues) : computeTimelineState(elapsed);
 
       // Update PBR oxidation shader uniforms
       potUniforms.uOxidation.value = s.oxidation;
       potUniforms.uCleanWipe.value = s.cleanWipe;
       potUniforms.uTime.value = s.elapsed;
       potUniforms.uImpact.value = s.impactStrength;
+      potUniforms.uSoot.value = s.soot ?? 0;
 
       // Cutaway transition (front pot slice slides cleanly forward & hides)
       const cutEase = s.cutaway;
@@ -1167,7 +1192,12 @@ export default {
       eggBackRight.rotation.x = -0.28 + Math.sin(s.elapsed * 2.0 + 1.4) * 0.03;
       heroEgg.position.y = POT_INNER_BOTTOM_Y + 0.145 + Math.sin(s.elapsed * 3.5 + 0.5) * 0.005 * s.boilIntensity;
 
-      // Shimmering water surface wave displacement + lemon splash concentric ring
+      // Dense interior geometry makes ripples real rather than a rim wobble.
+      if ((s.cutaway > 0.01) !== waterDiscGeo.userData.isCut) {
+        waterDiscGeo.userData.isCut = s.cutaway > 0.01;
+        waterDiscGeo.setIndex(waterDiscGeo.userData.isCut ? waterSurface.cut : waterSurface.all);
+      }
+    // No test-only water-opacity modifications; keep production identical.
       for (let i = 0; i < wPosAttr.count; i++) {
         const bx = wBaseXZ[i * 2];
         const bz = wBaseXZ[i * 2 + 1];
@@ -1202,16 +1232,23 @@ export default {
         const flick = s.flameFlicker * (0.86 + 0.22 * Math.sin(s.elapsed * 26 + i * 1.9));
         _obj.position.set(fx, STOVE_TOP_Y + 0.056, fz);
         _obj.rotation.set(0, -a, -Math.PI * 0.44);
-        _obj.scale.set(1, flick, 1);
+        _obj.scale.set(1, flick * (params.realisticLighting ? 0.32 : 1), 1);
         _obj.updateMatrix();
         outerFlames.setMatrixAt(i, _obj.matrix);
-        _obj.scale.set(0.95, flick * 0.90, 0.95);
+        _obj.scale.set(0.95, flick * (params.realisticLighting ? 0.30 : 0.90), 0.95);
         _obj.updateMatrix();
         innerFlames.setMatrixAt(i, _obj.matrix);
       }
       outerFlames.instanceMatrix.needsUpdate = true;
       innerFlames.instanceMatrix.needsUpdate = true;
-      flameLight.intensity = 1.15 * s.flameFlicker;
+      flameLight.intensity = 1.15 * s.flameFlicker * (params.realisticLighting ? params.modelScale ** 2 : 1);
+      if (params.mode === 'burner-soot') {
+        outerFlames.visible = s.burnerOn !== 0;
+        innerFlames.visible = s.burnerOn !== 0;
+        flameLight.visible = s.burnerOn !== 0;
+      }
+      oxygen.value = s.oxygen ?? 1;
+      flameLight.color.setHSL(0.61 - (1 - oxygen.value) * 0.48, 0.72, 0.60);
 
       // Boiling bubbles rising from pot bottom (kept clear of Shot 3 macro lens)
       const macroFade = 1.0 - 0.72 * s.impactStrength;
@@ -1253,8 +1290,8 @@ export default {
       }
 
       // Sulfur (yellow-gold) & mineral (ice-white) particles drifting from heated egg white to aluminum wall!
-      sulfurMesh.visible = s.sulfurIntensity > 0.01;
-      mineralMesh.visible = s.sulfurIntensity > 0.01;
+      sulfurMesh.visible = s.sulfurIntensity > 0.01 && params.showDiagramParticles;
+      mineralMesh.visible = s.sulfurIntensity > 0.01 && params.showDiagramParticles;
       if (sulfurMesh.visible) {
         for (let i = 0; i < sulfurCount; i++) {
           const p = sulfurData[i];
@@ -1303,7 +1340,7 @@ export default {
       for (const sp of impactSprites) {
         const pulse = Math.max(0, Math.sin(s.elapsed * 5.8 + sp.userData.phase));
         const pow = pulse * pulse * pulse;
-        sp.material.opacity = s.impactStrength * pow * 0.62;
+        sp.material.opacity = params.showDiagramParticles ? s.impactStrength * pow * 0.38 : 0;
         const sc = sp.userData.baseScale * 0.65 * (0.65 + 0.6 * pow);
         sp.scale.set(sc, sc, 1);
       }
@@ -1320,11 +1357,11 @@ export default {
         sp.scale.set(sc, sc * 1.15, 1);
         // Softer in Shot 2/3 so cutaway & macro wall stay crystal sharp
         const shotFade = 1.0 - 0.55 * s.cutaway - 0.7 * s.impactStrength;
-        sp.material.opacity = Math.sin(life * Math.PI) * 0.24 * shotFade;
+        sp.material.opacity = Math.sin(life * Math.PI) * (ctx.quality.simplifiedShaders ? 0.24 : 0.10) * shotFade;
       }
 
       // Hero 3D lemon slice drop & bobbing (Shot 4)
-      lemonGroup.visible = s.lemonVisible;
+      lemonGroup.visible = s.lemonVisible && params.showLemon;
       if (s.lemonVisible) {
         lemonGroup.position.set(0.0, POT_BASE_Y + s.lemonY, 0.02);
         lemonGroup.rotation.set(s.lemonTiltX, s.elapsed * 0.25, s.lemonTiltZ);
@@ -1352,6 +1389,7 @@ export default {
     };
 
     update(0, 0);
+    root.scale.setScalar(params.modelScale);
     const normalized = ctx.addObject(root, params.id || 'boiling-pot', { centerXZ: true });
 
     return {
@@ -1360,6 +1398,7 @@ export default {
       seek(seconds) { update(0, seconds); },
       dispose() {
         disposeHierarchy(normalized);
+        flameLight.shadow?.dispose();
         metalTex.map.dispose();
         metalTex.roughnessMap.dispose();
         metalTex.bumpMap.dispose();

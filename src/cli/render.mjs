@@ -211,7 +211,7 @@ async function renderWithBackend(file, output, values, forcedFailure = null) {
       throw new Error(`Encoded media validation failed: ${JSON.stringify(video)}`);
     }
     const sortedTimes = timeRecords.toSorted((a,b) => a-b);
-    const report = {
+      const report = {
       status: 'passed', output: encoded,
       video: { width, height, fps, declaredDurationSec: duration, encodedDurationSec: Number(video.duration), codec: video.codec_name, pixelFormat: video.pix_fmt },
       backend: info.device, quality: info.quality,
@@ -234,6 +234,9 @@ async function renderWithBackend(file, output, values, forcedFailure = null) {
       inheritedBackendFailure: forcedFailure,
     };
     if (report.browserErrors.length) throw new Error(`Browser errors: ${JSON.stringify(report.browserErrors)}`);
+    // Full encoded verification covers both streams, not only dimensions and format metadata.
+    await exec(findFfmpeg('ffmpeg'), ['-hide_banner','-nostdin','-v','error','-xerror','-i', encoded.path, '-f', 'null', '-']);
+    report.fullEncodedDecode = 'passed';
     if (['cpu_safe','low'].includes(requestedQuality) && report.memory.maxSampledRssBytes >= 2147483648) throw new Error('cpu_safe/low uses more than 2GB RAM.');
     if (values['burn-captions'] && voiceover?.assPath) {
       const captionedOut = output.replace(/\.mp4$/i, '.captioned.mp4');

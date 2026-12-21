@@ -2,6 +2,12 @@
 
 Deterministic Three.js composition and headless rendering for portrait or landscape cinematic 24 FPS MP4s. Plain JavaScript, native ES modules, no application bundler, one shared scene, one pinned Three.js version, and software GPU fallback.
 
+## Agent-first video production
+
+Start with [DIRECTOR.md](DIRECTOR.md), root [AGENTS.md](AGENTS.md) and [the source-library review](docs/ECOSYSTEM.md). `npm run director` routes content intake, validation, voice/shot locking, native previews, verification and full MP4 rendering. A real source-file-driven example is `scenes/gear-studio-proof.json`, with supplied narration and the shared-Three `studio-gear-train` and `studio-frame` adapters. No additional renderer or duplicate runtime.
+
+**Source, model quality and factual direction determine the result.** Intake-generated adapters are explicitly drafts until their geometry, framing and licensed source have been reviewed. This is not a promise of automatic photorealism from a topic sentence.
+
 ## Quick start
 
 Requirements:
@@ -127,7 +133,7 @@ export default {
 | Field | Meaning |
 |---|---|
 | `scene` | Shared `THREE.Scene`. No repository-owned scene is created. |
-| `camera` | One director-controlled perspective camera. |
+| `camera` | One director-controlled perspective or orthographic camera. |
 | `renderer` | One shared WebGL2 renderer. An external render loop is explicitly rejected. |
 | `quality` | Frozen quality profile with dimensions, particle and shadow caps. |
 | `getTerrainHeight(x,z)` | Height in metres for normal actor/prop grounding. |
@@ -135,6 +141,12 @@ export default {
 | `getObject(id)` | Look up a registered normalized object for target/camera relationships. |
 | `seededRandom(seed)` | Seeded local PRNG. Use when constructing positions or variations. |
 | `environment` | Read-only look values, including deterministic lightning strength. |
+
+### Studio additions
+
+`studio-gear-train` provides a normalized, configurable integer-ratio gear pair with an explicit proof counter. `studio-frame` supplies a native-resolution gradient backdrop, chapter titles, progress bars and optional mechanism metrics in the same WebGL renderer, with deterministic seeking and full resource cleanup.
+
+For technical macro compositions, use `camera.projection: "orthographic"` with `frustumHeightMeters`; per-shot heights and roll are supported. Depth of field requires a perspective camera and is rejected for orthographic scenes rather than silently degrading.
 
 ### GPU resources
 

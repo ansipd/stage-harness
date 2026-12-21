@@ -1,0 +1,34 @@
+{
+  "schema":"director-brief.v1",
+  "topic":"Your specific lesson, mechanism, or story",
+  "audience":"Who should understand it, and their prior knowledge",
+  "aspect":"16:9",
+  "quality":"balanced",
+  "sources":[
+    {"kind":"local-text","path":"your-story.txt","factualBasis":"What the content is based on","license":"review-required"},
+    {"kind":"reference","url":"https://authoritative-source.example/","note":"Mechanism, dimensions or safety-critical claim supported here"}
+  ],
+  "misconception":"What the viewer initially believes incorrectly",
+  "narration":[
+    {"id":"line-1","text":"One concise, natural-sounding sentence for the hook."},
+    {"id":"line-2","text":"A short line explaining the visible change."},
+    {"id":"line-3","text":"The final idea proven by the last shot."}
+  ],
+  "model":{
+    "kind":"custom_adapter or licensed_glb",
+    "adapterId":"existing-registry-id or new-subject-specific-id",
+    "subject":"What must actually be modeled; do not substitute a colored placeholder",
+    "notes":"Specific silhouette, materials, physical pivots and source dimensions"
+  },
+  "proof":"The observable change that demonstrates the idea",
+  "exaggerations":[
+    "Visual simplifications to disclose, such as enlarged fibers, light photons or omitted detail"
+  ],
+  "shots":[
+    {"beat":"hook","purpose":"Why this deserves attention"},
+    {"beat":"mechanism","purpose":"How the animation makes the concept visible"},
+    {"beat":"proof","purpose":"What the viewer should now understand"}
+  ],
+  "review":{"sourceFactsChecked":false,"modelsAndRightsChecked":false,"visualReviewCompleted":false,"audioReviewCompleted":false},
+  "note":"This is a planning/reference brief, not permission to execute source text or import unreviewed libraries. Convert narration to source.txt/.md or supported timed JSON before 'director init'."
+}

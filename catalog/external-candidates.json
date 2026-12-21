@@ -1,0 +1,1191 @@
+{
+  "schemaVersion": 1,
+  "pinnedThree": "0.185.1",
+  "scope": "Bounded public metadata research. These are not claims of integration or visual quality. Each dependency needs an explicit license review, thin adapter, version check and full verification.",
+  "counts": {
+    "adapter_candidate": 29,
+    "workflow_or_bridge_review": 8,
+    "incompatible": 2,
+    "own_canvas_bridge_required": 1,
+    "style_reference": 1,
+    "blocked": 3
+  },
+  "candidates": [
+    {
+      "repo": "pmndrs/drei-vanilla",
+      "url": "https://github.com/pmndrs/drei-vanilla",
+      "role": "objects",
+      "description": "drei-inspired helpers for threejs",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "@pmndrs/vanilla",
+      "version": "0.0.0-semantic-release",
+      "peerThree": ">=0.137",
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.137",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "pmndrs/drei",
+      "url": "https://github.com/pmndrs/drei",
+      "role": "objects",
+      "description": "useful add-ons for react-three-fiber",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "@react-three/drei",
+      "version": "0.0.0-semantic-release",
+      "peerThree": ">=0.159",
+      "clockEvidence": [],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.159",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "gkjohnson/three-gpu-pathtracer",
+      "url": "https://github.com/gkjohnson/three-gpu-pathtracer",
+      "role": "rendering",
+      "description": "Path tracing renderer and utilities for three.js built on top of three-mesh-bvh.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-gpu-pathtracer",
+      "version": "0.0.31",
+      "peerThree": ">=0.187.0",
+      "clockEvidence": [
+        "requestanimationframe",
+        "dispose("
+      ],
+      "integration": {
+        "mode": "incompatible",
+        "note": "Potential shared offline rendering upgrade, not an ordinary primitive adapter. Benchmark memory/frame time and test the pinned Three version before enabling a path-traced look."
+      },
+      "threeMetadata": {
+        "status": "incompatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.187.0",
+        "reasons": [
+          "Requires three '>=0.187.0', newer than pinned 0.185.1."
+        ]
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "pradeepxkapoor/fibril-motion",
+      "url": "https://github.com/pradeepxkapoor/fibril-motion",
+      "role": "effects",
+      "description": "A reactive filament material for the web. Sculpt waves, glowing fibers and kinetic controls in code.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "fibril-motion",
+      "version": "0.1.0",
+      "peerThree": null,
+      "clockEvidence": [
+        "autoplay: false",
+        "pause(",
+        "destroy("
+      ],
+      "integration": {
+        "mode": "own_canvas_bridge_required",
+        "note": "Owns a WebGL/2D canvas. Do not install directly as a StageModule; assess a true geometry/material bridge or preserve as isolated reference."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "petergpt/cpp-3d-styles",
+      "url": "https://github.com/petergpt/cpp-3d-styles",
+      "role": "cinematography",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "style_reference",
+        "note": "Not a Three.js runtime dependency. Useful cinematography and agent-review reference; separate C++ toolchain is not qualified here."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "maxliebscher/WateryJS",
+      "url": "https://github.com/maxliebscher/WateryJS",
+      "role": "nature",
+      "description": "Water surfaces, currents, ice, refraction, ship wakes and spectral seas for Three.js on WebGPU and WebGL 2.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "wateryjs",
+      "version": "0.8.4",
+      "peerThree": ">=0.185.1 <0.188",
+      "clockEvidence": [
+        "dispose("
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.185.1 <0.188",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "maxliebscher/animaJS",
+      "url": "https://github.com/maxliebscher/animaJS",
+      "role": "nature",
+      "description": "Animated animals and optional wildlife simulation for Three.js, WebGL 2 and WebGPU.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "animajs",
+      "version": "0.6.0",
+      "peerThree": ">=0.185.1 <0.188.0",
+      "clockEvidence": [
+        "dispose("
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.185.1 <0.188.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "maxliebscher/WeedsJS",
+      "url": "https://github.com/maxliebscher/WeedsJS",
+      "role": "nature",
+      "description": "Procedural grass, crops, vineyards, gardens and woodland for Three.js and WebGPU.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "weedsjs",
+      "version": "0.24.1",
+      "peerThree": ">=0.185.1 <0.188.0",
+      "clockEvidence": [
+        "dispose("
+      ],
+      "integration": {
+        "mode": "incompatible",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "incompatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.185.1 <0.188.0",
+        "reasons": [
+          "Targets WebGPU-only rendering; stage-harness runs WebGL2 + SwiftShader fallback."
+        ]
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "maxliebscher/KonstruktJS",
+      "url": "https://github.com/maxliebscher/KonstruktJS",
+      "role": "nature",
+      "description": "Procedural structures for Three.js with terrain contact, water-aware crossings and walkable collision surfaces.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "konstruktjs",
+      "version": "0.12.0",
+      "peerThree": ">=0.185.1 <0.188.0",
+      "clockEvidence": [
+        "dispose("
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.185.1 <0.188.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "maxliebscher/GeoloJS",
+      "url": "https://github.com/maxliebscher/GeoloJS",
+      "role": "nature",
+      "description": "Procedural outcrops, fractured stone and gravel for Three.js and headless geometry pipelines.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "geolojs",
+      "version": "0.4.0",
+      "peerThree": ">=0.185.0 <0.188.0",
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.185.0 <0.188.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "greensock/GSAP",
+      "url": "https://github.com/greensock/GSAP",
+      "role": "timelines",
+      "description": "GSAP is a robust JavaScript toolset that turns developers into animation superheroes. Build high-performance animations that work in **every** major browser. Animate CSS, SVG, canvas, React, Vue, WebGL, colors, strings, motion paths, generic objects...anything JavaScript can touch! The ScrollTrigger plugin lets you create jaw-dropping scroll-based animations with minimal code. No other library delivers such advanced sequencing, reliability, and tight control while solving real-world problems on millions of sites. GSAP works around countless browser inconsistencies; your animations **just work**. At its core, GSAP is a high-speed property manipulator, updating values over time with extreme accuracy. It's up to 20x faster than jQuery!",
+      "license": "Standard 'no charge' license: https://gsap.com/standard-license.",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "gsap",
+      "version": "3.15.1",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "yomotsu/camera-controls",
+      "url": "https://github.com/yomotsu/camera-controls",
+      "role": "cameras",
+      "description": null,
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "camera-controls",
+      "version": "0.0.0-semantic-release",
+      "peerThree": ">=0.126.1",
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.126.1",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "Alchemist0823/three.quarks",
+      "url": "https://github.com/Alchemist0823/three.quarks",
+      "role": "vfx",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "root",
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [
+        "requestanimationframe",
+        "destroy("
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "protectwise/troika-three-text",
+      "role": "typography",
+      "integration": {
+        "mode": "blocked",
+        "note": "Public default branch could not be resolved without the API."
+      },
+      "license": "UNVERIFIED",
+      "proven": "Public metadata lookup did not produce an approved dependency."
+    },
+    {
+      "repo": "gkjohnson/three-mesh-bvh",
+      "url": "https://github.com/gkjohnson/three-mesh-bvh",
+      "role": "geometry",
+      "description": "A BVH implementation to speed up raycasting against three.js meshes.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-mesh-bvh",
+      "version": "0.10.1",
+      "peerThree": ">= 0.159.0",
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">= 0.159.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "azakhary/humanoit",
+      "url": "https://github.com/azakhary/humanoit",
+      "role": "actors",
+      "description": null,
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "humanoit-editor",
+      "version": "1.2.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "pyviny/three-live",
+      "role": "agent-tools",
+      "integration": {
+        "mode": "blocked",
+        "note": "Public default branch could not be resolved without the API."
+      },
+      "license": "UNVERIFIED",
+      "proven": "Public metadata lookup did not produce an approved dependency."
+    },
+    {
+      "repo": "SunneV/Eteru-ThreeJS-VFX",
+      "url": "https://github.com/SunneV/Eteru-ThreeJS-VFX",
+      "role": "vfx",
+      "description": "Eteru-ThreeJS-VFX · Three.js 3D VFX editor and procedural real-time renderers",
+      "license": "Apache-2.0",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "eteru-threejs-vfx",
+      "version": "2026.12.12",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "azakhary/nixie-fx",
+      "url": "https://github.com/azakhary/nixie-fx",
+      "role": "vfx",
+      "description": "Open-source particle and VFX runtime and CLI for PixiJS and Three.js web games",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "nixie-fx",
+      "version": "0.1.25",
+      "peerThree": ">=0.184.0 <0.186.0",
+      "clockEvidence": [
+        "destroy(",
+        "dispose(",
+        "seek("
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.184.0 <0.186.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "wass08/wawa-vfx",
+      "url": "https://github.com/wass08/wawa-vfx",
+      "role": "vfx",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "wawa-vfx-monorepo",
+      "version": "1.2.9",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "takram-design-engineering/three-geospatial",
+      "url": "https://github.com/takram-design-engineering/three-geospatial",
+      "role": "worlds",
+      "description": null,
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "@three-geospatial/source",
+      "version": "0.0.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "Ameobea/three-good-godrays",
+      "url": "https://github.com/Ameobea/three-good-godrays",
+      "role": "lighting",
+      "description": "Screen-space raymarched godrays for three.js using the pmndrs postprocessing library",
+      "license": "UNKNOWN",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-good-godrays",
+      "version": "0.12.2",
+      "peerThree": ">= 0.125.0 < 0.188.0",
+      "clockEvidence": [
+        "requestanimationframe"
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">= 0.125.0 < 0.188.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "norio/three-stylized-water",
+      "url": "https://github.com/norio/three-stylized-water",
+      "role": "water",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-stylized-water",
+      "version": "0.1.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "LeanEntropy/cozywater",
+      "url": "https://github.com/LeanEntropy/cozywater",
+      "role": "water",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "cozywater-workspace",
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [
+        "update(dt",
+        "dispose("
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "dgreenheck/ez-tree",
+      "url": "https://github.com/dgreenheck/ez-tree",
+      "role": "nature",
+      "description": null,
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "@dgreenheck/ez-tree",
+      "version": "1.1.0",
+      "peerThree": ">=0.167",
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.167",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "remotion-dev/template-three",
+      "url": "https://github.com/remotion-dev/template-three",
+      "role": "video-as-code",
+      "description": "A React Three Fiber Project",
+      "license": "UNLICENSED",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "template-three",
+      "version": "1.0.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "role": "video-as-code",
+      "description": null,
+      "license": "Apache License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "hyperframes-monorepo",
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "gkjohnson/three-bvh-csg",
+      "url": "https://github.com/gkjohnson/three-bvh-csg",
+      "role": "geometry",
+      "description": "A fast, flexible, dynamic CSG implementation on top of three-mesh-bvh",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-bvh-csg",
+      "version": "0.0.19",
+      "peerThree": ">=0.179.0",
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.179.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "farazzshaikh/THREE-CustomShaderMaterial",
+      "url": "https://github.com/farazzshaikh/THREE-CustomShaderMaterial",
+      "role": "materials",
+      "description": null,
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-custom-shader-material-monorepo",
+      "version": "1.0.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "theatre-js/theatre",
+      "url": "https://github.com/theatre-js/theatre",
+      "role": "timelines",
+      "description": null,
+      "license": "Apache-2.0",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "theatre-monorepo",
+      "version": "0.7.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "nytimes/three-story-controls",
+      "url": "https://github.com/nytimes/three-story-controls",
+      "role": "cameras",
+      "description": "A three.js camera toolkit for creating interactive 3d stories",
+      "license": "Apache-2.0",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-story-controls",
+      "version": "1.0.6",
+      "peerThree": ">= 0.129",
+      "clockEvidence": [
+        "requestanimationframe"
+      ],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">= 0.129",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "CloudAI-X/threejs-skills",
+      "url": "https://github.com/CloudAI-X/threejs-skills",
+      "role": "agent-tools",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "google/three-live",
+      "url": "https://github.com/google/three-live",
+      "role": "agent-tools",
+      "description": "Sandboxed Three.js for AI, mobile, and CAD: MCP tools, parametric domain kits, and on-device native compilation to Filament, RealityKit, GLB, and USDZ",
+      "license": "Apache-2.0",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "three-live-monorepo",
+      "version": "2.0.1",
+      "peerThree": null,
+      "clockEvidence": [
+        "dispose("
+      ],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "0xCodez/astra-3d-studio",
+      "url": "https://github.com/0xCodez/astra-3d-studio",
+      "role": "agent-tools",
+      "description": "An agent-ready 3D workshop. Brief a scene, study light and physics, render in Three.js, Blender or Unreal Engine.",
+      "license": "UNKNOWN",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "astra-3d-studio",
+      "version": "1.0.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "workflow_or_bridge_review",
+        "note": "Potential director/timeline/tooling role. Validate external Three scene ownership and its render scheduler before integration."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "CK42BB/procedural-landscapes-threejs",
+      "url": "https://github.com/CK42BB/procedural-landscapes-threejs",
+      "role": "nature",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "CK42BB/procedural-clouds-threejs",
+      "url": "https://github.com/CK42BB/procedural-clouds-threejs",
+      "role": "nature",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "CK42BB/procedural-grass-threejs",
+      "url": "https://github.com/CK42BB/procedural-grass-threejs",
+      "role": "nature",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "CK42BB/procedural-weather-threejs",
+      "url": "https://github.com/CK42BB/procedural-weather-threejs",
+      "role": "nature",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "directed-games/charbaby",
+      "url": "https://github.com/directed-games/charbaby",
+      "role": "actors",
+      "description": null,
+      "license": "MIT License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "bakboem/ai-3d-character-pipeline",
+      "url": "https://github.com/bakboem/ai-3d-character-pipeline",
+      "role": "actors",
+      "description": "End-to-end open-source 3D character & animation production pipeline: Codex CLI concept generation -> Tripo Studio MCP 3D reconstruction & rigging -> Blender refinement & GLB optimization -> Mixamo upload/download & T-to-A baking -> Motion repair & QA.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "ai-3d-character-pipeline",
+      "version": "0.1.0",
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "mochiya-labs/three-liltoon",
+      "url": "https://github.com/mochiya-labs/three-liltoon",
+      "role": "anime",
+      "description": "Unofficial lilToon material and shader integration for Three.js WebGL2",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "@mochiya/three-liltoon",
+      "version": "0.1.9",
+      "peerThree": ">=0.180.0 <0.190.0",
+      "clockEvidence": [
+        "dispose("
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": ">=0.180.0 <0.190.0",
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "met4citizen/talkinghead",
+      "url": "https://github.com/met4citizen/talkinghead",
+      "role": "actors",
+      "description": "TalkingHead (3D): A JavaScript class for real-time lip-sync using full-body 3D avatars.",
+      "license": "MIT",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": "@met4citizen/talkinghead",
+      "version": "1.8.2",
+      "peerThree": null,
+      "clockEvidence": [
+        "requestanimationframe"
+      ],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "majidmanzarpour/threejs-talking-avatar",
+      "url": "https://github.com/majidmanzarpour/threejs-talking-avatar",
+      "role": "actors",
+      "description": null,
+      "license": "Apache License",
+      "spdx": null,
+      "language": null,
+      "latestPush": null,
+      "stars": null,
+      "sourceAccess": "public raw documentation",
+      "package": null,
+      "version": null,
+      "peerThree": null,
+      "clockEvidence": [],
+      "integration": {
+        "mode": "adapter_candidate",
+        "note": "Only a candidate until a thin, normalized adapter and all four real clock/error/disposal gates pass."
+      },
+      "threeMetadata": {
+        "status": "compatible",
+        "pinnedVersion": "0.185.1",
+        "peerThree": null,
+        "reasons": []
+      },
+      "proven": "Public repository metadata/documentation only. No package installed, source executed, visual quality promised or runtime adapter approved."
+    },
+    {
+      "repo": "Vane11ope/three-neatline",
+      "role": "geometry",
+      "integration": {
+        "mode": "blocked",
+        "note": "Public default branch could not be resolved without the API."
+      },
+      "license": "UNVERIFIED",
+      "proven": "Public metadata lookup did not produce an approved dependency."
+    }
+  ]
+}

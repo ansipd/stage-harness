@@ -1,0 +1,7 @@
+{
+  "id": "safety",
+  "provider": "kokoro",
+  "voice": "am_michael",
+  "key": "94bf2e59d0202d0c",
+  "wordBoundaries": []
+}

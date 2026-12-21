@@ -1,0 +1,48 @@
+{
+  "name": "gear-studio-proof",
+  "fps": 24,
+  "durationSec": 13.749999999999998,
+  "aspect": "16:9",
+  "quality": "balanced",
+  "look": "studio_product",
+  "lookOptions": {"envIntensity":0.9,"rimColor":"#69cfff","fogDensity":0.009,"vignette":0.12,"warmth":0.02},
+  "production": {
+    "topic":"Gear trains",
+    "phase":"directing",
+    "sourceFiles":["episodes/gear-studio-proof/source.json"],
+    "sourceType":"timed-shots",
+    "licenses":"Supplied Director-Kit content under ISC; preserve DIRECTOR-KIT-LICENSE.txt. New harness-side gear geometry/helper follows the project MIT license; see THIRD_PARTY_NOTICES.md."
+  },
+  "camera": {"projection":"orthographic","frustumHeightMeters":1.12},
+  "modules": [
+    {"id":"subject","adapter":"studio-gear-train","params":{"targetHeightMeters":0.86,"proofStartSec":6.791666666666666,"proofEndSec":10.708333333333332}},
+    {"id":"presentation","adapter":"studio-frame","params":{
+      "title":"GEAR TRAINS","brand":"FIELD NOTES","subjectId":"subject","disclaimer":"ILLUSTRATION / NOT TO SCALE",
+      "chapters":[
+        {"label":"Same motor. Less speed.","startSec":0,"endSec":2.25,"accent":"#ffbd75"},
+        {"label":"12 teeth","startSec":2.25,"endSec":4.625,"accent":"#ffbd75"},
+        {"label":"36 teeth","startSec":4.625,"endSec":6.791666666666666,"accent":"#ffbd75"},
+        {"label":"Three turns to one.","startSec":6.791666666666666,"endSec":10.708333333333332,"accent":"#ffbd75"},
+        {"label":"Slower. More torque.","startSec":10.708333333333332,"endSec":13.749999999999998,"accent":"#ffbd75"}
+      ]
+    }}
+  ],
+  "shots": [
+    {"id":"pair","fromSec":0,"toSec":2.25,
+      "from":{"position":[0.45,0.62,3.6],"target":[0,0.43,0],"frustumHeightMeters":1.14,"roll":-0.10},
+      "to":{"position":[0.48,0.66,3.45],"target":[0,0.43,0],"frustumHeightMeters":1.09,"roll":-0.08},"easing":"smoothstep"},
+    {"id":"small","fromSec":2.25,"toSec":4.625,
+      "from":{"position":[-0.50,0.70,1.50],"target":[-0.24,0.42,0],"frustumHeightMeters":0.48,"roll":0.12},
+      "to":{"position":[-0.42,0.68,1.44],"target":[-0.24,0.42,0],"frustumHeightMeters":0.46,"roll":0.10},"easing":"smoothstep"},
+    {"id":"large","fromSec":4.625,"toSec":6.791666666666666,
+      "from":{"position":[0.50,0.68,1.64],"target":[0.24,0.42,0],"frustumHeightMeters":0.96,"roll":-0.14},
+      "to":{"position":[0.45,0.65,1.58],"target":[0.24,0.42,0],"frustumHeightMeters":0.91,"roll":-0.12},"easing":"smoothstep"},
+    {"id":"count","fromSec":6.791666666666666,"toSec":10.708333333333332,
+      "from":{"position":[0,0.55,3.4],"target":[0,0.45,0],"frustumHeightMeters":1.28,"roll":0},
+      "to":{"position":[0.05,0.56,3.3],"target":[0,0.45,0],"frustumHeightMeters":1.25,"roll":0},"easing":"smoothstep"},
+    {"id":"trade","fromSec":10.708333333333332,"toSec":13.749999999999998,
+      "from":{"position":[0.54,0.69,3.2],"target":[0,0.43,0],"frustumHeightMeters":1.05,"roll":-0.16},
+      "to":{"position":[0.40,0.70,3.5],"target":[0,0.43,0],"frustumHeightMeters":1.14,"roll":-0.20},"easing":"smoothstep"}
+  ],
+  "audio": [{"path":"episodes/gear-studio-proof/audio/gears.mix.wav","volume":1}]
+}

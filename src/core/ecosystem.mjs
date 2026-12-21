@@ -195,6 +195,8 @@ export function generateAdapterTemplate({
   npmPackage = null,
 }) {
   const safeId = normalizeAdapterId(id);
+  if (npmPackage && !/^(@[a-z0-9-]+\/)?[a-z0-9._-]+$/.test(npmPackage)) throw new Error(`Unsafe npm package identifier '${npmPackage}'.`);
+  description = String(description).replaceAll('*/','').replace(/\r?\n/g, ' ');
   const importHint = npmPackage
     ? `// Optional external dependency (verify three@0.185.1 compatibility first):\n// import * as ExternalLib from '${npmPackage}';\n`
     : '';
